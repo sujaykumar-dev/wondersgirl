@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -45,6 +46,7 @@ export default function RootLayout({
         <ThemeProvider>
           <AnnouncementBar />
           <Header />
+          <CartDrawer />
           <main className="flex-1 w-full">{children}</main>
           <Footer />
         </ThemeProvider>

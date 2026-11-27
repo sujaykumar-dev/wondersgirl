@@ -6,18 +6,20 @@ import { Search, ShoppingBag, Heart, Menu } from 'lucide-react';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { MobileNav } from './MobileNav';
 import { useWishlistStore } from '@/lib/wishlistStore';
+import { useCartStore } from '@/lib/cartStore';
 
 export function Header() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(2); // Initial demo count for verification
   const [mounted, setMounted] = useState(false);
   const wishlistItems = useWishlistStore((state) => state.items);
+  const { getItemCount, openCart } = useCartStore();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const wishlistCount = mounted ? wishlistItems.length : 0;
+  const cartCount = mounted ? getItemCount() : 0;
 
   return (
     <>
@@ -119,6 +121,7 @@ export function Header() {
             {/* Cart Drawer Trigger with Badge */}
             <button
               type="button"
+              onClick={openCart}
               className="relative p-2 rounded-full text-[var(--wg-text-primary)] hover:bg-[var(--wg-bg-subtle)] transition-colors"
               aria-label="View shopping bag"
             >
