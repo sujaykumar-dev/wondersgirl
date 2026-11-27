@@ -11,7 +11,7 @@ This roadmap defines the end-to-end execution path for building the **Wonders Gi
 - [x] **Phase 3: Botanical Flagship Storefront & Trust Architecture** - Build atmospheric harvest hero, 4-pillar trust marquee, curated product grid, and sensorial storytelling sections.
 - [x] **Phase 4: Catalog Browsing & Faceted Collection Discovery** - Build PLP collection grid with 2/3/4 column density switcher, multi-attribute filter drawer, and quick-add size pills.
 - [x] **Phase 5: Dual-Column Sticky Product Detail Page (PDP)** - Implement dual-column PDP with 4-thumbnail gallery zoom, live color/size swatches, transparency accordions, and sticky mobile buy bar.
-- [ ] **Phase 6: Slide-Over Cart Drawer, Redis State & In-Cart Upsells** - Build slide-over cart drawer with $500 free shipping progress meter, sub-5ms Redis state sync, and smart one-click upsells.
+- [x] **Phase 6: Slide-Over Cart Drawer, Redis State & In-Cart Upsells** - Build slide-over cart drawer with $500 free shipping progress meter, sub-5ms Redis state sync, and smart one-click upsells.
 - [ ] **Phase 7: Checkout Engine, Dual Payment Gateways & Stock Reservation** - Build checkout flow with Zod validation, atomic Redis Lua inventory reservation, Stripe Elements, and Razorpay UPI.
 - [ ] **Phase 8: User Accounts, VIP Wonders Circle & Order History** - Implement passwordless magic links, Google OAuth, customer order history dashboard, and loyalty tier perks.
 - [ ] **Phase 9: Hostinger Cloud Standalone Production Deployment & Optimization** - Configure Next.js standalone build under PM2 cluster, Cloudflare R2 media CDN pipeline, and edge caching.
@@ -115,8 +115,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: Implement global cart Zustand store, Redis-backed cart API routes/Server Actions, and slide-over drawer UI with backdrop.
-- [ ] 06-02: Implement dynamic $500 free shipping progress meter, line item quantity controls, and in-cart smart upsell carousel.
+- [x] 06-01: Implement global cart Zustand store, Redis-backed cart API routes/Server Actions, and slide-over drawer UI with backdrop.
+- [x] 06-02: Implement dynamic $500 free shipping progress meter, line item quantity controls, and in-cart smart upsell carousel.
 
 ---
 
@@ -182,7 +182,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 3. Botanical Flagship Storefront & Trust Architecture | 2/2 | Completed | 2026-11-27 |
 | 4. Catalog Browsing & Faceted Collection Discovery | 2/2 | Completed | 2026-11-27 |
 | 5. Dual-Column Sticky Product Detail Page (PDP) | 2/2 | Completed | 2026-11-27 |
-| 6. Slide-Over Cart Drawer, Redis State & In-Cart Upsells | 0/2 | Not started | - |
+| 6. Slide-Over Cart Drawer, Redis State & In-Cart Upsells | 2/2 | Completed | 2026-11-27 |
 | 7. Checkout Engine, Dual Payment Gateways & Stock Reservation | 0/3 | Not started | - |
 | 8. User Accounts, VIP Wonders Circle & Order History | 0/2 | Not started | - |
 | 9. Hostinger Cloud Standalone Production Deployment & Optimization | 0/2 | Not started | - |

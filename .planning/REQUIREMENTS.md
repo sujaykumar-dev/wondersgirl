@@ -41,11 +41,11 @@
 - [x] **PROD-05**: Mobile sticky bottom buy bar appearing on scroll past the primary Add-to-Bag button for effortless mobile conversion.
 
 ### 6. Slide-Over Cart Drawer & Upsell Engine (CART)
-- [ ] **CART-01**: Global slide-over cart drawer with smooth enter/exit animations and backdrop blur.
-- [ ] **CART-02**: Dynamic free shipping progress meter calculating remaining balance to $500 threshold with encouraging milestone messages.
-- [ ] **CART-03**: Cart item quantity manipulation (increment, decrement, remove) with optimistic client updates and sub-5ms Redis synchronization.
-- [ ] **CART-04**: One-click in-cart upsell carousel (e.g., Silk Wash, Linen Mist) allowing immediate addition to bag without navigating away.
-- [ ] **CART-05**: Direct checkout launch button showing item count and real-time calculated subtotal.
+- [x] **CART-01**: Global slide-over cart drawer with smooth enter/exit animations and backdrop blur.
+- [x] **CART-02**: Dynamic free shipping progress meter calculating remaining balance to $500 threshold with encouraging milestone messages.
+- [x] **CART-03**: Cart item quantity manipulation (increment, decrement, remove) with optimistic client updates and sub-5ms Redis synchronization.
+- [x] **CART-04**: One-click in-cart upsell carousel (e.g., Silk Wash, Linen Mist) allowing immediate addition to bag without navigating away.
+- [x] **CART-05**: Direct checkout launch button showing item count and real-time calculated subtotal.
 
 ### 7. Checkout Engine & Payment Processing (CHK)
 - [ ] **CHK-01**: Multi-step checkout screen capturing shipping/billing addresses with Zod runtime validation.
@@ -92,7 +92,7 @@
 | STOR-01, STOR-02, STOR-03, STOR-04 | Phase 3: Botanical Flagship Storefront | Completed |
 | CAT-01, CAT-02, CAT-03, CAT-04, CAT-05 | Phase 4: Catalog & Faceted Collection Discovery | Completed |
 | PROD-01, PROD-02, PROD-03, PROD-04, PROD-05 | Phase 5: Dual-Column Sticky Product Detail Page | Completed |
-| CART-01, CART-02, CART-03, CART-04, CART-05 | Phase 6: Slide-Over Cart Drawer & Upsell Engine | Pending |
+| CART-01, CART-02, CART-03, CART-04, CART-05 | Phase 6: Slide-Over Cart Drawer & Upsell Engine | Completed |
 | CHK-01, CHK-02, CHK-03, CHK-04, CHK-05 | Phase 7: Checkout Engine & Dual Payment Gateways | Pending |
 | ACC-01, ACC-02, ACC-03 | Phase 8: User Accounts & VIP Wonders Circle | Pending |
 | OPS-01, OPS-02, OPS-03 | Phase 9: Hostinger Standalone Cloud Deployment | Pending |
