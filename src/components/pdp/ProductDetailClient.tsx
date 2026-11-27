@@ -41,7 +41,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
     // 4. Fallback detail shots if fewer than 4 images
     const fallbackShots = [
       'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85',
-      'https://images.unsplash.com/photo-1608248597359-0a6316fa7439?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=85',
       'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=1200&q=85',
     ];
 
@@ -157,6 +157,8 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
 
       {/* Mobile Sticky Buy Bar (PROD-05) */}
       <MobileStickyBuyBar
+        productId={product.id}
+        slug={product.slug}
         title={product.title}
         selectedVariant={selectedVariant}
         targetButtonId="pdp-add-to-bag"

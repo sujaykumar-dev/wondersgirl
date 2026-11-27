@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Heart, ShieldCheck, Truck, RotateCcw, Sparkles, Check, Star, Minus, Plus } from 'lucide-react';
 import { SeedProduct, SeedVariant } from '../../db/seed';
 import { useWishlistStore } from '../../lib/wishlistStore';
+import { useCartStore } from '../../lib/cartStore';
 
 interface ProductBuyBoxProps {
   product: SeedProduct;
@@ -24,6 +25,7 @@ export function ProductBuyBox({
   const [mounted, setMounted] = useState(false);
 
   const { toggleItem, hasItem } = useWishlistStore();
+  const { addItem: addCartItem } = useCartStore();
 
   React.useEffect(() => {
     setMounted(true);
@@ -78,12 +80,25 @@ export function ProductBuyBox({
 
   const handleAddToBag = () => {
     setIsAdding(true);
-    // Simulate instantaneous optimistic cart addition (cart drawer will be fully wired in Phase 6)
+    addCartItem({
+      productId: product.id,
+      slug: product.slug,
+      title: product.title,
+      variantId: selectedVariant.id,
+      variantSku: selectedVariant.sku,
+      colorName: selectedVariant.colorName,
+      colorHex: selectedVariant.colorHex,
+      size: selectedVariant.size,
+      priceCents: selectedVariant.priceCents,
+      imageUrl: selectedVariant.imageUrl,
+      quantity,
+      terroirOrigin: product.terroirOrigin,
+    });
     setTimeout(() => {
       setIsAdding(false);
       setAddedRecently(true);
       setTimeout(() => setAddedRecently(false), 2500);
-    }, 400);
+    }, 300);
   };
 
   // Klarna / Afterpay installment: (priceCents / 4 / 100)

@@ -4,14 +4,19 @@ import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Sparkles, Check } from 'lucide-react';
 import { SeedVariant } from '../../db/seed';
+import { useCartStore } from '../../lib/cartStore';
 
 interface MobileStickyBuyBarProps {
+  productId?: string;
+  slug?: string;
   title: string;
   selectedVariant: SeedVariant;
   targetButtonId?: string;
 }
 
 export function MobileStickyBuyBar({
+  productId,
+  slug,
   title,
   selectedVariant,
   targetButtonId = 'pdp-add-to-bag',
@@ -19,6 +24,7 @@ export function MobileStickyBuyBar({
   const [isVisible, setIsVisible] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [addedRecently, setAddedRecently] = useState(false);
+  const { addItem } = useCartStore();
 
   useEffect(() => {
     const targetElement = document.getElementById(targetButtonId);
@@ -42,11 +48,23 @@ export function MobileStickyBuyBar({
 
   const handleQuickAdd = () => {
     setIsAdding(true);
+    addItem({
+      productId: productId || selectedVariant.id,
+      slug: slug || '',
+      title,
+      variantId: selectedVariant.id,
+      variantSku: selectedVariant.sku,
+      colorName: selectedVariant.colorName,
+      colorHex: selectedVariant.colorHex,
+      size: selectedVariant.size,
+      priceCents: selectedVariant.priceCents,
+      imageUrl: selectedVariant.imageUrl,
+    });
     setTimeout(() => {
       setIsAdding(false);
       setAddedRecently(true);
       setTimeout(() => setAddedRecently(false), 2500);
-    }, 400);
+    }, 300);
   };
 
   const formattedPrice = `$${(selectedVariant.priceCents / 100).toFixed(2)}`;

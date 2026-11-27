@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Heart, ShoppingBag, Check } from 'lucide-react';
 import { SeedProduct } from '@/db/seed';
 import { useWishlistStore } from '@/lib/wishlistStore';
+import { useCartStore } from '@/lib/cartStore';
 
 interface ProductCardProps {
   product: SeedProduct;
@@ -21,6 +22,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
   const [addedSize, setAddedSize] = useState<string | null>(null);
 
   const { toggleItem, hasItem } = useWishlistStore();
+  const { addItem: addCartItem } = useCartStore();
 
   useEffect(() => {
     setMounted(true);
@@ -58,6 +60,21 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
     setAddedSize(size);
     setTimeout(() => setAddedSize(null), 1800);
 
+    addCartItem({
+      productId: product.id,
+      slug: product.slug,
+      title: product.title,
+      variantId: matchingVariant.id,
+      variantSku: matchingVariant.sku,
+      colorName: matchingVariant.colorName,
+      colorHex: matchingVariant.colorHex,
+      size,
+      priceCents: matchingVariant.priceCents,
+      imageUrl: matchingVariant.imageUrl,
+      quantity: 1,
+      terroirOrigin: product.terroirOrigin,
+    });
+
     if (onQuickAdd) {
       onQuickAdd(matchingVariant.id, size);
     }
@@ -80,7 +97,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
     >
       {/* Visual Image Container */}
       <div className="relative aspect-[3/4] overflow-hidden bg-[var(--wg-bg-subtle)]">
-        <Link href={`/products/${product.slug}`} className="block w-full h-full">
+        <Link href={`/products/${product.slug}`} className="relative block w-full h-full">
           {/* Primary Image */}
           <Image
             src={activeVariant.imageUrl}

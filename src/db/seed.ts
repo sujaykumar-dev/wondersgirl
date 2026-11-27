@@ -48,7 +48,7 @@ export const initialCategories = [
     slug: 'apothecary',
     name: 'Botanical Apothecary',
     description: 'Cold-pressed solar infusions, French floral hydrosols, and therapeutic bath soaks.',
-    imageUrl: 'https://images.unsplash.com/photo-1608248597359-0a6316fa7439?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'cat-home',
@@ -193,7 +193,7 @@ export const initialProducts: SeedProduct[] = [
         size: '100ml',
         priceCents: 8600,
         quantityAvailable: 35,
-        imageUrl: 'https://images.unsplash.com/photo-1608248597359-0a6316fa7439?auto=format&fit=crop&w=1200&q=85',
+        imageUrl: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=85',
       },
     ],
   },
