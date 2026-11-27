@@ -132,9 +132,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 07-01: Implement multi-step Checkout UI with address forms, order summary sidebar, and Zod validation.
-- [ ] 07-02: Implement Redis Lua inventory reservation service to lock stock atomically during checkout initiation.
-- [ ] 07-03: Integrate Stripe Elements and Razorpay SDKs, secure webhook routes, and build the botanical Order Confirmation page.
+- [x] 07-01: Implement multi-step Checkout UI with address forms, order summary sidebar, and Zod validation.
+- [x] 07-02: Implement Redis Lua inventory reservation service to lock stock atomically during checkout initiation.
+- [x] 07-03: Integrate Stripe Elements and Razorpay SDKs, secure webhook routes, and build the botanical Order Confirmation page.
 
 ---
 
@@ -183,6 +183,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 4. Catalog Browsing & Faceted Collection Discovery | 2/2 | Completed | 2026-11-27 |
 | 5. Dual-Column Sticky Product Detail Page (PDP) | 2/2 | Completed | 2026-11-27 |
 | 6. Slide-Over Cart Drawer, Redis State & In-Cart Upsells | 2/2 | Completed | 2026-11-27 |
-| 7. Checkout Engine, Dual Payment Gateways & Stock Reservation | 0/3 | Not started | - |
+| 7. Checkout Engine, Dual Payment Gateways & Stock Reservation | 3/3 | Completed | 2026-11-27 |
 | 8. User Accounts, VIP Wonders Circle & Order History | 0/2 | Not started | - |
 | 9. Hostinger Cloud Standalone Production Deployment & Optimization | 0/2 | Not started | - |

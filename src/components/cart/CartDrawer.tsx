@@ -10,9 +10,15 @@ import { CartUpsellCarousel } from './CartUpsellCarousel';
 import { CartFooter } from './CartFooter';
 
 export function CartDrawer() {
+  const [mounted, setMounted] = React.useState(false);
   const { items, isOpen, closeCart, getSubtotal, getItemCount } = useCartStore();
-  const subtotalCents = getSubtotal();
-  const itemCount = getItemCount();
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const subtotalCents = mounted ? getSubtotal() : 0;
+  const itemCount = mounted ? getItemCount() : 0;
 
   // Close on Escape key
   useEffect(() => {
