@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* Botanical Sanctuary - Light Theme ("Warm Sand & Wild Sage") */
   --wg-bg-page: #F4EFE6;

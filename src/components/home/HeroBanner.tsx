@@ -60,7 +60,7 @@ export function HeroBanner() {
         <div className="lg:col-span-5 relative">
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[var(--wg-border-subtle)] bg-[var(--wg-bg-surface)] aspect-[4/5]">
             <Image
-              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85"
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85"
               alt="Wonders Girl Autumn Peace Silk Kimono"
               fill
               priority

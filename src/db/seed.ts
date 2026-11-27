@@ -34,7 +34,7 @@ export const initialCategories = [
     slug: 'silk',
     name: 'Organic Peace Silk',
     description: 'Cruelty-free Ahimsa peace silks hand-spun in ethical micro-cooperatives and botanical sun-dyed.',
-    imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'cat-knitwear',
@@ -84,7 +84,7 @@ export const initialProducts: SeedProduct[] = [
         size: 'XS',
         priceCents: 24800,
         quantityAvailable: 12,
-        imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85',
+        imageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
         secondaryImageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
       },
       {
@@ -95,7 +95,7 @@ export const initialProducts: SeedProduct[] = [
         size: 'S',
         priceCents: 24800,
         quantityAvailable: 18,
-        imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85',
+        imageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
         secondaryImageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
       },
       {
@@ -232,7 +232,7 @@ export const initialProducts: SeedProduct[] = [
         size: 'S',
         priceCents: 19800,
         quantityAvailable: 12,
-        imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85',
+        imageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
       },
       {
         id: 'wg-var-04-m-sand',
