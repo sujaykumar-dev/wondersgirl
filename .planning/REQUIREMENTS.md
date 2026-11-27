@@ -15,10 +15,10 @@
 - [x] **FOUN-05**: Interactive Light/Dark theme toggle with zero layout shift and local storage persistence.
 
 ### 2. Database Schema & Data Layer (DATA)
-- [ ] **DATA-01**: Drizzle ORM schema defined for MySQL (`users`, `products`, `variants`, `inventory`, `orders`, `order_items`, `carts`).
-- [ ] **DATA-02**: Drizzle Kit migrations configured to initialize and update Hostinger MySQL database tables.
-- [ ] **DATA-03**: Redis client configured with connection retry logic, error boundaries, and cache serialization helpers.
-- [ ] **DATA-04**: Database seeder script creating 12+ luxury botanical products with variants (Color/Size), stock quantities, terroir metadata, and lifestyle imagery.
+- [x] **DATA-01**: Drizzle ORM schema defined for MySQL (`users`, `products`, `variants`, `inventory`, `orders`, `order_items`, `carts`).
+- [x] **DATA-02**: Drizzle Kit migrations configured to initialize and update Hostinger MySQL database tables.
+- [x] **DATA-03**: Redis client configured with connection retry logic, error boundaries, and cache serialization helpers.
+- [x] **DATA-04**: Database seeder script creating 12+ luxury botanical products with variants (Color/Size), stock quantities, terroir metadata, and lifestyle imagery.
 
 ### 3. Storefront Homepage & Trust Architecture (STOR)
 - [ ] **STOR-01**: Atmospheric Hero banner featuring the seasonal harvest capsule with responsive typography and dual CTA pills.
@@ -88,7 +88,7 @@
 | Requirement | Phase | Status |
 | :--- | :--- | :--- |
 | FOUN-01, FOUN-02, FOUN-03, FOUN-04, FOUN-05 | Phase 1: Foundation & Botanical Design Tokens | Completed |
-| DATA-01, DATA-02, DATA-03, DATA-04 | Phase 2: Relational Data Layer & Redis Seeding | Pending |
+| DATA-01, DATA-02, DATA-03, DATA-04 | Phase 2: Relational Data Layer & Redis Seeding | Completed |
 | STOR-01, STOR-02, STOR-03, STOR-04 | Phase 3: Botanical Flagship Storefront | Pending |
 | CAT-01, CAT-02, CAT-03, CAT-04, CAT-05 | Phase 4: Catalog & Faceted Collection Discovery | Pending |
 | PROD-01, PROD-02, PROD-03, PROD-04, PROD-05 | Phase 5: Dual-Column Sticky Product Detail Page | Pending |

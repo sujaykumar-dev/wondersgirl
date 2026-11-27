@@ -7,7 +7,7 @@ This roadmap defines the end-to-end execution path for building the **Wonders Gi
 ## Phases
 
 - [x] **Phase 1: Foundation & Botanical Sanctuary Design Tokens** - Initialize Next.js 15 App Router, configure Tailwind tokens for Light/Dark themes, typography scales, and responsive layout shell.
-- [ ] **Phase 2: Relational Data Layer, Redis Caching & Product Seeding** - Implement MySQL schema with Drizzle ORM, configure Redis caching client, and seed 12+ luxury botanical products.
+- [x] **Phase 2: Relational Data Layer, Redis Caching & Product Seeding** - Implement MySQL schema with Drizzle ORM, configure Redis caching client, and seed 12+ luxury botanical products.
 - [ ] **Phase 3: Botanical Flagship Storefront & Trust Architecture** - Build atmospheric harvest hero, 4-pillar trust marquee, curated product grid, and sensorial storytelling sections.
 - [ ] **Phase 4: Catalog Browsing & Faceted Collection Discovery** - Build PLP collection grid with 2/3/4 column density switcher, multi-attribute filter drawer, and quick-add size pills.
 - [ ] **Phase 5: Dual-Column Sticky Product Detail Page (PDP)** - Implement dual-column PDP with 4-thumbnail gallery zoom, live color/size swatches, transparency accordions, and sticky mobile buy bar.
@@ -47,8 +47,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: Configure Drizzle ORM schema (`src/db/schema.ts`), database connection pool (`src/db/index.ts`), and Drizzle Kit migration scripts.
-- [ ] 02-02: Configure Redis client (`src/lib/redis.ts`) and create comprehensive database seed script with rich botanical apparel data and high-res imagery.
+- [x] 02-01: Configure Drizzle ORM schema (`src/db/schema.ts`), database connection pool (`src/db/index.ts`), and Drizzle Kit migration scripts.
+- [x] 02-02: Configure Redis client (`src/lib/redis.ts`) and create comprehensive database seed script with rich botanical apparel data and high-res imagery.
 
 ---
 
@@ -178,7 +178,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |---|:---:|:---:|:---:|
 | 1. Foundation & Botanical Sanctuary Design Tokens | 2/2 | Completed | 2026-11-27 |
-| 2. Relational Data Layer, Redis Caching & Product Seeding | 0/2 | Not started | - |
+| 2. Relational Data Layer, Redis Caching & Product Seeding | 2/2 | Completed | 2026-11-27 |
 | 3. Botanical Flagship Storefront & Trust Architecture | 0/2 | Not started | - |
 | 4. Catalog Browsing & Faceted Collection Discovery | 0/2 | Not started | - |
 | 5. Dual-Column Sticky Product Detail Page (PDP) | 0/2 | Not started | - |
