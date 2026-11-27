@@ -6,7 +6,7 @@ This roadmap defines the end-to-end execution path for building the **Wonders Gi
 
 ## Phases
 
-- [ ] **Phase 1: Foundation & Botanical Sanctuary Design Tokens** - Initialize Next.js 15 App Router, configure Tailwind tokens for Light/Dark themes, typography scales, and responsive layout shell.
+- [x] **Phase 1: Foundation & Botanical Sanctuary Design Tokens** - Initialize Next.js 15 App Router, configure Tailwind tokens for Light/Dark themes, typography scales, and responsive layout shell.
 - [ ] **Phase 2: Relational Data Layer, Redis Caching & Product Seeding** - Implement MySQL schema with Drizzle ORM, configure Redis caching client, and seed 12+ luxury botanical products.
 - [ ] **Phase 3: Botanical Flagship Storefront & Trust Architecture** - Build atmospheric harvest hero, 4-pillar trust marquee, curated product grid, and sensorial storytelling sections.
 - [ ] **Phase 4: Catalog Browsing & Faceted Collection Discovery** - Build PLP collection grid with 2/3/4 column density switcher, multi-attribute filter drawer, and quick-add size pills.
@@ -31,8 +31,8 @@ This roadmap defines the end-to-end execution path for building the **Wonders Gi
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: Initialize Next.js 15 project in `/mnt/data/Projects/wondersgirl` with TypeScript, Tailwind CSS, Lucide icons, and configure `next.config.ts` for standalone output.
-- [ ] 01-02: Implement Botanical Sanctuary theme token architecture (`globals.css`), Google Fonts (*Cormorant Garamond* and *Plus Jakarta Sans*), responsive Header, Mobile Drawer, and Footer.
+- [x] 01-01: Initialize Next.js 15 project in `/mnt/data/Projects/wondersgirl` with TypeScript, Tailwind CSS, Lucide icons, and configure `next.config.ts` for standalone output.
+- [x] 01-02: Implement Botanical Sanctuary theme token architecture (`globals.css`), Google Fonts (*Cormorant Garamond* and *Plus Jakarta Sans*), responsive Header, Mobile Drawer, and Footer.
 
 ---
 
@@ -177,7 +177,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |---|:---:|:---:|:---:|
-| 1. Foundation & Botanical Sanctuary Design Tokens | 0/2 | Not started | - |
+| 1. Foundation & Botanical Sanctuary Design Tokens | 2/2 | Completed | 2026-11-27 |
 | 2. Relational Data Layer, Redis Caching & Product Seeding | 0/2 | Not started | - |
 | 3. Botanical Flagship Storefront & Trust Architecture | 0/2 | Not started | - |
 | 4. Catalog Browsing & Faceted Collection Discovery | 0/2 | Not started | - |

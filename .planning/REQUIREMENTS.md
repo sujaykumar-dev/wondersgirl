@@ -8,11 +8,11 @@
 ## v1 Requirements
 
 ### 1. Foundation & Botanical Design Tokens (FOUN)
-- [ ] **FOUN-01**: Next.js 15 App Router scaffolded with TypeScript strict mode and `output: 'standalone'` configuration.
-- [ ] **FOUN-02**: Botanical Sanctuary CSS custom properties configured for Light Theme (*Warm Sand* `#F4EFE6`, *Sage* `#4E604A`, *Clay* `#A6634E`) and Dark Theme (*Forest Obsidian* `#121613`, *Pale Sage* `#809B7A`).
-- [ ] **FOUN-03**: Google Fonts integration for *Cormorant Garamond* (editorial display headings) and *Plus Jakarta Sans* (transactional UI).
-- [ ] **FOUN-04**: Global responsive Layout shell with announcement bar, brand emblem header, slide-in mobile navigation drawer, and footer.
-- [ ] **FOUN-05**: Interactive Light/Dark theme toggle with zero layout shift and local storage persistence.
+- [x] **FOUN-01**: Next.js 15 App Router scaffolded with TypeScript strict mode and `output: 'standalone'` configuration.
+- [x] **FOUN-02**: Botanical Sanctuary CSS custom properties configured for Light Theme (*Warm Sand* `#F4EFE6`, *Sage* `#4E604A`, *Clay* `#A6634E`) and Dark Theme (*Forest Obsidian* `#121613`, *Pale Sage* `#809B7A`).
+- [x] **FOUN-03**: Google Fonts integration for *Cormorant Garamond* (editorial display headings) and *Plus Jakarta Sans* (transactional UI).
+- [x] **FOUN-04**: Global responsive Layout shell with announcement bar, brand emblem header, slide-in mobile navigation drawer, and footer.
+- [x] **FOUN-05**: Interactive Light/Dark theme toggle with zero layout shift and local storage persistence.
 
 ### 2. Database Schema & Data Layer (DATA)
 - [ ] **DATA-01**: Drizzle ORM schema defined for MySQL (`users`, `products`, `variants`, `inventory`, `orders`, `order_items`, `carts`).
@@ -87,7 +87,7 @@
 
 | Requirement | Phase | Status |
 | :--- | :--- | :--- |
-| FOUN-01, FOUN-02, FOUN-03, FOUN-04, FOUN-05 | Phase 1: Foundation & Botanical Design Tokens | Pending |
+| FOUN-01, FOUN-02, FOUN-03, FOUN-04, FOUN-05 | Phase 1: Foundation & Botanical Design Tokens | Completed |
 | DATA-01, DATA-02, DATA-03, DATA-04 | Phase 2: Relational Data Layer & Redis Seeding | Pending |
 | STOR-01, STOR-02, STOR-03, STOR-04 | Phase 3: Botanical Flagship Storefront | Pending |
 | CAT-01, CAT-02, CAT-03, CAT-04, CAT-05 | Phase 4: Catalog & Faceted Collection Discovery | Pending |
