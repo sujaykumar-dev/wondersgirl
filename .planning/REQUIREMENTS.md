@@ -27,18 +27,18 @@
 - [x] **STOR-04**: Sensorial brand storytelling section highlighting GOTS Organic peace silk and sustainable botanical dye processes.
 
 ### 4. Catalog Browsing & Faceted Collection Discovery (CAT)
-- [ ] **CAT-01**: Collection grid with real-time density switcher supporting 2-Column (Editorial), 3-Column (Standard), and 4-Column (Dense) layouts.
-- [ ] **CAT-02**: Multi-select faceted filter drawer for *Category*, *Size*, *Conscious Fabric*, *Color Family*, and *In-Stock Only*.
-- [ ] **CAT-03**: Sorting options by Featured, Price (Low/High), Newest Harvest, and Customer Rating.
-- [ ] **CAT-04**: Interactive product cards featuring live color swatch preview swapping and quick-add size pill row.
-- [ ] **CAT-05**: Interactive wishlist heart toggle with micro-animations and persistent header count.
+- [x] **CAT-01**: Collection grid with real-time density switcher supporting 2-Column (Editorial), 3-Column (Standard), and 4-Column (Dense) layouts.
+- [x] **CAT-02**: Multi-select faceted filter drawer for *Category*, *Size*, *Conscious Fabric*, *Color Family*, and *In-Stock Only*.
+- [x] **CAT-03**: Sorting options by Featured, Price (Low/High), Newest Harvest, and Customer Rating.
+- [x] **CAT-04**: Interactive product cards featuring live color swatch preview swapping and quick-add size pill row.
+- [x] **CAT-05**: Interactive wishlist heart toggle with micro-animations and persistent header count.
 
 ### 5. Product Detail Page (PDP) Experience (PROD)
-- [ ] **PROD-01**: Dual-column sticky desktop layout with 4-thumbnail gallery rail and main image hover-zoom.
-- [ ] **PROD-02**: Interactive variant selectors (circular color swatches with active ring, size selector pills, live stock counter).
-- [ ] **PROD-03**: Sensorial transparency accordions detailing Fabric Composition, GOTS Certification, Terroir Origin, and Care Guide.
-- [ ] **PROD-04**: Klarna/Afterpay installment calculation breakdown displayed beneath price.
-- [ ] **PROD-05**: Mobile sticky bottom buy bar appearing on scroll past the primary Add-to-Bag button for effortless mobile conversion.
+- [x] **PROD-01**: Dual-column sticky desktop layout with 4-thumbnail gallery rail and main image hover-zoom.
+- [x] **PROD-02**: Interactive variant selectors (circular color swatches with active ring, size selector pills, live stock counter).
+- [x] **PROD-03**: Sensorial transparency accordions detailing Fabric Composition, GOTS Certification, Terroir Origin, and Care Guide.
+- [x] **PROD-04**: Klarna/Afterpay installment calculation breakdown displayed beneath price.
+- [x] **PROD-05**: Mobile sticky bottom buy bar appearing on scroll past the primary Add-to-Bag button for effortless mobile conversion.
 
 ### 6. Slide-Over Cart Drawer & Upsell Engine (CART)
 - [ ] **CART-01**: Global slide-over cart drawer with smooth enter/exit animations and backdrop blur.
@@ -90,8 +90,8 @@
 | FOUN-01, FOUN-02, FOUN-03, FOUN-04, FOUN-05 | Phase 1: Foundation & Botanical Design Tokens | Completed |
 | DATA-01, DATA-02, DATA-03, DATA-04 | Phase 2: Relational Data Layer & Redis Seeding | Completed |
 | STOR-01, STOR-02, STOR-03, STOR-04 | Phase 3: Botanical Flagship Storefront | Completed |
-| CAT-01, CAT-02, CAT-03, CAT-04, CAT-05 | Phase 4: Catalog & Faceted Collection Discovery | Pending |
-| PROD-01, PROD-02, PROD-03, PROD-04, PROD-05 | Phase 5: Dual-Column Sticky Product Detail Page | Pending |
+| CAT-01, CAT-02, CAT-03, CAT-04, CAT-05 | Phase 4: Catalog & Faceted Collection Discovery | Completed |
+| PROD-01, PROD-02, PROD-03, PROD-04, PROD-05 | Phase 5: Dual-Column Sticky Product Detail Page | Completed |
 | CART-01, CART-02, CART-03, CART-04, CART-05 | Phase 6: Slide-Over Cart Drawer & Upsell Engine | Pending |
 | CHK-01, CHK-02, CHK-03, CHK-04, CHK-05 | Phase 7: Checkout Engine & Dual Payment Gateways | Pending |
 | ACC-01, ACC-02, ACC-03 | Phase 8: User Accounts & VIP Wonders Circle | Pending |

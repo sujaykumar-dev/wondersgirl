@@ -10,7 +10,7 @@ This roadmap defines the end-to-end execution path for building the **Wonders Gi
 - [x] **Phase 2: Relational Data Layer, Redis Caching & Product Seeding** - Implement MySQL schema with Drizzle ORM, configure Redis caching client, and seed 12+ luxury botanical products.
 - [x] **Phase 3: Botanical Flagship Storefront & Trust Architecture** - Build atmospheric harvest hero, 4-pillar trust marquee, curated product grid, and sensorial storytelling sections.
 - [x] **Phase 4: Catalog Browsing & Faceted Collection Discovery** - Build PLP collection grid with 2/3/4 column density switcher, multi-attribute filter drawer, and quick-add size pills.
-- [ ] **Phase 5: Dual-Column Sticky Product Detail Page (PDP)** - Implement dual-column PDP with 4-thumbnail gallery zoom, live color/size swatches, transparency accordions, and sticky mobile buy bar.
+- [x] **Phase 5: Dual-Column Sticky Product Detail Page (PDP)** - Implement dual-column PDP with 4-thumbnail gallery zoom, live color/size swatches, transparency accordions, and sticky mobile buy bar.
 - [ ] **Phase 6: Slide-Over Cart Drawer, Redis State & In-Cart Upsells** - Build slide-over cart drawer with $500 free shipping progress meter, sub-5ms Redis state sync, and smart one-click upsells.
 - [ ] **Phase 7: Checkout Engine, Dual Payment Gateways & Stock Reservation** - Build checkout flow with Zod validation, atomic Redis Lua inventory reservation, Stripe Elements, and Razorpay UPI.
 - [ ] **Phase 8: User Accounts, VIP Wonders Circle & Order History** - Implement passwordless magic links, Google OAuth, customer order history dashboard, and loyalty tier perks.
@@ -98,8 +98,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: Implement PDP responsive layout with gallery rail, high-res hover zoom, and sticky buy box container.
-- [ ] 05-02: Implement variant state management, stock indicator, transparency accordions, Klarna breakdown, and mobile sticky bottom bar.
+- [x] 05-01: Implement PDP responsive layout with gallery rail, high-res hover zoom, and sticky buy box container.
+- [x] 05-02: Implement variant state management, stock indicator, transparency accordions, Klarna breakdown, and mobile sticky bottom bar.
 
 ---
 
@@ -181,7 +181,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 2. Relational Data Layer, Redis Caching & Product Seeding | 2/2 | Completed | 2026-11-27 |
 | 3. Botanical Flagship Storefront & Trust Architecture | 2/2 | Completed | 2026-11-27 |
 | 4. Catalog Browsing & Faceted Collection Discovery | 2/2 | Completed | 2026-11-27 |
-| 5. Dual-Column Sticky Product Detail Page (PDP) | 0/2 | Not started | - |
+| 5. Dual-Column Sticky Product Detail Page (PDP) | 2/2 | Completed | 2026-11-27 |
 | 6. Slide-Over Cart Drawer, Redis State & In-Cart Upsells | 0/2 | Not started | - |
 | 7. Checkout Engine, Dual Payment Gateways & Stock Reservation | 0/3 | Not started | - |
 | 8. User Accounts, VIP Wonders Circle & Order History | 0/2 | Not started | - |
