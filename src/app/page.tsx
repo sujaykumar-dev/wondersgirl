@@ -2,50 +2,10 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Sparkles, Leaf, Shield, CheckCircle2, Heart } from 'lucide-react';
+import { getFeaturedProducts } from '@/lib/catalog';
 
-export default function Home() {
-  const featuredProducts = [
-    {
-      id: 'wg-01',
-      title: 'Riviera Peace Silk Kimono Robe',
-      price: '$248.00',
-      terroir: 'Wild Forest Silk · Provence',
-      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
-      badge: 'Limited Harvest',
-      colors: ['#4E604A', '#E8E1D5', '#A6634E'],
-      sizes: ['XS', 'S', 'M', 'L'],
-    },
-    {
-      id: 'wg-02',
-      title: 'Highland Brushed Alpaca Cardigan',
-      price: '$310.00',
-      terroir: 'Regenerative Alpaca · Andes Highlands',
-      image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
-      badge: 'Bestseller',
-      colors: ['#2D332D', '#D1846E', '#809B7A'],
-      sizes: ['S', 'M', 'L'],
-    },
-    {
-      id: 'wg-03',
-      title: 'Botanical Calendula Body Elixir (100ml)',
-      price: '$86.00',
-      terroir: 'Solar-Infused Calendula · Grasse',
-      image: 'https://images.unsplash.com/photo-1608248597359-0a6316fa7439?auto=format&fit=crop&w=800&q=80',
-      badge: 'Cold-Pressed',
-      colors: ['#C6923C'],
-      sizes: ['100ml'],
-    },
-    {
-      id: 'wg-04',
-      title: 'Nocturne Silk Slip Dress',
-      price: '$198.00',
-      terroir: 'Mulberry Peace Silk · Como',
-      image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80',
-      badge: 'New Harvest',
-      colors: ['#121613', '#4E604A', '#F4EFE6'],
-      sizes: ['XS', 'S', 'M', 'L'],
-    },
-  ];
+export default async function Home() {
+  const featuredProducts = await getFeaturedProducts();
 
   return (
     <div className="w-full">
@@ -193,77 +153,85 @@ export default function Home() {
 
         {/* Product Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {featuredProducts.map((product) => (
-            <div
-              key={product.id}
-              className="group rounded-3xl bg-[var(--wg-bg-surface)] border border-[var(--wg-border-subtle)] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-            >
-              <div className="relative aspect-[3/4] overflow-hidden bg-[var(--wg-bg-subtle)]">
-                <Image
-                  src={product.image}
-                  alt={product.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-                {/* Badge */}
-                <span className="absolute top-3 left-3 text-[10px] tracking-wider uppercase font-semibold px-2.5 py-1 rounded-full bg-[var(--wg-bg-surface)]/90 backdrop-blur-sm text-[var(--wg-text-primary)] border border-[var(--wg-border-subtle)]">
-                  {product.badge}
-                </span>
+          {featuredProducts.map((product) => {
+            const primaryVariant = product.variants[0];
+            const uniqueColors = Array.from(new Set(product.variants.map((v) => v.colorHex)));
+            const uniqueSizes = Array.from(new Set(product.variants.map((v) => v.size)));
 
-                {/* Wishlist Button */}
-                <button
-                  type="button"
-                  aria-label="Add to wishlist"
-                  className="absolute top-3 right-3 p-2 rounded-full bg-[var(--wg-bg-surface)]/80 backdrop-blur-sm text-[var(--wg-text-secondary)] hover:text-[var(--wg-accent-clay)] hover:bg-[var(--wg-bg-surface)] transition-all"
-                >
-                  <Heart className="w-4 h-4" />
-                </button>
+            return (
+              <div
+                key={product.id}
+                className="group rounded-3xl bg-[var(--wg-bg-surface)] border border-[var(--wg-border-subtle)] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+              >
+                <div className="relative aspect-[3/4] overflow-hidden bg-[var(--wg-bg-subtle)]">
+                  <Image
+                    src={primaryVariant?.imageUrl || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'}
+                    alt={product.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                  {/* Badge */}
+                  {product.badge && (
+                    <span className="absolute top-3 left-3 text-[10px] tracking-wider uppercase font-semibold px-2.5 py-1 rounded-full bg-[var(--wg-bg-surface)]/90 backdrop-blur-sm text-[var(--wg-text-primary)] border border-[var(--wg-border-subtle)]">
+                      {product.badge}
+                    </span>
+                  )}
 
-                {/* Quick Add Size Pill Row on Hover */}
-                <div className="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-1.5 p-2 rounded-2xl bg-[var(--wg-bg-surface)]/95 backdrop-blur-md shadow-lg border border-[var(--wg-border-subtle)]">
-                  <span className="text-[10px] uppercase font-bold text-[var(--wg-text-muted)] mr-1">Quick Add:</span>
-                  {product.sizes.map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      className="px-2 py-1 rounded-lg text-xs font-semibold hover:bg-[var(--wg-accent-sage)] hover:text-white transition-colors text-[var(--wg-text-primary)]"
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                  {/* Wishlist Button */}
+                  <button
+                    type="button"
+                    aria-label="Add to wishlist"
+                    className="absolute top-3 right-3 p-2 rounded-full bg-[var(--wg-bg-surface)]/80 backdrop-blur-sm text-[var(--wg-text-secondary)] hover:text-[var(--wg-accent-clay)] hover:bg-[var(--wg-bg-surface)] transition-all"
+                  >
+                    <Heart className="w-4 h-4" />
+                  </button>
 
-              {/* Product Info */}
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="text-[10px] tracking-wider uppercase font-medium text-[var(--wg-accent-clay)]">
-                    {product.terroir}
-                  </span>
-                  <h3 className="font-serif text-lg text-[var(--wg-text-primary)] mt-1 font-normal group-hover:text-[var(--wg-accent-sage)] transition-colors line-clamp-1">
-                    {product.title}
-                  </h3>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-[var(--wg-border-subtle)] flex items-center justify-between">
-                  <span className="font-mono text-sm font-medium text-[var(--wg-text-primary)]">
-                    {product.price}
-                  </span>
-                  {/* Swatches */}
-                  <div className="flex items-center gap-1.5">
-                    {product.colors.map((color, i) => (
-                      <span
-                        key={i}
-                        className="w-3 h-3 rounded-full border border-black/10 dark:border-white/20 shadow-xs"
-                        style={{ backgroundColor: color }}
-                      />
+                  {/* Quick Add Size Pill Row on Hover */}
+                  <div className="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-1.5 p-2 rounded-2xl bg-[var(--wg-bg-surface)]/95 backdrop-blur-md shadow-lg border border-[var(--wg-border-subtle)]">
+                    <span className="text-[10px] uppercase font-bold text-[var(--wg-text-muted)] mr-1">Quick Add:</span>
+                    {uniqueSizes.map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        className="px-2 py-1 rounded-lg text-xs font-semibold hover:bg-[var(--wg-accent-sage)] hover:text-white transition-colors text-[var(--wg-text-primary)]"
+                      >
+                        {size}
+                      </button>
                     ))}
                   </div>
                 </div>
+
+                {/* Product Info */}
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[10px] tracking-wider uppercase font-medium text-[var(--wg-accent-clay)]">
+                      {product.terroirOrigin}
+                    </span>
+                    <h3 className="font-serif text-lg text-[var(--wg-text-primary)] mt-1 font-normal group-hover:text-[var(--wg-accent-sage)] transition-colors line-clamp-1">
+                      {product.title}
+                    </h3>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-[var(--wg-border-subtle)] flex items-center justify-between">
+                    <span className="font-mono text-sm font-medium text-[var(--wg-text-primary)]">
+                      ${primaryVariant ? (primaryVariant.priceCents / 100).toFixed(2) : '0.00'}
+                    </span>
+                    {/* Swatches */}
+                    <div className="flex items-center gap-1.5">
+                      {uniqueColors.map((color, i) => (
+                        <span
+                          key={i}
+                          className="w-3 h-3 rounded-full border border-black/10 dark:border-white/20 shadow-xs"
+                          style={{ backgroundColor: color }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
