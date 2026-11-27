@@ -1,15 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, ShoppingBag, Heart, Menu } from 'lucide-react';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { MobileNav } from './MobileNav';
+import { useWishlistStore } from '@/lib/wishlistStore';
 
 export function Header() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [cartCount, setCartCount] = useState(2); // Initial demo count for verification
-  const [wishlistCount, setWishlistCount] = useState(3);
+  const [mounted, setMounted] = useState(false);
+  const wishlistItems = useWishlistStore((state) => state.items);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const wishlistCount = mounted ? wishlistItems.length : 0;
 
   return (
     <>

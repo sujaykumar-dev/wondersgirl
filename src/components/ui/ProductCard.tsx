@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Heart, ShoppingBag, Check } from 'lucide-react';
 import { SeedProduct } from '@/db/seed';
+import { useWishlistStore } from '@/lib/wishlistStore';
 
 interface ProductCardProps {
   product: SeedProduct;
@@ -16,8 +17,16 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
   const [selectedVariantId, setSelectedVariantId] = useState<string>(
     product.variants[0]?.id || ''
   );
-  const [isWishlisted, setIsWishlisted] = useState<boolean>(false);
+  const [mounted, setMounted] = useState(false);
   const [addedSize, setAddedSize] = useState<string | null>(null);
+
+  const { toggleItem, hasItem } = useWishlistStore();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isWishlisted = mounted ? hasItem(product.id) : false;
 
   const activeVariant =
     product.variants.find((v) => v.id === selectedVariantId) || product.variants[0];
@@ -57,7 +66,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
   const handleWishlistToggle = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsWishlisted(!isWishlisted);
+    toggleItem(product);
   };
 
   const formattedPrice = `$${(activeVariant.priceCents / 100).toFixed(2)}`;
