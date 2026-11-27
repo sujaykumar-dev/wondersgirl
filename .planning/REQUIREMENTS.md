@@ -21,10 +21,10 @@
 - [x] **DATA-04**: Database seeder script creating 12+ luxury botanical products with variants (Color/Size), stock quantities, terroir metadata, and lifestyle imagery.
 
 ### 3. Storefront Homepage & Trust Architecture (STOR)
-- [ ] **STOR-01**: Atmospheric Hero banner featuring the seasonal harvest capsule with responsive typography and dual CTA pills.
-- [ ] **STOR-02**: 4-pillar trust marquee: Ethical Sourcing, Carbon-Neutral Delivery, 30-Day Easy Returns, Personal Concierge.
-- [ ] **STOR-03**: Curated "Sanctuary Harvest" product showcase section with secondary image hover-swap and terroir origin badges.
-- [ ] **STOR-04**: Sensorial brand storytelling section highlighting GOTS Organic peace silk and sustainable botanical dye processes.
+- [x] **STOR-01**: Atmospheric Hero banner featuring the seasonal harvest capsule with responsive typography and dual CTA pills.
+- [x] **STOR-02**: 4-pillar trust marquee: Ethical Sourcing, Carbon-Neutral Delivery, 30-Day Easy Returns, Personal Concierge.
+- [x] **STOR-03**: Curated "Sanctuary Harvest" product showcase section with secondary image hover-swap and terroir origin badges.
+- [x] **STOR-04**: Sensorial brand storytelling section highlighting GOTS Organic peace silk and sustainable botanical dye processes.
 
 ### 4. Catalog Browsing & Faceted Collection Discovery (CAT)
 - [ ] **CAT-01**: Collection grid with real-time density switcher supporting 2-Column (Editorial), 3-Column (Standard), and 4-Column (Dense) layouts.
@@ -89,7 +89,7 @@
 | :--- | :--- | :--- |
 | FOUN-01, FOUN-02, FOUN-03, FOUN-04, FOUN-05 | Phase 1: Foundation & Botanical Design Tokens | Completed |
 | DATA-01, DATA-02, DATA-03, DATA-04 | Phase 2: Relational Data Layer & Redis Seeding | Completed |
-| STOR-01, STOR-02, STOR-03, STOR-04 | Phase 3: Botanical Flagship Storefront | Pending |
+| STOR-01, STOR-02, STOR-03, STOR-04 | Phase 3: Botanical Flagship Storefront | Completed |
 | CAT-01, CAT-02, CAT-03, CAT-04, CAT-05 | Phase 4: Catalog & Faceted Collection Discovery | Pending |
 | PROD-01, PROD-02, PROD-03, PROD-04, PROD-05 | Phase 5: Dual-Column Sticky Product Detail Page | Pending |
 | CART-01, CART-02, CART-03, CART-04, CART-05 | Phase 6: Slide-Over Cart Drawer & Upsell Engine | Pending |
