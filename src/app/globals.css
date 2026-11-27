@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Botanical Sanctuary - Light Theme ("Warm Sand & Wild Sage") */
+  --wg-bg-page: #F4EFE6;
+  --wg-bg-surface: #FFFFFF;
+  --wg-bg-subtle: #E8E1D5;
+  --wg-text-primary: #2D332D;
+  --wg-text-secondary: #6B7269;
+  --wg-text-muted: #8C948A;
+  --wg-accent-sage: #4E604A;
+  --wg-accent-sage-hover: #3C4B39;
+  --wg-accent-clay: #A6634E;
+  --wg-accent-clay-hover: #8D513F;
+  --wg-accent-ochre: #C6923C;
+  --wg-border-subtle: rgba(45, 51, 45, 0.12);
+  --wg-border-focus: #4E604A;
+  --wg-badge-bg: #E3DDD1;
+  --wg-radius: 16px;
+  --wg-radius-pill: 9999px;
+  --wg-shadow-soft: 0 4px 20px -2px rgba(45, 51, 45, 0.06);
+  --wg-shadow-hover: 0 12px 32px -4px rgba(45, 51, 45, 0.12);
+
+  /* Fallback aliases */
+  --background: var(--wg-bg-page);
+  --foreground: var(--wg-text-primary);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+.dark {
+  /* Botanical Sanctuary - Dark Theme ("Forest Obsidian & Pale Sage") */
+  --wg-bg-page: #121613;
+  --wg-bg-surface: #1B211D;
+  --wg-bg-subtle: #252D27;
+  --wg-text-primary: #EDF1EC;
+  --wg-text-secondary: #9BA59A;
+  --wg-text-muted: #6E776D;
+  --wg-accent-sage: #809B7A;
+  --wg-accent-sage-hover: #96B290;
+  --wg-accent-clay: #D1846E;
+  --wg-accent-clay-hover: #DC9884;
+  --wg-accent-ochre: #E0AB57;
+  --wg-border-subtle: rgba(237, 241, 236, 0.12);
+  --wg-border-focus: #809B7A;
+  --wg-badge-bg: #222B24;
+  --wg-shadow-soft: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+  --wg-shadow-hover: 0 12px 36px -4px rgba(0, 0, 0, 0.5);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--wg-bg-page);
+  --foreground: var(--wg-text-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--wg-bg-page);
+  color: var(--wg-text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display, .font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+/* Botanical Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--wg-bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wg-accent-sage);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wg-text-secondary);
 }
