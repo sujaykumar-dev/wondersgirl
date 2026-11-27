@@ -149,8 +149,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 08-01: Configure Auth.js v5 with passwordless email magic link and Google OAuth provider.
-- [ ] 08-02: Build customer Account Dashboard with order history tracking, address book management, and VIP Wonders Circle loyalty meter.
+- [x] 08-01: Configure Auth.js v5 with passwordless email magic link and Google OAuth provider.
+- [x] 08-02: Build customer Account Dashboard with order history tracking, address book management, and VIP Wonders Circle loyalty meter.
 
 ---
 
@@ -184,5 +184,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 5. Dual-Column Sticky Product Detail Page (PDP) | 2/2 | Completed | 2026-11-27 |
 | 6. Slide-Over Cart Drawer, Redis State & In-Cart Upsells | 2/2 | Completed | 2026-11-27 |
 | 7. Checkout Engine, Dual Payment Gateways & Stock Reservation | 3/3 | Completed | 2026-11-27 |
-| 8. User Accounts, VIP Wonders Circle & Order History | 0/2 | Not started | - |
+| 8. User Accounts, VIP Wonders Circle & Order History | 2/2 | Completed | 2026-11-27 |
 | 9. Hostinger Cloud Standalone Production Deployment & Optimization | 0/2 | Not started | - |

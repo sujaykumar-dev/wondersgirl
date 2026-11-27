@@ -1,0 +1,207 @@
+import crypto from 'crypto';
+import { cookies } from 'next/headers';
+import { redis } from './redis';
+import { db, users, checkDatabaseConnection } from '@/db';
+import { eq } from 'drizzle-orm';
+
+const AUTH_SECRET = process.env.AUTH_SECRET || 'wondersgirl-botanical-sanctuary-auth-secret-key-2026';
+const COOKIE_NAME = 'wg_session';
+
+export interface UserSession {
+  id: string;
+  email: string;
+  name: string;
+  loyaltyTier: 'Silver Sage' | 'Golden Ochre' | 'Obsidian Sanctum';
+  loyaltyPoints: number;
+}
+
+// In-memory fallback for magic tokens when Redis is reconnecting
+const memoryMagicTokens = new Map<string, { email: string; expiresAt: number }>();
+// In-memory fallback for registered users in demo mode
+const memoryUsers = new Map<string, UserSession>([
+  [
+    'patron.clara@sanctuary.com',
+    {
+      id: 'usr_clara_vaugirard',
+      email: 'patron.clara@sanctuary.com',
+      name: 'Clara de Vaugirard',
+      loyaltyTier: 'Golden Ochre',
+      loyaltyPoints: 680,
+    },
+  ],
+]);
+
+/**
+ * Sign session payload with HMAC-SHA256
+ */
+export function signSessionPayload(data: object): string {
+  const payload = Buffer.from(JSON.stringify(data)).toString('base64url');
+  const signature = crypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
+  return `${payload}.${signature}`;
+}
+
+/**
+ * Verify HMAC-SHA256 session token
+ */
+export function verifySessionToken(token: string): UserSession | null {
+  try {
+    const [payload, signature] = token.split('.');
+    if (!payload || !signature) return null;
+
+    const expectedSig = crypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
+    if (signature !== expectedSig) return null;
+
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!data.id || !data.email) return null;
+    return data as UserSession;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Generate cryptographic magic link token (15-min TTL)
+ */
+export async function createMagicLink(email: string): Promise<{ token: string; url: string }> {
+  const cleanEmail = email.trim().toLowerCase();
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = Date.now() + 15 * 60 * 1000;
+
+  try {
+    if (redis) {
+      await redis.set(`wg:magic_token:${token}`, cleanEmail, 'EX', 900);
+    } else {
+      memoryMagicTokens.set(token, { email: cleanEmail, expiresAt });
+    }
+  } catch (err) {
+    console.warn('Redis magic token error, using memory fallback:', (err as Error).message);
+    memoryMagicTokens.set(token, { email: cleanEmail, expiresAt });
+  }
+
+  const origin = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+  const url = `${origin}/api/auth/verify?token=${token}`;
+  return { token, url };
+}
+
+/**
+ * Verify magic link token
+ */
+export async function verifyMagicToken(token: string): Promise<string | null> {
+  try {
+    if (redis) {
+      const email = await redis.get(`wg:magic_token:${token}`);
+      if (email) {
+        await redis.del(`wg:magic_token:${token}`);
+        return email;
+      }
+    }
+  } catch (err) {
+    console.warn('Redis read token error, trying memory fallback:', (err as Error).message);
+  }
+
+  const mem = memoryMagicTokens.get(token);
+  if (mem && mem.expiresAt > Date.now()) {
+    memoryMagicTokens.delete(token);
+    return mem.email;
+  }
+
+  return null;
+}
+
+/**
+ * Find or create user in MySQL / memory
+ */
+export async function findOrCreateUser(email: string, name?: string): Promise<UserSession> {
+  const cleanEmail = email.trim().toLowerCase();
+  const dbConnected = await checkDatabaseConnection();
+
+  if (dbConnected) {
+    try {
+      const existing = await db.select().from(users).where(eq(users.email, cleanEmail)).limit(1);
+      if (existing.length > 0) {
+        const u = existing[0];
+        return {
+          id: u.id,
+          email: u.email,
+          name: u.name || cleanEmail.split('@')[0],
+          loyaltyTier: (u.loyaltyTier as 'Silver Sage' | 'Golden Ochre' | 'Obsidian Sanctum') || 'Silver Sage',
+          loyaltyPoints: u.loyaltyPoints || 100,
+        };
+      }
+
+      // Create new user with 100 welcome loyalty points
+      const newUserId = `usr_${crypto.randomBytes(8).toString('hex')}`;
+      const defaultName = name || cleanEmail.split('@')[0];
+      await db.insert(users).values({
+        id: newUserId,
+        email: cleanEmail,
+        name: defaultName,
+        loyaltyTier: 'Silver Sage',
+        loyaltyPoints: 100,
+      });
+
+      return {
+        id: newUserId,
+        email: cleanEmail,
+        name: defaultName,
+        loyaltyTier: 'Silver Sage',
+        loyaltyPoints: 100,
+      };
+    } catch (err) {
+      console.warn('Error querying users table, using fallback:', (err as Error).message);
+    }
+  }
+
+  // Memory fallback
+  const existingMem = memoryUsers.get(cleanEmail);
+  if (existingMem) return existingMem;
+
+  const newMem: UserSession = {
+    id: `usr_${crypto.randomBytes(8).toString('hex')}`,
+    email: cleanEmail,
+    name: name || cleanEmail.split('@')[0],
+    loyaltyTier: 'Silver Sage',
+    loyaltyPoints: 100,
+  };
+  memoryUsers.set(cleanEmail, newMem);
+  return newMem;
+}
+
+/**
+ * Get current authenticated user from session cookie
+ */
+export async function getCurrentUser(): Promise<UserSession | null> {
+  try {
+    const cookieStore = await cookies();
+    const sessionCookie = cookieStore.get(COOKIE_NAME);
+    if (!sessionCookie || !sessionCookie.value) {
+      return null;
+    }
+    return verifySessionToken(sessionCookie.value);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Set session cookie
+ */
+export async function setSessionCookie(user: UserSession): Promise<void> {
+  const cookieStore = await cookies();
+  const token = signSessionPayload(user);
+  cookieStore.set(COOKIE_NAME, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 30 * 24 * 60 * 60, // 30 days
+    path: '/',
+  });
+}
+
+/**
+ * Clear session cookie
+ */
+export async function clearSessionCookie(): Promise<void> {
+  const cookieStore = await cookies();
+  cookieStore.delete(COOKIE_NAME);
+}

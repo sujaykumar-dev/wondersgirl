@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, ShoppingBag, Heart, Menu } from 'lucide-react';
+import { Search, ShoppingBag, Heart, Menu, User } from 'lucide-react';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { MobileNav } from './MobileNav';
 import { useWishlistStore } from '@/lib/wishlistStore';
@@ -132,6 +132,15 @@ export function Header() {
                 </span>
               )}
             </button>
+
+            {/* Patron Account Link */}
+            <Link
+              href="/account"
+              className="p-2 rounded-full text-[var(--wg-text-secondary)] hover:text-[var(--wg-accent-sage)] hover:bg-[var(--wg-bg-subtle)] transition-colors"
+              aria-label="Patron Sanctuary Account"
+            >
+              <User className="w-5 h-5" />
+            </Link>
 
             {/* Theme Toggle (Light/Dark) */}
             <ThemeToggle />
