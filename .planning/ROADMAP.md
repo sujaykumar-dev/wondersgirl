@@ -9,7 +9,7 @@ This roadmap defines the end-to-end execution path for building the **Wonders Gi
 - [x] **Phase 1: Foundation & Botanical Sanctuary Design Tokens** - Initialize Next.js 15 App Router, configure Tailwind tokens for Light/Dark themes, typography scales, and responsive layout shell.
 - [x] **Phase 2: Relational Data Layer, Redis Caching & Product Seeding** - Implement MySQL schema with Drizzle ORM, configure Redis caching client, and seed 12+ luxury botanical products.
 - [x] **Phase 3: Botanical Flagship Storefront & Trust Architecture** - Build atmospheric harvest hero, 4-pillar trust marquee, curated product grid, and sensorial storytelling sections.
-- [ ] **Phase 4: Catalog Browsing & Faceted Collection Discovery** - Build PLP collection grid with 2/3/4 column density switcher, multi-attribute filter drawer, and quick-add size pills.
+- [x] **Phase 4: Catalog Browsing & Faceted Collection Discovery** - Build PLP collection grid with 2/3/4 column density switcher, multi-attribute filter drawer, and quick-add size pills.
 - [ ] **Phase 5: Dual-Column Sticky Product Detail Page (PDP)** - Implement dual-column PDP with 4-thumbnail gallery zoom, live color/size swatches, transparency accordions, and sticky mobile buy bar.
 - [ ] **Phase 6: Slide-Over Cart Drawer, Redis State & In-Cart Upsells** - Build slide-over cart drawer with $500 free shipping progress meter, sub-5ms Redis state sync, and smart one-click upsells.
 - [ ] **Phase 7: Checkout Engine, Dual Payment Gateways & Stock Reservation** - Build checkout flow with Zod validation, atomic Redis Lua inventory reservation, Stripe Elements, and Razorpay UPI.
@@ -81,8 +81,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: Implement PLP layout with 2/3/4 column density switcher and faceted filter drawer sidebar using URL search params.
-- [ ] 04-02: Implement interactive Product Card component with image flip, dynamic swatch swapping, hover size pills, and wishlist store.
+- [x] 04-01: Implement PLP layout with 2/3/4 column density switcher and faceted filter drawer sidebar using URL search params.
+- [x] 04-02: Implement interactive Product Card component with image flip, dynamic swatch swapping, hover size pills, and wishlist store.
 
 ---
 
@@ -180,7 +180,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 1. Foundation & Botanical Sanctuary Design Tokens | 2/2 | Completed | 2026-11-27 |
 | 2. Relational Data Layer, Redis Caching & Product Seeding | 2/2 | Completed | 2026-11-27 |
 | 3. Botanical Flagship Storefront & Trust Architecture | 2/2 | Completed | 2026-11-27 |
-| 4. Catalog Browsing & Faceted Collection Discovery | 0/2 | Not started | - |
+| 4. Catalog Browsing & Faceted Collection Discovery | 2/2 | Completed | 2026-11-27 |
 | 5. Dual-Column Sticky Product Detail Page (PDP) | 0/2 | Not started | - |
 | 6. Slide-Over Cart Drawer, Redis State & In-Cart Upsells | 0/2 | Not started | - |
 | 7. Checkout Engine, Dual Payment Gateways & Stock Reservation | 0/3 | Not started | - |
