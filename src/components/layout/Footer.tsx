@@ -23,6 +23,8 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row gap-3">
             <input
               type="email"
+              id="newsletter-email"
+              name="email"
               placeholder="Enter your email address"
               className="flex-1 px-5 py-3.5 rounded-full bg-[var(--wg-bg-subtle)] border border-[var(--wg-border-subtle)] text-[var(--wg-text-primary)] placeholder-[var(--wg-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--wg-accent-sage)] text-sm"
               aria-label="Email address for newsletter"
