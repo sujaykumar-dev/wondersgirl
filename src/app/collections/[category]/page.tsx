@@ -32,6 +32,16 @@ const categoryMetaMap: Record<
     description:
       'Belgian stonewashed linen bedding, peace silk pillowcases, and natural wardrobe moth-defense sachets.',
   },
+  growth: {
+    title: 'Ambition & Growth',
+    description:
+      'Mindful intention stationery, artisan bound daily journals, and creative entrepreneurship folios for the modern visionary.',
+  },
+  capsules: {
+    title: 'Bespoke Terroir Capsules',
+    description:
+      'Numbered limited small-batch editions dyed with solar Mediterranean flora in Provence micro-cooperatives.',
+  },
   harvest: {
     title: 'Autumn Harvest Capsule 2026',
     description:

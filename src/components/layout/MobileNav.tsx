@@ -19,6 +19,8 @@ export function MobileNav({ isOpen, onClose, cartCount, wishlistCount }: MobileN
     { label: 'Organic Peace Silk', href: '/collections/silk' },
     { label: 'Regenerative Knitwear', href: '/collections/knitwear' },
     { label: 'Botanical Apothecary', href: '/collections/apothecary' },
+    { label: 'Ambition & Growth', href: '/collections/growth' },
+    { label: 'Interactive Lookbook', href: '/lookbook', badge: 'Hotspots' },
     { label: 'Terroir & Sourcing Story', href: '/story' },
   ];
 

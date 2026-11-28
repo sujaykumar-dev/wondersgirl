@@ -45,12 +45,12 @@ export function Header() {
           </div>
 
           {/* Desktop Nav Links - Left */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-7">
             <Link
               href="/collections/harvest"
               className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
             >
-              Harvest Capsule
+              Harvest
             </Link>
             <Link
               href="/collections/silk"
@@ -62,7 +62,13 @@ export function Header() {
               href="/collections/knitwear"
               className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
             >
-              Conscious Knitwear
+              Knitwear
+            </Link>
+            <Link
+              href="/collections/growth"
+              className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
+            >
+              Growth & Stationery
             </Link>
           </nav>
 
@@ -80,12 +86,18 @@ export function Header() {
 
           {/* Desktop Nav Links - Right & Action Icons */}
           <div className="flex items-center gap-4 sm:gap-6">
-            <nav className="hidden lg:flex items-center gap-8 mr-2">
+            <nav className="hidden lg:flex items-center gap-7 mr-2">
               <Link
                 href="/collections/apothecary"
                 className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
               >
                 Apothecary
+              </Link>
+              <Link
+                href="/lookbook"
+                className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
+              >
+                Lookbook
               </Link>
               <Link
                 href="/story"

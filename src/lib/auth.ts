@@ -7,10 +7,13 @@ import { eq } from 'drizzle-orm';
 const AUTH_SECRET = process.env.AUTH_SECRET || 'wondersgirl-botanical-sanctuary-auth-secret-key-2026';
 const COOKIE_NAME = 'wg_session';
 
+export type UserRole = 'super_admin' | 'artisan_vendor' | 'patron' | 'guest';
+
 export interface UserSession {
   id: string;
   email: string;
   name: string;
+  role: UserRole;
   loyaltyTier: 'Silver Sage' | 'Golden Ochre' | 'Obsidian Sanctum';
   loyaltyPoints: number;
 }
@@ -20,11 +23,34 @@ const memoryMagicTokens = new Map<string, { email: string; expiresAt: number }>(
 // In-memory fallback for registered users in demo mode
 const memoryUsers = new Map<string, UserSession>([
   [
+    'admin@wondersgirl.com',
+    {
+      id: 'usr_super_admin_01',
+      email: 'admin@wondersgirl.com',
+      name: 'Eleanor Vance (Head of Atelier)',
+      role: 'super_admin',
+      loyaltyTier: 'Obsidian Sanctum',
+      loyaltyPoints: 9999,
+    },
+  ],
+  [
+    'artisan.elise@provencesilk.com',
+    {
+      id: 'usr_artisan_elise',
+      email: 'artisan.elise@provencesilk.com',
+      name: 'Élise Laurent (Provence Silk Loom)',
+      role: 'artisan_vendor',
+      loyaltyTier: 'Golden Ochre',
+      loyaltyPoints: 1200,
+    },
+  ],
+  [
     'patron.clara@sanctuary.com',
     {
       id: 'usr_clara_vaugirard',
       email: 'patron.clara@sanctuary.com',
       name: 'Clara de Vaugirard',
+      role: 'patron',
       loyaltyTier: 'Golden Ochre',
       loyaltyPoints: 680,
     },
@@ -124,9 +150,18 @@ export async function findOrCreateUser(email: string, name?: string): Promise<Us
           id: u.id,
           email: u.email,
           name: u.name || cleanEmail.split('@')[0],
+          role: (u.role as UserRole) || 'patron',
           loyaltyTier: (u.loyaltyTier as 'Silver Sage' | 'Golden Ochre' | 'Obsidian Sanctum') || 'Silver Sage',
           loyaltyPoints: u.loyaltyPoints || 100,
         };
+      }
+
+      // Determine initial role
+      let initialRole: UserRole = 'patron';
+      if (cleanEmail === 'admin@wondersgirl.com' || cleanEmail.endsWith('@wondersgirl.com')) {
+        initialRole = 'super_admin';
+      } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan')) {
+        initialRole = 'artisan_vendor';
       }
 
       // Create new user with 100 welcome loyalty points
@@ -136,6 +171,7 @@ export async function findOrCreateUser(email: string, name?: string): Promise<Us
         id: newUserId,
         email: cleanEmail,
         name: defaultName,
+        role: initialRole,
         loyaltyTier: 'Silver Sage',
         loyaltyPoints: 100,
       });
@@ -144,6 +180,7 @@ export async function findOrCreateUser(email: string, name?: string): Promise<Us
         id: newUserId,
         email: cleanEmail,
         name: defaultName,
+        role: initialRole,
         loyaltyTier: 'Silver Sage',
         loyaltyPoints: 100,
       };
@@ -156,10 +193,18 @@ export async function findOrCreateUser(email: string, name?: string): Promise<Us
   const existingMem = memoryUsers.get(cleanEmail);
   if (existingMem) return existingMem;
 
+  let initialRole: UserRole = 'patron';
+  if (cleanEmail === 'admin@wondersgirl.com' || cleanEmail.endsWith('@wondersgirl.com')) {
+    initialRole = 'super_admin';
+  } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan')) {
+    initialRole = 'artisan_vendor';
+  }
+
   const newMem: UserSession = {
     id: `usr_${crypto.randomBytes(8).toString('hex')}`,
     email: cleanEmail,
     name: name || cleanEmail.split('@')[0],
+    role: initialRole,
     loyaltyTier: 'Silver Sage',
     loyaltyPoints: 100,
   };

@@ -16,7 +16,7 @@ export interface SeedProduct {
   slug: string;
   title: string;
   description: string;
-  categorySlug: 'silk' | 'knitwear' | 'apothecary' | 'home';
+  categorySlug: 'silk' | 'knitwear' | 'apothecary' | 'home' | 'growth' | 'capsules';
   categoryName: string;
   terroirOrigin: string;
   fabricDetails: string;
@@ -25,6 +25,7 @@ export interface SeedProduct {
   badge?: string;
   isFeatured: boolean;
   isPublished: boolean;
+  vendorId?: string;
   variants: SeedVariant[];
 }
 
@@ -57,6 +58,20 @@ export const initialCategories = [
     description: 'Natural Belgian linen bedding, botanical scented drawer sachets, and morning meditation accents.',
     imageUrl: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
   },
+  {
+    id: 'cat-growth',
+    slug: 'growth',
+    name: 'Ambition & Growth',
+    description: 'Mindful daily intention journals, brass stationery accents, and creative entrepreneurship folios.',
+    imageUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'cat-capsules',
+    slug: 'capsules',
+    name: 'Bespoke Terroir Capsules',
+    description: 'Numbered limited small-batch editions dyed with solar Mediterranean flora in Provence micro-cooperatives.',
+    imageUrl: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=800&q=80',
+  },
 ];
 
 export const initialProducts: SeedProduct[] = [
@@ -75,6 +90,7 @@ export const initialProducts: SeedProduct[] = [
     badge: 'Limited Harvest',
     isFeatured: true,
     isPublished: true,
+    vendorId: 'usr_artisan_elise',
     variants: [
       {
         id: 'wg-var-01-xs-sage',
@@ -136,6 +152,7 @@ export const initialProducts: SeedProduct[] = [
     badge: 'Bestseller',
     isFeatured: true,
     isPublished: true,
+    vendorId: 'usr_artisan_elise',
     variants: [
       {
         id: 'wg-var-02-s-noir',
@@ -184,6 +201,7 @@ export const initialProducts: SeedProduct[] = [
     badge: 'Cold-Pressed',
     isFeatured: true,
     isPublished: true,
+    vendorId: 'usr_artisan_elise',
     variants: [
       {
         id: 'wg-var-03-100ml',
@@ -213,6 +231,7 @@ export const initialProducts: SeedProduct[] = [
     badge: 'New Harvest',
     isFeatured: true,
     isPublished: true,
+    vendorId: 'usr_artisan_elise',
     variants: [
       {
         id: 'wg-var-04-xs-noir',
@@ -508,6 +527,313 @@ export const initialProducts: SeedProduct[] = [
         priceCents: 3800,
         quantityAvailable: 50,
         imageUrl: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 13. The Riviera Pure Silk Wrap Dress
+  {
+    id: 'wg-prod-13',
+    slug: 'the-riviera-pure-silk-wrap-dress',
+    title: 'The Riviera Pure Silk Wrap Dress',
+    description: 'Woven from heavyweight 22-momme Grade 6A mulberry peace silk with a sandwashed velvet texture. Features French seams, adjustable waist wrap tie, and a fluid bias cut.',
+    categorySlug: 'silk',
+    categoryName: 'Organic Peace Silk',
+    terroirOrigin: 'Apt Atelier · Provence',
+    fabricDetails: '100% Grade 6A Organic Mulberry Silk (22 Momme). OEKO-TEX Standard 100 non-toxic botanical dyes.',
+    modelMeasurements: "Model Clara is 5'9\" (175 cm), Bust 33\", Waist 25\", Hips 36\" and wears size S.",
+    careGuide: 'Hand wash cold with organic silk wash. Lay flat in shade. Cool iron on reverse.',
+    badge: 'Bestseller',
+    isFeatured: true,
+    isPublished: true,
+    vendorId: 'usr_artisan_elise',
+    variants: [
+      {
+        id: 'wg-var-13-champagne-s',
+        sku: 'WG-DRS-CHAMP-S',
+        colorName: 'Champagne Silk',
+        colorHex: '#E6D7CB',
+        size: 'S',
+        priceCents: 24800,
+        compareAtPriceCents: 29500,
+        quantityAvailable: 15,
+        imageUrl: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1200&q=85',
+        secondaryImageUrl: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'wg-var-13-champagne-m',
+        sku: 'WG-DRS-CHAMP-M',
+        colorName: 'Champagne Silk',
+        colorHex: '#E6D7CB',
+        size: 'M',
+        priceCents: 24800,
+        compareAtPriceCents: 29500,
+        quantityAvailable: 8,
+        imageUrl: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'wg-var-13-noir-m',
+        sku: 'WG-DRS-NOIR-M',
+        colorName: 'Noir Black',
+        colorHex: '#1F1D1B',
+        size: 'M',
+        priceCents: 24800,
+        quantityAvailable: 12,
+        imageUrl: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'wg-var-13-rose-s',
+        sku: 'WG-DRS-ROSE-S',
+        colorName: 'Rose Terracotta',
+        colorHex: '#B86753',
+        size: 'S',
+        priceCents: 24800,
+        quantityAvailable: 7,
+        imageUrl: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 14. Aura Organic Cashmere Cardigan
+  {
+    id: 'wg-prod-14',
+    slug: 'aura-organic-cashmere-cardigan',
+    title: 'Aura Organic Cashmere Cardigan',
+    description: 'Spun from ethically brushed Grade-A Mongolian cashmere. Features horn buttons carved sustainably, relaxed drop shoulders, and ribbed cuffs for effortless warmth.',
+    categorySlug: 'knitwear',
+    categoryName: 'Conscious Knitwear',
+    terroirOrigin: 'Mongolian Steppes & Biella Mills',
+    fabricDetails: '100% GOTS & SFA Certified Organic Cashmere (2-ply 12-gauge knit).',
+    modelMeasurements: "Model Eleanor is 5'10\" and wears size S for a classic silhouette.",
+    careGuide: 'Hand wash cold with wool balm or eco dry clean.',
+    badge: 'New Release',
+    isFeatured: true,
+    isPublished: true,
+    vendorId: 'usr_artisan_mateo',
+    variants: [
+      {
+        id: 'wg-var-14-oatmeal-s',
+        sku: 'WG-CSH-OAT-S',
+        colorName: 'Oatmeal Taupe',
+        colorHex: '#D8CFC4',
+        size: 'S',
+        priceCents: 18500,
+        quantityAvailable: 14,
+        imageUrl: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'wg-var-14-oatmeal-m',
+        sku: 'WG-CSH-OAT-M',
+        colorName: 'Oatmeal Taupe',
+        colorHex: '#D8CFC4',
+        size: 'M',
+        priceCents: 18500,
+        quantityAvailable: 19,
+        imageUrl: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 15. Sloane Pleated Belgian Linen Trouser
+  {
+    id: 'wg-prod-15',
+    slug: 'sloane-pleated-linen-trouser',
+    title: 'Sloane Pleated Belgian Linen Trouser',
+    description: 'High-waisted tailored trousers cut from heavyweight Belgian stonewashed flax. Double front pleats, slant pockets, and relaxed tapered leg.',
+    categorySlug: 'home',
+    categoryName: 'Sanctuary Living',
+    terroirOrigin: 'Flanders Fields · Belgium',
+    fabricDetails: '100% Certified Masters of Linen® Belgian Flax (260 gsm).',
+    careGuide: 'Machine wash gentle with plant-based detergent. Line dry.',
+    badge: 'Tailored',
+    isFeatured: false,
+    isPublished: true,
+    vendorId: 'usr_artisan_mateo',
+    variants: [
+      {
+        id: 'wg-var-15-ecru-4',
+        sku: 'WG-TRS-ECRU-4',
+        colorName: 'Natural Ecru',
+        colorHex: '#EAE5D9',
+        size: '4',
+        priceCents: 16800,
+        quantityAvailable: 11,
+        imageUrl: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'wg-var-15-ecru-6',
+        sku: 'WG-TRS-ECRU-6',
+        colorName: 'Natural Ecru',
+        colorHex: '#EAE5D9',
+        size: '6',
+        priceCents: 16800,
+        quantityAvailable: 16,
+        imageUrl: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 16. Palermo Ribbed Modal Lounge Set
+  {
+    id: 'wg-prod-16',
+    slug: 'palermo-ribbed-modal-set',
+    title: 'Palermo Ribbed Modal Lounge Set',
+    description: 'A featherweight two-piece lounge set crafted from sustainably harvested beechwood modal. Ultra-soft micro-rib with relaxed wide-leg pant and buttoned top.',
+    categorySlug: 'silk',
+    categoryName: 'Organic Peace Silk',
+    terroirOrigin: 'Austrian Alps & Florence',
+    fabricDetails: '95% Lenzing MicroModal®, 5% Elastane for resilient drape.',
+    careGuide: 'Machine wash delicate cold. Lay flat to dry.',
+    badge: 'Loungewear',
+    isFeatured: false,
+    isPublished: true,
+    vendorId: 'usr_artisan_elise',
+    variants: [
+      {
+        id: 'wg-var-16-sage-s',
+        sku: 'WG-MOD-SAGE-S',
+        colorName: 'Sage Mist',
+        colorHex: '#8D9988',
+        size: 'S',
+        priceCents: 14200,
+        quantityAvailable: 22,
+        imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'wg-var-16-sand-m',
+        sku: 'WG-MOD-SAND-M',
+        colorName: 'Sand Dune',
+        colorHex: '#D9D1C7',
+        size: 'M',
+        priceCents: 14200,
+        quantityAvailable: 15,
+        imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 17. Mindful Daily Intention Journal & Brass Bookmark Set
+  {
+    id: 'wg-prod-17',
+    slug: 'mindful-daily-intention-journal-set',
+    title: 'Mindful Daily Intention Journal & Brass Bookmark Set',
+    description: 'Hardcover journal bound in raw unbleached linen with gold-foil stamped Provence starburst emblem. 240 pages of 120gsm fountain-pen friendly cotton paper, paired with a solid brushed brass terroir bookmark.',
+    categorySlug: 'growth',
+    categoryName: 'Ambition & Growth',
+    terroirOrigin: 'Atelier Grasse · France',
+    fabricDetails: '100% Recycled Cotton Rag Paper, Raw Belgian Linen Binding, Solid Terroir Brass.',
+    careGuide: 'Keep in a dry environment. Brass develops a natural organic patina over time.',
+    badge: 'Ritual Essential',
+    isFeatured: true,
+    isPublished: true,
+    vendorId: 'usr_artisan_elise',
+    variants: [
+      {
+        id: 'wg-var-17-os',
+        sku: 'WG-GRO-JRNL-OS',
+        colorName: 'Natural Linen & Brass',
+        colorHex: '#D5CBBF',
+        size: 'Standard A5',
+        priceCents: 6800,
+        quantityAvailable: 45,
+        imageUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 18. Creative Entrepreneurship & Mindful Growth Folio
+  {
+    id: 'wg-prod-18',
+    slug: 'creative-entrepreneurship-folio',
+    title: 'Creative Entrepreneurship & Mindful Growth Folio',
+    description: 'A structured workbook and quarterly planning system designed for the modern female founder. Covers vision architecture, mindful time sovereignty, and financial intention.',
+    categorySlug: 'growth',
+    categoryName: 'Ambition & Growth',
+    terroirOrigin: 'Parisian Print Studio',
+    fabricDetails: 'FSC-Certified Archival Paper, Vegetable-based soy inks, embossed vegetal leatherette.',
+    careGuide: 'Refillable 6-ring format compatible with standard A5 inserts.',
+    badge: 'Editorial Edition',
+    isFeatured: false,
+    isPublished: true,
+    vendorId: 'usr_artisan_elise',
+    variants: [
+      {
+        id: 'wg-var-18-noir-os',
+        sku: 'WG-GRO-FOLIO-OS',
+        colorName: 'Botanical Noir',
+        colorHex: '#222320',
+        size: 'Executive Folio',
+        priceCents: 9400,
+        quantityAvailable: 25,
+        imageUrl: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 19. Provence Terroir Solar Harvest Silk Scarf
+  {
+    id: 'wg-prod-19',
+    slug: 'provence-terroir-solar-silk-scarf',
+    title: 'Provence Terroir Solar Harvest Silk Scarf',
+    description: "A collector's 90x90cm carrè scarf loomed from luminous peace silk and hand-printed with Mediterranean wild flora. Each piece is individually numbered in copper ink.",
+    categorySlug: 'capsules',
+    categoryName: 'Bespoke Terroir Capsules',
+    terroirOrigin: 'Apt & Luberon Valley · Provence',
+    fabricDetails: '100% Ahimsa Peace Silk (18 Momme). Solar-cured with wild madder and local lavender.',
+    careGuide: 'Dry clean or gentle hand wash in lukewarm water with silk wash.',
+    badge: 'Numbered Limited 50',
+    isFeatured: true,
+    isPublished: true,
+    vendorId: 'usr_artisan_elise',
+    variants: [
+      {
+        id: 'wg-var-19-terracotta',
+        sku: 'WG-CAP-SCARF-TERRA',
+        colorName: 'Terracotta Flora',
+        colorHex: '#B25D48',
+        size: '90x90cm',
+        priceCents: 14500,
+        quantityAvailable: 18,
+        imageUrl: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1200&q=85',
+      },
+      {
+        id: 'wg-var-19-indigo',
+        sku: 'WG-CAP-SCARF-INDIGO',
+        colorName: 'Indigo Mist',
+        colorHex: '#3D5265',
+        size: '90x90cm',
+        priceCents: 14500,
+        quantityAvailable: 12,
+        imageUrl: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=1200&q=85',
+      },
+    ],
+  },
+
+  // 20. Botanical Silk & Wool pH Cleansing Wash (150ml)
+  {
+    id: 'wg-prod-20',
+    slug: 'botanical-silk-ph-cleansing-wash',
+    title: 'Botanical Silk & Wool pH Cleansing Wash (150ml)',
+    description: 'Gentle botanical wash specifically formulated with lavender hydrosol and organic soapwort to nourish protein fibers and extend the life of delicate Ahimsa peace silks.',
+    categorySlug: 'apothecary',
+    categoryName: 'Botanical Apothecary',
+    terroirOrigin: 'Grasse Lavender Fields',
+    fabricDetails: 'Organic Lavandula Angustifolia floral water, Soapwort root extract, plant-derived glycerin. 100% biodegradable.',
+    careGuide: 'Use 1 capful per 5 liters of lukewarm water. Rinse gently.',
+    badge: 'Silk Care',
+    isFeatured: false,
+    isPublished: true,
+    vendorId: 'usr_artisan_elise',
+    variants: [
+      {
+        id: 'wg-var-20-150ml',
+        sku: 'WG-APO-WASH-150',
+        colorName: 'Amber Glass Vessel',
+        colorHex: '#9E6738',
+        size: '150ml',
+        priceCents: 4200,
+        quantityAvailable: 60,
+        imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=85',
       },
     ],
   },

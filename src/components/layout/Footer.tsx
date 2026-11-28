@@ -54,7 +54,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/collections/silk" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Organic Peace Silk Robes
+                  Organic Peace Silk
                 </Link>
               </li>
               <li>
@@ -64,12 +64,17 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/collections/apothecary" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Botanical Body Elixirs
+                  Botanical Apothecary
                 </Link>
               </li>
               <li>
-                <Link href="/collections/home" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Linen Home Rituals
+                <Link href="/collections/growth" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Ambition & Growth
+                </Link>
+              </li>
+              <li>
+                <Link href="/lookbook" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Interactive Lookbook
                 </Link>
               </li>
             </ul>
@@ -189,15 +194,18 @@ export function Footer() {
         {/* Bottom Legal & Copyright */}
         <div className="mt-12 pt-8 border-t border-[var(--wg-border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--wg-text-muted)]">
           <p>© {new Date().getFullYear()} Wonders Girl LLC. All rights reserved. Handcrafted with intention.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy" className="hover:text-[var(--wg-text-primary)] transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-[var(--wg-text-primary)] transition-colors">
               Terms of Service
             </Link>
-            <Link href="/accessibility" className="hover:text-[var(--wg-text-primary)] transition-colors">
-              Accessibility
+            <Link href="/artisan" className="text-[var(--wg-accent-sage)] hover:underline transition-colors font-medium">
+              🌿 Artisan Portal
+            </Link>
+            <Link href="/admin" className="text-[var(--wg-accent-clay)] hover:underline transition-colors font-medium">
+              🛡️ Admin Command
             </Link>
           </div>
         </div>

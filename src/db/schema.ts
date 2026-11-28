@@ -34,6 +34,7 @@ export const products = mysqlTable(
     categoryId: varchar('category_id', { length: 36 })
       .notNull()
       .references(() => categories.id, { onDelete: 'cascade' }),
+    vendorId: varchar('vendor_id', { length: 36 }).references(() => users.id, { onDelete: 'set null' }),
     terroirOrigin: varchar('terroir_origin', { length: 150 }), // e.g. "Wild Forest Silk · Provence"
     fabricDetails: text('fabric_details').notNull(), // GOTS Organic specs, weave details
     modelMeasurements: text('model_measurements'), // e.g. "Model is 5'9\" wearing size S"
@@ -93,6 +94,7 @@ export const users = mysqlTable(
     id: varchar('id', { length: 36 }).primaryKey(),
     email: varchar('email', { length: 191 }).notNull().unique(),
     name: varchar('name', { length: 150 }),
+    role: varchar('role', { length: 50 }).default('patron').notNull(), // 'super_admin' | 'artisan_vendor' | 'patron' | 'guest'
     loyaltyTier: varchar('loyalty_tier', { length: 50 }).default('Silver Sage').notNull(),
     loyaltyPoints: int('loyalty_points', { unsigned: true }).default(0).notNull(),
     createdAt: timestamp('created_at').defaultNow().notNull(),
@@ -174,15 +176,43 @@ export const cartItems = mysqlTable(
   (table) => [index('idx_cart_item_cart').on(table.cartId)]
 );
 
+// 10. Security Audit Logs (Defense-in-depth against legacy lateral intrusion & WCFM privilege escalation)
+export const securityAuditLogs = mysqlTable(
+  'security_audit_logs',
+  {
+    id: varchar('id', { length: 36 }).primaryKey(),
+    actorEmail: varchar('actor_email', { length: 191 }).notNull(),
+    actorRole: varchar('actor_role', { length: 50 }).notNull(),
+    action: varchar('action', { length: 100 }).notNull(), // e.g. "AUTH_LOGIN", "HARVEST_STOCK_UPDATE", "PRICE_UPDATE_BLOCKED", "RBAC_PROBE_DENIED"
+    details: text('details'),
+    ipAddress: varchar('ip_address', { length: 64 }),
+    status: varchar('status', { length: 20 }).default('success').notNull(), // "success" | "blocked" | "flagged"
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+  },
+  (table) => [
+    index('idx_audit_actor').on(table.actorEmail),
+    index('idx_audit_action').on(table.action),
+  ]
+);
+
 // Relations Definitions
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),
+}));
+
+export const usersRelations = relations(users, ({ many }) => ({
+  orders: many(orders),
+  assignedProducts: many(products),
 }));
 
 export const productsRelations = relations(products, ({ one, many }) => ({
   category: one(categories, {
     fields: [products.categoryId],
     references: [categories.id],
+  }),
+  vendor: one(users, {
+    fields: [products.vendorId],
+    references: [users.id],
   }),
   variants: many(variants),
 }));
