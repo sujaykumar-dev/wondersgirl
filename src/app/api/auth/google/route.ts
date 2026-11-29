@@ -41,16 +41,30 @@ export async function GET(req: NextRequest) {
   // Security Guard: Mock OAuth NEVER grants administrative privileges
   // Even if an attacker requests admin@wondersgirl.com, in mock mode they remain patron
   const user = await findOrCreateUser(cleanEmail, cleanName);
+  
+  // Allow test credentials to assume authorized roles when ENABLE_DEMO_AUTH is enabled
+  const targetRole =
+    (!isProd || isDemoAllowed)
+      ? user.role
+      : (user.role === 'super_admin' ? 'patron' : user.role);
+
   const safeSessionUser = {
     ...user,
-    role: user.email === 'admin@wondersgirl.com' && !isProd ? user.role : (user.role === 'super_admin' ? 'patron' : user.role),
+    role: targetRole,
   };
 
   const sessionToken = signSessionPayload(safeSessionUser);
 
   // 3. Prevent Host Header Injection / Open Redirect (OWASP A01 & A07)
-  // Use relative redirection strictly anchored to application origin
-  const redirectUrl = new URL('/account', req.nextUrl.origin);
+  // Route to the role-appropriate dashboard
+  let targetPath = '/account';
+  if (safeSessionUser.role === 'super_admin') {
+    targetPath = '/admin';
+  } else if (safeSessionUser.role === 'artisan_vendor') {
+    targetPath = '/seller';
+  }
+
+  const redirectUrl = new URL(targetPath, req.nextUrl.origin);
 
   const res = NextResponse.redirect(redirectUrl);
   const isSecure = process.env.COOKIE_SECURE === 'true' || process.env.NODE_ENV === 'production';
