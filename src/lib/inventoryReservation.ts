@@ -1,5 +1,5 @@
 import { redis, getCache, setCache } from './redis';
-import { initialProducts } from '../db/seed';
+import { getAllProductsList } from './marketplaceStore';
 
 export interface ReservationItem {
   variantId: string;
@@ -26,7 +26,7 @@ const memoryReservations = new Map<string, { items: ReservationItem[]; expiresAt
  * Initialize stock counters from seed data if not present
  */
 export async function initializeStockCounters() {
-  for (const product of initialProducts) {
+  for (const product of getAllProductsList()) {
     for (const variant of product.variants) {
       const stockKey = `wg:stock:${variant.id}`;
       if (redis) {
@@ -36,15 +36,10 @@ export async function initializeStockCounters() {
             await redis.set(stockKey, variant.quantityAvailable);
           }
         } catch {
-          // Fall back to memory
-          if (!memoryStockMap.has(variant.id)) {
-            memoryStockMap.set(variant.id, variant.quantityAvailable);
-          }
-        }
-      } else {
-        if (!memoryStockMap.has(variant.id)) {
           memoryStockMap.set(variant.id, variant.quantityAvailable);
         }
+      } else {
+        memoryStockMap.set(variant.id, variant.quantityAvailable);
       }
     }
   }

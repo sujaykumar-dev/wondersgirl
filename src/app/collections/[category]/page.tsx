@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { getProducts, getCategories } from '@/lib/catalog';
 import { CollectionCatalog } from '@/components/catalog/CollectionCatalog';
 
+export const dynamic = 'force-dynamic';
+
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
 }
@@ -13,39 +15,44 @@ const categoryMetaMap: Record<
   { title: string; description: string }
 > = {
   silk: {
-    title: 'Organic Peace Silk',
+    title: 'Dresses & Pure Silk',
     description:
-      'Cruelty-free Ahimsa peace silks loomed at 22 and 25 momme weight, hand-dyed in Provence with wild botanical flora.',
+      '100% pure mulberry silk dresses, kurtas, and robes crafted with natural dyes and fine tailoring.',
   },
   knitwear: {
-    title: 'Conscious Knitwear',
+    title: 'Sweaters & Cardigans',
     description:
-      'Regenerative Peruvian baby alpaca and white Mongolian cashmere spun sustainably by heritage artisans.',
+      'Ultra-soft sweaters, cardigans, and pullovers designed for comfort, warmth, and effortless daily style.',
   },
   apothecary: {
-    title: 'Botanical Apothecary',
+    title: 'Beauty & Skincare',
     description:
-      'Solar-infused floral elixirs, copper-distilled Damascena rose waters, and therapeutic restorative night balms.',
+      'Pure cold-pressed face oils, floral facial mists, and gentle natural skincare free from toxic chemicals.',
   },
   home: {
-    title: 'Sanctuary Living',
+    title: 'Home & Living',
     description:
-      'Belgian stonewashed linen bedding, peace silk pillowcases, and natural wardrobe moth-defense sachets.',
+      'Pure linen bedsheets, silk pillowcases, scented wardrobe sachets, and relaxed home essentials.',
   },
   growth: {
-    title: 'Ambition & Growth',
+    title: 'Stationery & Planners',
     description:
-      'Mindful intention stationery, artisan bound daily journals, and creative entrepreneurship folios for the modern visionary.',
+      'Daily planners, hardbound cotton notebooks, and gift stationery sets to organize your schedule.',
   },
   capsules: {
-    title: 'Bespoke Terroir Capsules',
+    title: 'Trending Collections',
     description:
-      'Numbered limited small-batch editions dyed with solar Mediterranean flora in Provence micro-cooperatives.',
+      'Handpicked seasonal specials and limited festive collections crafted with authentic fabrics.',
   },
   harvest: {
-    title: 'Autumn Harvest Capsule 2026',
+    title: 'New Arrivals',
     description:
-      'Limited seasonal editions crafted from rare botanical dyes and harvest peace silks. Available while batches last.',
+      'Fresh arrivals across pure silk dresses, soft knitwear, beauty essentials, and home decor.',
+  },
+  all: {
+    title: 'All Products',
+    description:
+      'Discover our complete collection of pure silk dresses, cozy knitwear, and natural skincare.',
   },
 };
 
@@ -55,30 +62,35 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   if (!meta) {
     return {
-      title: 'Collection — Wonders Girl Botanical Sanctuary',
+      title: 'Collection — Wonders Girl',
     };
   }
 
   return {
-    title: `${meta.title} — Wonders Girl Botanical Sanctuary`,
+    title: `${meta.title} — Wonders Girl`,
     description: meta.description,
   };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category } = await params;
-  const meta = categoryMetaMap[category];
+  const dynamicCats = await getCategories();
+  const dynamicMatch = dynamicCats.find((c) => c.slug === category);
+  const meta =
+    categoryMetaMap[category] ||
+    (dynamicMatch ? { title: dynamicMatch.name, description: dynamicMatch.description } : null);
 
   if (!meta) {
     notFound();
   }
 
-  // Filter products for category (for 'harvest', show all featured harvest items)
-  const filterCategory = category === 'harvest' ? 'all' : category;
+  // Filter products for category
   const allProducts = await getProducts();
   const categoryProducts =
     category === 'harvest'
       ? allProducts.filter((p) => p.isFeatured)
+      : category === 'all'
+      ? allProducts
       : allProducts.filter((p) => p.categorySlug === category);
 
   return (

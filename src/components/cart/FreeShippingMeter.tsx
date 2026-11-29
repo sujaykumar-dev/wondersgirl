@@ -1,19 +1,21 @@
 'use client';
 
 import React from 'react';
-import { Truck, CheckCircle2, Sparkles } from 'lucide-react';
+import { Truck, CheckCircle2 } from 'lucide-react';
+import { formatINR, FREE_SHIPPING_THRESHOLD_PAISE } from '@/lib/formatters';
 
 interface FreeShippingMeterProps {
   subtotalCents: number;
 }
 
-const THRESHOLD_CENTS = 50000; // $500.00
-
 export function FreeShippingMeter({ subtotalCents }: FreeShippingMeterProps) {
-  const isUnlocked = subtotalCents >= THRESHOLD_CENTS;
-  const remainingCents = Math.max(0, THRESHOLD_CENTS - subtotalCents);
-  const remainingFormatted = `$${(remainingCents / 100).toFixed(2)}`;
-  const progressPercent = Math.min(100, Math.round((subtotalCents / THRESHOLD_CENTS) * 100));
+  const isUnlocked = subtotalCents >= FREE_SHIPPING_THRESHOLD_PAISE;
+  const remainingCents = Math.max(0, FREE_SHIPPING_THRESHOLD_PAISE - subtotalCents);
+  const remainingFormatted = formatINR(remainingCents);
+  const progressPercent = Math.min(
+    100,
+    Math.round((subtotalCents / FREE_SHIPPING_THRESHOLD_PAISE) * 100)
+  );
 
   return (
     <div className="p-3.5 rounded-2xl bg-sand-100/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800 transition-all">
@@ -22,20 +24,20 @@ export function FreeShippingMeter({ subtotalCents }: FreeShippingMeterProps) {
         {isUnlocked ? (
           <div className="flex items-center gap-1.5 text-xs font-semibold text-sage dark:text-sage-light">
             <CheckCircle2 className="w-4 h-4 text-sage" />
-            <span>Complimentary Carbon-Neutral Delivery Unlocked!</span>
+            <span>Free Delivery Unlocked on this order!</span>
           </div>
         ) : (
           <div className="flex items-center gap-1.5 text-xs text-stone-700 dark:text-stone-300">
             <Truck className="w-4 h-4 text-sage" />
             <span>
-              Add <strong className="text-sage dark:text-sage-light font-semibold">{remainingFormatted}</strong> more for Complimentary Delivery over $500
+              Add <strong className="text-sage dark:text-sage-light font-semibold">{remainingFormatted}</strong> more for Free Delivery
             </span>
           </div>
         )}
       </div>
 
       {/* Progress Bar Track */}
-      <div className="relative w-full h-2 rounded-full bg-stone-200/80 dark:bg-stone-800 overflow-hidden">
+      <div className="relative w-full h-2 rounded-full bg-stone-200/80 dark:border-stone-800 overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-500 ease-out ${
             isUnlocked
@@ -48,9 +50,9 @@ export function FreeShippingMeter({ subtotalCents }: FreeShippingMeterProps) {
 
       {/* Footer Info */}
       <div className="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 mt-1.5">
-        <span>Hand-packed in Provence</span>
+        <span>Fast Delivery Across India</span>
         <span className="font-medium text-stone-700 dark:text-stone-300">
-          {progressPercent}% reached
+          {progressPercent}% towards Free Shipping (₹999)
         </span>
       </div>
     </div>

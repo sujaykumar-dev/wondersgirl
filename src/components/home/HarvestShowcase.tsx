@@ -16,21 +16,21 @@ export function HarvestShowcase({ products }: HarvestShowcaseProps) {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-[var(--wg-accent-clay)] font-semibold mb-1">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Curated Sanctuary Harvest</span>
+            <span>Trending Styles & Best Sellers</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--wg-text-primary)]">
-            Conscious Living Essentials
+            Featured Collection
           </h2>
           <p className="text-sm text-[var(--wg-text-secondary)] mt-2 max-w-lg leading-relaxed">
-            Limited harvest batches crafted from organic Ahimsa peace silks, cruelty-free alpaca knits, and cold-steeped solar apothecary.
+            Handpicked pure silk dresses, soft everyday knitwear, and gentle organic skincare loved by our customers.
           </p>
         </div>
 
         <Link
-          href="/collections/harvest"
+          href="/collections/all"
           className="inline-flex items-center gap-2 text-sm font-medium text-[var(--wg-accent-sage)] hover:underline group"
         >
-          <span>Explore Complete Collection</span>
+          <span>View All Products</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

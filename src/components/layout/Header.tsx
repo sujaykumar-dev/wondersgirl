@@ -35,40 +35,40 @@ export function Header() {
             >
               <Menu className="w-6 h-6" />
             </button>
-            <button
-              type="button"
+            <Link
+              href="/collections/all"
               className="p-2 rounded-full text-[var(--wg-text-secondary)] hover:text-[var(--wg-text-primary)] hover:bg-[var(--wg-bg-subtle)]"
               aria-label="Search collection"
             >
               <Search className="w-5 h-5" />
-            </button>
+            </Link>
           </div>
 
           {/* Desktop Nav Links - Left */}
           <nav className="hidden lg:flex items-center gap-7">
             <Link
-              href="/collections/harvest"
+              href="/collections/capsules"
               className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
             >
-              Harvest
+              New Arrivals
             </Link>
             <Link
               href="/collections/silk"
               className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
             >
-              Peace Silk
+              Pure Silk
             </Link>
             <Link
               href="/collections/knitwear"
               className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
             >
-              Knitwear
+              Sweaters
             </Link>
             <Link
-              href="/collections/growth"
+              href="/collections/home"
               className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
             >
-              Growth & Stationery
+              Home & Living
             </Link>
           </nav>
 
@@ -79,7 +79,7 @@ export function Header() {
                 Wonders Girl
               </span>
               <span className="text-[9px] tracking-[0.25em] uppercase text-[var(--wg-text-muted)] -mt-1 font-sans">
-                Botanical Sanctuary · Provence
+                Pure & Natural Fashion
               </span>
             </div>
           </Link>
@@ -91,7 +91,7 @@ export function Header() {
                 href="/collections/apothecary"
                 className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
               >
-                Apothecary
+                Beauty & Skincare
               </Link>
               <Link
                 href="/lookbook"
@@ -103,18 +103,18 @@ export function Header() {
                 href="/story"
                 className="text-sm font-medium tracking-wide text-[var(--wg-text-primary)] hover:text-[var(--wg-accent-sage)] transition-colors"
               >
-                Terroir Story
+                Our Story
               </Link>
             </nav>
 
             {/* Desktop Search Button */}
-            <button
-              type="button"
+            <Link
+              href="/collections/all"
               className="hidden sm:inline-flex p-2 rounded-full text-[var(--wg-text-secondary)] hover:text-[var(--wg-text-primary)] hover:bg-[var(--wg-bg-subtle)] transition-colors"
               aria-label="Search collection"
             >
               <Search className="w-5 h-5" />
-            </button>
+            </Link>
 
             {/* Wishlist Link with Badge */}
             <Link
@@ -135,7 +135,7 @@ export function Header() {
               type="button"
               onClick={openCart}
               className="relative p-2 rounded-full text-[var(--wg-text-primary)] hover:bg-[var(--wg-bg-subtle)] transition-colors"
-              aria-label="View shopping bag"
+              aria-label="View shopping cart"
             >
               <ShoppingBag className="w-5 h-5 text-[var(--wg-accent-sage)]" />
               {cartCount > 0 && (
@@ -145,11 +145,11 @@ export function Header() {
               )}
             </button>
 
-            {/* Patron Account Link */}
+            {/* Account Link */}
             <Link
               href="/account"
               className="p-2 rounded-full text-[var(--wg-text-secondary)] hover:text-[var(--wg-accent-sage)] hover:bg-[var(--wg-bg-subtle)] transition-colors"
-              aria-label="Patron Sanctuary Account"
+              aria-label="My Account"
             >
               <User className="w-5 h-5" />
             </Link>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { X, Search, Heart, ShoppingBag, Leaf, Compass, ArrowRight } from 'lucide-react';
+import { X, Heart, ShoppingBag, ArrowRight } from 'lucide-react';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -15,13 +15,14 @@ export function MobileNav({ isOpen, onClose, cartCount, wishlistCount }: MobileN
   if (!isOpen) return null;
 
   const navLinks = [
-    { label: 'Harvest Capsule 2026', href: '/collections/harvest', badge: 'New' },
-    { label: 'Organic Peace Silk', href: '/collections/silk' },
-    { label: 'Regenerative Knitwear', href: '/collections/knitwear' },
-    { label: 'Botanical Apothecary', href: '/collections/apothecary' },
-    { label: 'Ambition & Growth', href: '/collections/growth' },
-    { label: 'Interactive Lookbook', href: '/lookbook', badge: 'Hotspots' },
-    { label: 'Terroir & Sourcing Story', href: '/story' },
+    { label: 'New Arrivals', href: '/collections/capsules', badge: 'New' },
+    { label: 'Dresses & Pure Silk', href: '/collections/silk' },
+    { label: 'Sweaters & Cardigans', href: '/collections/knitwear' },
+    { label: 'Beauty & Skincare', href: '/collections/apothecary' },
+    { label: 'Home & Living', href: '/collections/home' },
+    { label: 'Stationery & Planners', href: '/collections/growth' },
+    { label: 'Lookbook', href: '/lookbook', badge: 'Hotspots' },
+    { label: 'Our Story & Craft', href: '/story' },
   ];
 
   return (
@@ -91,14 +92,8 @@ export function MobileNav({ isOpen, onClose, cartCount, wishlistCount }: MobileN
               onClick={onClose}
               className="flex items-center gap-2 text-xs font-medium text-[var(--wg-text-secondary)]"
             >
-              <Compass className="w-4 h-4 text-[var(--wg-accent-sage)]" />
-              <span>Sanctuary Circle</span>
+              <span className="text-xs">My Account</span>
             </Link>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[var(--wg-bg-subtle)] text-[var(--wg-text-secondary)] text-xs flex items-start gap-3">
-            <Leaf className="w-4 h-4 text-[var(--wg-accent-sage)] shrink-0 mt-0.5" />
-            <p>100% GOTS certified organic textiles with radical origin transparency.</p>
           </div>
         </div>
       </div>

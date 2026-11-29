@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireRole, logSecurityAudit } from '@/lib/rbac';
-import { initialProducts } from '@/db/seed';
+import { restockVariantRecord } from '@/lib/marketplaceStore';
+import { checkRateLimit, createRateLimitResponse, RateLimiters } from '@/lib/rateLimiter';
+import { sanitizeMultiline } from '@/lib/sanitizer';
 
 export async function POST(request: NextRequest) {
   try {
+    const rateCheck = await checkRateLimit(request, RateLimiters.artisan);
+    if (!rateCheck.success) {
+      return createRateLimitResponse(rateCheck);
+    }
+
     // 1. Enforce RBAC: Only artisan_vendor or super_admin
     const rbacResult = await requireRole(['artisan_vendor', 'super_admin']);
     if (!rbacResult.authorized || !rbacResult.user) {
@@ -23,67 +30,54 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Find product
-    const product = initialProducts.find((p) => p.id === productId);
-    if (!product) {
-      return NextResponse.json({ success: false, error: 'Product not found' }, { status: 404 });
-    }
+    try {
+      const result = restockVariantRecord(productId, variantId, Number(addedHarvestQuantity), {
+        id: rbacResult.user.id,
+        role: rbacResult.user.role,
+      });
 
-    // 3. Strict Vendor Scoping: If user is an artisan_vendor, they can ONLY modify their assigned products
-    if (rbacResult.user.role === 'artisan_vendor') {
-      if (product.vendorId !== rbacResult.user.id) {
-        // Log unauthorized attempt to modify another artisan's inventory
+      await logSecurityAudit({
+        actorEmail: rbacResult.user.email,
+        actorRole: rbacResult.user.role,
+        action: 'INVENTORY_RESTOCK_SUCCESS',
+        details: `Updated stock for ${result.product.title} (${result.variant.sku}). Quantity: ${result.previousQty} -> ${result.newQty}. Notes: "${terroirHarvestNotes || 'Routine restock'}"`,
+        status: 'success',
+      });
+
+      return NextResponse.json({
+        success: true,
+        productId: result.product.id,
+        productTitle: result.product.title,
+        variantSku: result.variant.sku,
+        previousQuantity: result.previousQty,
+        newQuantity: result.newQty,
+        terroirHarvestNotes,
+        message: `Successfully restocked ${result.product.title}. New inventory: ${result.newQty} units.`,
+      });
+    } catch (err) {
+      const msg = (err as Error).message;
+      if (msg === 'FORBIDDEN_VENDOR_SCOPE') {
         await logSecurityAudit({
           actorEmail: rbacResult.user.email,
           actorRole: rbacResult.user.role,
           action: 'CROSS_VENDOR_MODIFICATION_BLOCKED',
-          details: `Artisan '${rbacResult.user.id}' attempted to modify product '${productId}' assigned to '${product.vendorId}'`,
+          details: `Seller '${rbacResult.user.id}' attempted to modify product '${productId}' belonging to another seller.`,
           status: 'blocked',
         });
-
         return NextResponse.json(
           {
             success: false,
-            error: 'Security Violation: You are not authorized to modify products from another artisan atelier.',
+            error: 'Security Violation: You are not authorized to modify products from another seller.',
           },
           { status: 403 }
         );
       }
+      return NextResponse.json({ success: false, error: msg }, { status: 404 });
     }
-
-    // 4. Update the variant's quantity and notes
-    const variant = product.variants.find((v) => v.id === variantId);
-    if (!variant) {
-      return NextResponse.json({ success: false, error: 'Variant not found' }, { status: 404 });
-    }
-
-    const previousQty = variant.quantityAvailable;
-    const newQty = Math.max(0, previousQty + Number(addedHarvestQuantity));
-    variant.quantityAvailable = newQty;
-
-    // Log the successful authorized update
-    await logSecurityAudit({
-      actorEmail: rbacResult.user.email,
-      actorRole: rbacResult.user.role,
-      action: 'HARVEST_INVENTORY_RESTOCK_SUCCESS',
-      details: `Updated harvest batch stock for ${product.title} (${variant.sku}). Quantity: ${previousQty} -> ${newQty}. Notes: "${terroirHarvestNotes || 'Routine harvest restock'}"`,
-      status: 'success',
-    });
-
-    return NextResponse.json({
-      success: true,
-      productId: product.id,
-      productTitle: product.title,
-      variantSku: variant.sku,
-      previousQuantity: previousQty,
-      newQuantity: newQty,
-      terroirHarvestNotes,
-      message: `Successfully restocked batch for ${product.title}. New inventory: ${newQty} units.`,
-    });
   } catch (error) {
-    console.error('[Artisan Harvest API Error]', error);
+    console.error('[Artisan Restock API Error]', error);
     return NextResponse.json(
-      { success: false, error: 'Internal server error while processing harvest update' },
+      { success: false, error: 'Internal server error while processing restock' },
       { status: 500 }
     );
   }

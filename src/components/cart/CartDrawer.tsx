@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { X, ShoppingBag, ArrowRight, Sparkles } from 'lucide-react';
+import { X, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCartStore } from '../../lib/cartStore';
 import { FreeShippingMeter } from './FreeShippingMeter';
 import { CartLineItem } from './CartLineItem';
@@ -55,13 +55,13 @@ export function CartDrawer() {
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label="Sanctuary shopping bag"
+        aria-label="Shopping Cart"
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-stone-200/80 dark:border-stone-800 shrink-0">
           <div className="flex items-center gap-2.5">
             <h3 className="font-serif text-xl sm:text-2xl text-stone-900 dark:text-stone-50 font-normal">
-              Sanctuary Bag
+              Shopping Cart
             </h3>
             {itemCount > 0 && (
               <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-sage/15 text-sage dark:text-sage-light border border-sage/20">
@@ -73,13 +73,13 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             className="p-2 rounded-full text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-sand-100 dark:hover:bg-stone-900 transition-colors"
-            aria-label="Close sanctuary bag"
+            aria-label="Close cart"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Free Shipping Progress Meter (CART-02) */}
+        {/* Free Shipping Progress Meter */}
         <div className="p-4 sm:p-5 pb-0 shrink-0">
           <FreeShippingMeter subtotalCents={subtotalCents} />
         </div>
@@ -94,23 +94,23 @@ export function CartDrawer() {
               </div>
               <div className="space-y-1">
                 <h4 className="font-serif text-lg text-stone-800 dark:text-stone-200">
-                  Your bag is serene and empty
+                  Your cart is empty
                 </h4>
                 <p className="text-xs text-stone-500 max-w-xs mx-auto">
-                  Discover our Provence botanical silks, organic alpaca knitwear, and conscious apothecary.
+                  Explore our pure silk dresses, soft knitwear, and natural skincare essentials.
                 </p>
               </div>
               <Link
-                href="/collections/harvest"
+                href="/collections/all"
                 onClick={closeCart}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase bg-sage text-white shadow-sm hover:bg-sage/90 transition-colors"
               >
-                <span>Explore Harvest Capsule</span>
+                <span>Start Shopping</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           ) : (
-            /* Line Items List (CART-03) */
+            /* Line Items List */
             <div className="divide-y divide-stone-200/60 dark:divide-stone-800/80">
               {items.map((item) => (
                 <CartLineItem key={item.id} item={item} />
@@ -118,11 +118,11 @@ export function CartDrawer() {
             </div>
           )}
 
-          {/* In-Cart Botanical Upsell Carousel (CART-04) */}
+          {/* In-Cart Upsell Carousel */}
           <CartUpsellCarousel />
         </div>
 
-        {/* Drawer Footer (CART-05) */}
+        {/* Drawer Footer */}
         {items.length > 0 && <CartFooter />}
       </div>
     </>

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Sparkles, Check } from 'lucide-react';
 import { SeedVariant } from '../../db/seed';
 import { useCartStore } from '../../lib/cartStore';
+import { formatINR } from '../../lib/formatters';
 
 interface MobileStickyBuyBarProps {
   productId?: string;
@@ -67,7 +68,7 @@ export function MobileStickyBuyBar({
     }, 300);
   };
 
-  const formattedPrice = `$${(selectedVariant.priceCents / 100).toFixed(2)}`;
+  const formattedPrice = formatINR(selectedVariant.priceCents);
 
   return (
     <div
@@ -88,45 +89,43 @@ export function MobileStickyBuyBar({
             />
           </div>
           <div className="min-w-0">
-            <h4 className="text-xs font-serif text-stone-900 dark:text-stone-100 truncate font-medium">
+            <h4 className="font-serif text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
               {title}
             </h4>
-            <div className="flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-stone-400">
-              <span>{selectedVariant.colorName}</span>
-              <span>·</span>
-              <span className="font-semibold text-stone-700 dark:text-stone-300">
-                {selectedVariant.size}
-              </span>
-              <span>·</span>
-              <span className="font-semibold text-stone-900 dark:text-stone-100">
+            <div className="flex items-center gap-1.5 text-xs">
+              <span className="font-mono font-semibold text-stone-900 dark:text-stone-100">
                 {formattedPrice}
+              </span>
+              <span className="text-stone-400">·</span>
+              <span className="text-stone-500 uppercase tracking-wider text-[10px]">
+                {selectedVariant.size}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Action Button */}
+        {/* Quick Add Action Button */}
         <button
           type="button"
           onClick={handleQuickAdd}
           disabled={isAdding || selectedVariant.quantityAvailable <= 0}
-          className={`shrink-0 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all shadow-md focus:outline-none ${
+          className={`flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl font-semibold text-xs tracking-wider uppercase shadow-md transition-all shrink-0 focus:outline-none ${
             addedRecently
               ? 'bg-sage text-white'
-              : 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:bg-sage'
+              : 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:bg-sage dark:hover:bg-sage-light'
           }`}
         >
           {addedRecently ? (
             <>
-              <Check className="w-3.5 h-3.5 text-white" />
+              <Check className="w-3.5 h-3.5" />
               <span>Added</span>
             </>
           ) : isAdding ? (
-            <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+            <span className="inline-block w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
           ) : (
             <>
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Add to Bag</span>
+              <span>Add to Cart</span>
             </>
           )}
         </button>

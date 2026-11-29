@@ -5,30 +5,30 @@ export function TestimonialMarquee() {
   const testimonials = [
     {
       id: 't-1',
-      author: 'Clara M.',
-      role: 'Verified Patron · San Francisco',
+      author: 'Ananya S.',
+      role: 'Verified Buyer · Bengaluru',
       quote:
-        'The Riviera Peace Silk Robe has a profound, tactile serenity. Knowing the silk moths were unharmed and the dye came from Provence lavender makes wearing it a daily grounding ritual.',
+        'The Riviera Pure Silk Robe is absolutely gorgeous! The silk quality is pure, lightweight, and so soft on the skin. It arrived in beautiful packaging in just 3 days.',
       rating: 5,
-      product: 'Riviera Peace Silk Kimono',
+      product: 'Riviera Pure Silk Robe',
     },
     {
       id: 't-2',
-      author: 'Eleanor V.',
-      role: 'Creative Director · Paris',
+      author: 'Priya K.',
+      role: 'Verified Buyer · Mumbai',
       quote:
-        'The Highland Alpaca Cardigan is the most exquisite knit I have ever touched. Heavyweight yet weightless warmth, with deep terroir authenticity that fast fashion could never simulate.',
+        'The Highland Soft Knit Cardigan is easily my favorite piece now. Warm, lightweight, and fits true to size. So refreshing to find honest craftsmanship and fast delivery.',
       rating: 5,
-      product: 'Highland Brushed Alpaca Cardigan',
+      product: 'Highland Soft Knit Cardigan',
     },
     {
       id: 't-3',
-      author: 'Priya K.',
-      role: 'Founder · Mumbai',
+      author: 'Sneha M.',
+      role: 'Verified Buyer · New Delhi',
       quote:
-        'The Calendula Body Elixir leaves skin with a golden satin veil without feeling greasy. Wonders Girl sets the gold standard for radical transparency and non-toxic luxury.',
+        'The Calendula Glow Body Oil leaves my skin soft and glowing without any greasy feel. Wonders Girl is my new go-to brand for pure fabrics and clean beauty.',
       rating: 5,
-      product: 'Botanical Calendula Body Elixir',
+      product: 'Calendula Glow Body Oil',
     },
   ];
 
@@ -37,13 +37,13 @@ export function TestimonialMarquee() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
           <span className="text-xs uppercase tracking-[0.25em] text-[var(--wg-accent-clay)] font-semibold">
-            Sensory Testimonials
+            Real Experiences
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-[var(--wg-text-primary)] font-normal">
-            Voices from Our Sanctuary
+            Customer Reviews & Ratings
           </h2>
           <p className="text-sm text-[var(--wg-text-secondary)]">
-            Verified reflections from conscious women exploring mindful rituals.
+            Read verified reviews from customers across India.
           </p>
         </div>
 
@@ -61,21 +61,23 @@ export function TestimonialMarquee() {
                   ))}
                 </div>
 
-                <p className="text-sm text-[var(--wg-text-secondary)] leading-relaxed italic">
-                  "{t.quote}"
+                {/* Quote */}
+                <p className="text-sm text-[var(--wg-text-primary)] leading-relaxed italic">
+                  &ldquo;{t.quote}&rdquo;
                 </p>
               </div>
 
+              {/* Author & Badge */}
               <div className="mt-6 pt-4 border-t border-[var(--wg-border-subtle)] flex items-center justify-between">
                 <div>
-                  <h4 className="font-serif text-base font-medium text-[var(--wg-text-primary)]">
+                  <h4 className="text-xs font-semibold text-[var(--wg-text-primary)]">
                     {t.author}
                   </h4>
-                  <div className="text-[11px] text-[var(--wg-text-muted)]">{t.role}</div>
+                  <p className="text-[11px] text-[var(--wg-text-muted)]">{t.role}</p>
                 </div>
-                <div className="inline-flex items-center gap-1 text-[10px] uppercase font-bold text-[var(--wg-accent-sage)] bg-[var(--wg-bg-subtle)] px-2.5 py-1 rounded-full">
-                  <ShieldCheck className="w-3 h-3" />
-                  <span>Verified</span>
+                <div className="flex items-center gap-1 text-[11px] text-[var(--wg-accent-sage)] font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Verified Purchase</span>
                 </div>
               </div>
             </div>

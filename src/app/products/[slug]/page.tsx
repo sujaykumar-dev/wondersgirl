@@ -3,6 +3,8 @@ import { Metadata } from 'next';
 import { getProductBySlug, getProducts } from '../../../lib/catalog';
 import { ProductDetailClient } from '../../../components/pdp/ProductDetailClient';
 
+export const dynamic = 'force-dynamic';
+
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -20,10 +22,10 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const primaryImage = product.variants[0]?.imageUrl || '';
 
   return {
-    title: `${product.title} | Wonders Girl Botanical Sanctuary`,
+    title: `${product.title} | Wonders Girl`,
     description: product.description,
     openGraph: {
-      title: `${product.title} | Wonders Girl Botanical Sanctuary`,
+      title: `${product.title} | Wonders Girl`,
       description: product.description,
       images: primaryImage ? [{ url: primaryImage }] : [],
     },

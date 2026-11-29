@@ -14,33 +14,40 @@ import {
   QrCode,
   Sparkles,
   AlertCircle,
+  Banknote,
 } from 'lucide-react';
 import { useCartStore } from '../../lib/cartStore';
 import { checkoutFormSchema, CheckoutFormData } from '../../lib/checkoutValidation';
+import {
+  formatINR,
+  FREE_SHIPPING_THRESHOLD_PAISE,
+  STANDARD_SHIPPING_PAISE,
+  EXPRESS_SHIPPING_PAISE,
+} from '../../lib/formatters';
 
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, getSubtotal, clearCart, closeCart } = useCartStore();
   const [mounted, setMounted] = useState(false);
 
-  // Form State
+  // Form State initialized for Indian shopper
   const [formData, setFormData] = useState<Partial<CheckoutFormData>>({
-    email: 'patron.clara@sanctuary.com',
-    firstName: 'Clara',
-    lastName: 'de Vaugirard',
-    address: '42 Rue des Lavandes',
-    apartment: 'Pavillon 4B',
-    city: 'Aix-en-Provence',
-    state: 'Provence',
-    postalCode: '13100',
-    country: 'France',
-    phone: '+33 4 42 12 34 56',
+    email: 'priya.sharma@gmail.com',
+    firstName: 'Priya',
+    lastName: 'Sharma',
+    address: 'Flat 402, Lotus Greens, Sector 45',
+    apartment: 'Tower 3',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    postalCode: '560001',
+    country: 'India',
+    phone: '+91 98765 43210',
     shippingMethod: 'standard',
-    paymentGateway: 'stripe',
+    paymentGateway: 'razorpay',
     cardNumber: '•••• •••• •••• 4242',
     cardExpiry: '09/28',
     cardCvc: '888',
-    upiId: 'patron@okhdfcbank',
+    upiId: 'priya@okhdfcbank',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -49,19 +56,42 @@ export default function CheckoutPage() {
   const [promoApplied, setPromoApplied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [shippingRates, setShippingRates] = useState({
+    freeThreshold: FREE_SHIPPING_THRESHOLD_PAISE,
+    standard: STANDARD_SHIPPING_PAISE,
+    express: EXPRESS_SHIPPING_PAISE,
+  });
 
   useEffect(() => {
     setMounted(true);
     closeCart();
+    fetch('/api/checkout/validate-coupon')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.settings) {
+          setShippingRates({
+            freeThreshold: data.settings.freeShippingThresholdPaise,
+            standard: data.settings.standardShippingPaise,
+            express: data.settings.expressShippingPaise,
+          });
+        }
+      })
+      .catch(() => {});
   }, [closeCart]);
 
   const subtotalCents = mounted ? getSubtotal() : 0;
-  const isFreeShipping = subtotalCents >= 50000;
-  const shippingCents = formData.shippingMethod === 'express' ? 3500 : isFreeShipping ? 0 : 2500;
+  const isFreeShipping = subtotalCents >= shippingRates.freeThreshold;
+  const shippingCents =
+    formData.shippingMethod === 'express'
+      ? shippingRates.express
+      : isFreeShipping
+      ? 0
+      : shippingRates.standard;
+
   const discountCents = Math.round((subtotalCents * discountPercent) / 100);
   const taxableSubtotal = Math.max(0, subtotalCents - discountCents);
-  const taxCents = Math.round(taxableSubtotal * 0.08); // 8% estimated tax
-  const totalCents = taxableSubtotal + shippingCents + taxCents;
+  const taxCents = 0; // MRP is inclusive of all taxes in India
+  const totalCents = taxableSubtotal + shippingCents;
 
   const handleInputChange = (field: keyof CheckoutFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -74,13 +104,35 @@ export default function CheckoutPage() {
     }
   };
 
-  const handleApplyPromo = (e: React.FormEvent) => {
+  const handleApplyPromo = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (promoCode.trim().toUpperCase() === 'SANCTUARY10' || promoCode.trim().toUpperCase() === 'HARVEST') {
-      setDiscountPercent(10);
-      setPromoApplied(true);
-    } else {
-      setErrors((prev) => ({ ...prev, promo: 'Invalid harvest code. Try "SANCTUARY10"' }));
+    const code = promoCode.trim().toUpperCase();
+    if (!code) return;
+    try {
+      const res = await fetch('/api/checkout/validate-coupon', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, subtotalCents }),
+      });
+      const data = await res.json();
+      if (data.valid && data.coupon) {
+        setDiscountPercent(data.coupon.discountPercent);
+        setPromoApplied(true);
+        setErrors((prev) => {
+          const next = { ...prev };
+          delete next.promo;
+          return next;
+        });
+      } else {
+        setPromoApplied(false);
+        setDiscountPercent(0);
+        setErrors((prev) => ({
+          ...prev,
+          promo: data.error || 'Invalid promo code. Try "WELCOME10"',
+        }));
+      }
+    } catch {
+      setErrors((prev) => ({ ...prev, promo: 'Unable to validate coupon right now.' }));
     }
   };
 
@@ -88,7 +140,7 @@ export default function CheckoutPage() {
     e.preventDefault();
     setServerError(null);
 
-    // 1. Zod Validation (CHK-01)
+    // 1. Zod Validation
     const result = checkoutFormSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -101,14 +153,14 @@ export default function CheckoutPage() {
     }
 
     if (items.length === 0) {
-      setServerError('Your sanctuary bag is empty. Please select an artisanal piece first.');
+      setServerError('Your cart is empty. Please add items before checking out.');
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      // 2. Atomic Redis Inventory Reservation (CHK-02)
+      // 2. Atomic Redis Inventory Reservation
       const reserveRes = await fetch('/api/checkout/reserve', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -123,19 +175,21 @@ export default function CheckoutPage() {
 
       const reserveData = await reserveRes.json();
       if (!reserveData.success) {
-        setServerError(reserveData.error || 'Inventory scarcity: Stock is unavailable.');
+        setServerError(reserveData.error || 'One or more items are out of stock.');
         setIsSubmitting(false);
         return;
       }
 
-      // 3. Create Gateway Payment Intent (CHK-03, CHK-04)
+      // 3. Create Gateway Payment Intent
       const intentRes = await fetch('/api/checkout/create-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           gateway: formData.paymentGateway,
+          couponCode: promoApplied ? promoCode.trim().toUpperCase() : undefined,
           totals: {
             subtotalCents,
+            discountCents,
             shippingCents,
             taxCents,
             totalCents,
@@ -150,7 +204,7 @@ export default function CheckoutPage() {
         return;
       }
 
-      // 4. Verify & Finalize Order (CHK-05)
+      // 4. Verify & Finalize Order
       const verifyRes = await fetch('/api/checkout/verify-payment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -172,8 +226,10 @@ export default function CheckoutPage() {
             country: formData.country,
           },
           items,
+          couponCode: promoApplied ? promoCode.trim().toUpperCase() : undefined,
           totals: {
             subtotalCents,
+            discountCents,
             shippingCents,
             taxCents,
             totalCents,
@@ -195,7 +251,7 @@ export default function CheckoutPage() {
       }
     } catch (err) {
       console.error(err);
-      setServerError('A network disturbance occurred. Please verify your connection.');
+      setServerError('A network disturbance occurred. Please check your connection.');
       setIsSubmitting(false);
     }
   };
@@ -212,13 +268,13 @@ export default function CheckoutPage() {
               Wonders Girl
             </span>
             <span className="text-[9px] tracking-[0.25em] uppercase text-stone-500 -mt-0.5">
-              Sanctuary Checkout
+              Secure Checkout
             </span>
           </Link>
 
           <div className="flex items-center gap-2 text-xs font-medium text-stone-600 dark:text-stone-400">
             <Lock className="w-4 h-4 text-sage" />
-            <span>256-Bit SSL Encrypted</span>
+            <span>256-Bit SSL Encrypted · 100% Secure</span>
           </div>
         </div>
       </header>
@@ -235,11 +291,11 @@ export default function CheckoutPage() {
             )}
 
             <form onSubmit={handleSubmitOrder} className="space-y-10">
-              {/* STEP 1: Contact & Shipping Address (CHK-01) */}
+              {/* STEP 1: Contact & Shipping Address */}
               <section className="space-y-4">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-200/80 dark:border-stone-800">
                   <h2 className="font-serif text-xl sm:text-2xl font-normal text-stone-900 dark:text-stone-50">
-                    1. Dispatch Destination
+                    1. Delivery Address
                   </h2>
                   <span className="text-xs text-stone-500 font-sans">Step 1 of 3</span>
                 </div>
@@ -247,13 +303,13 @@ export default function CheckoutPage() {
                 <div className="space-y-3.5">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                      Patron Email Address *
+                      Email Address *
                     </label>
                     <input
                       type="email"
                       value={formData.email}
                       onChange={(e) => handleInputChange('email', e.target.value)}
-                      placeholder="patron@sanctuary.com"
+                      placeholder="yourname@gmail.com"
                       className={`w-full px-4 py-3 rounded-xl bg-sand-100/70 dark:bg-stone-900/70 border ${
                         errors.email ? 'border-clay ring-1 ring-clay' : 'border-stone-200/80 dark:border-stone-800'
                       } text-sm focus:outline-none focus:border-sage`}
@@ -294,13 +350,13 @@ export default function CheckoutPage() {
 
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                      Street Address *
+                      Flat / House No. &amp; Street Address *
                     </label>
                     <input
                       type="text"
                       value={formData.address}
                       onChange={(e) => handleInputChange('address', e.target.value)}
-                      placeholder="House number and street name"
+                      placeholder="e.g. Flat 402, Lotus Greens, Sector 45"
                       className={`w-full px-4 py-3 rounded-xl bg-sand-100/70 dark:bg-stone-900/70 border ${
                         errors.address ? 'border-clay' : 'border-stone-200/80 dark:border-stone-800'
                       } text-sm focus:outline-none focus:border-sage`}
@@ -311,12 +367,13 @@ export default function CheckoutPage() {
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div className="col-span-2 sm:col-span-1">
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                        Apartment, Suite (Optional)
+                        Landmark / Building
                       </label>
                       <input
                         type="text"
                         value={formData.apartment}
                         onChange={(e) => handleInputChange('apartment', e.target.value)}
+                        placeholder="e.g. Near Metro Station"
                         className="w-full px-4 py-3 rounded-xl bg-sand-100/70 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800 text-sm focus:outline-none focus:border-sage"
                       />
                     </div>
@@ -328,6 +385,7 @@ export default function CheckoutPage() {
                         type="text"
                         value={formData.city}
                         onChange={(e) => handleInputChange('city', e.target.value)}
+                        placeholder="e.g. Bengaluru"
                         className={`w-full px-4 py-3 rounded-xl bg-sand-100/70 dark:bg-stone-900/70 border ${
                           errors.city ? 'border-clay' : 'border-stone-200/80 dark:border-stone-800'
                         } text-sm focus:outline-none focus:border-sage`}
@@ -336,15 +394,17 @@ export default function CheckoutPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                        Postal Code *
+                        Pincode (6 digits) *
                       </label>
                       <input
                         type="text"
                         value={formData.postalCode}
                         onChange={(e) => handleInputChange('postalCode', e.target.value)}
+                        placeholder="e.g. 560001"
+                        maxLength={6}
                         className={`w-full px-4 py-3 rounded-xl bg-sand-100/70 dark:bg-stone-900/70 border ${
                           errors.postalCode ? 'border-clay' : 'border-stone-200/80 dark:border-stone-800'
-                        } text-sm focus:outline-none focus:border-sage`}
+                        } text-sm focus:outline-none focus:border-sage font-mono`}
                       />
                       {errors.postalCode && <p className="text-xs text-clay mt-1">{errors.postalCode}</p>}
                     </div>
@@ -353,31 +413,25 @@ export default function CheckoutPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                        Country / Territory *
+                        State *
                       </label>
-                      <select
-                        value={formData.country}
-                        onChange={(e) => handleInputChange('country', e.target.value)}
+                      <input
+                        type="text"
+                        value={formData.state}
+                        onChange={(e) => handleInputChange('state', e.target.value)}
+                        placeholder="e.g. Karnataka"
                         className="w-full px-4 py-3 rounded-xl bg-sand-100/70 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800 text-sm focus:outline-none focus:border-sage"
-                      >
-                        <option value="France">France</option>
-                        <option value="United States">United States</option>
-                        <option value="United Kingdom">United Kingdom</option>
-                        <option value="India">India</option>
-                        <option value="Germany">Germany</option>
-                        <option value="Japan">Japan</option>
-                        <option value="Canada">Canada</option>
-                        <option value="Australia">Australia</option>
-                      </select>
+                      />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                        Phone (Courier Dispatch) *
+                        Phone (for courier delivery updates) *
                       </label>
                       <input
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => handleInputChange('phone', e.target.value)}
+                        placeholder="+91 98765 43210"
                         className={`w-full px-4 py-3 rounded-xl bg-sand-100/70 dark:bg-stone-900/70 border ${
                           errors.phone ? 'border-clay' : 'border-stone-200/80 dark:border-stone-800'
                         } text-sm focus:outline-none focus:border-sage`}
@@ -388,11 +442,11 @@ export default function CheckoutPage() {
                 </div>
               </section>
 
-              {/* STEP 2: Shipping Method (CHK-01) */}
+              {/* STEP 2: Delivery Method */}
               <section className="space-y-4">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-200/80 dark:border-stone-800">
                   <h2 className="font-serif text-xl sm:text-2xl font-normal text-stone-900 dark:text-stone-50">
-                    2. Delivery Protocol
+                    2. Delivery Option
                   </h2>
                   <span className="text-xs text-stone-500 font-sans">Step 2 of 3</span>
                 </div>
@@ -415,17 +469,15 @@ export default function CheckoutPage() {
                       />
                       <div>
                         <span className="block font-medium text-sm text-stone-900 dark:text-stone-100">
-                          {isFreeShipping
-                            ? 'Complimentary Carbon-Neutral Ground'
-                            : 'Standard Carbon-Neutral Ground'}
+                          {isFreeShipping ? 'Free Standard Delivery' : 'Standard Delivery'}
                         </span>
                         <p className="text-xs text-stone-500 mt-0.5">
-                          Solar-cured dispatch from Provence atelier. 4–6 business days with carbon offset.
+                          Doorstep delivery in 3–5 business days across all Indian pin codes.
                         </p>
                       </div>
                     </div>
-                    <span className="text-sm font-semibold text-stone-900 dark:text-stone-100">
-                      {isFreeShipping ? 'FREE' : '$25.00'}
+                    <span className="text-sm font-semibold text-stone-900 dark:text-stone-100 font-mono">
+                      {isFreeShipping ? 'FREE' : formatINR(STANDARD_SHIPPING_PAISE)}
                     </span>
                   </label>
 
@@ -446,54 +498,31 @@ export default function CheckoutPage() {
                       />
                       <div>
                         <span className="block font-medium text-sm text-stone-900 dark:text-stone-100">
-                          Priority Atelier Express Air
+                          Express Air Delivery
                         </span>
                         <p className="text-xs text-stone-500 mt-0.5">
-                          Direct chartered cargo with expedited customs clearing. 1–3 business days.
+                          Priority dispatch via Bluedart / Delhivery Air. Delivered in 1–2 business days.
                         </p>
                       </div>
                     </div>
-                    <span className="text-sm font-semibold text-stone-900 dark:text-stone-100">
-                      $35.00
+                    <span className="text-sm font-semibold text-stone-900 dark:text-stone-100 font-mono">
+                      {formatINR(EXPRESS_SHIPPING_PAISE)}
                     </span>
                   </label>
                 </div>
               </section>
 
-              {/* STEP 3: Dual Payment Gateways (CHK-03, CHK-04) */}
+              {/* STEP 3: Payment Options (UPI, Cards, NetBanking, COD) */}
               <section className="space-y-4">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-200/80 dark:border-stone-800">
                   <h2 className="font-serif text-xl sm:text-2xl font-normal text-stone-900 dark:text-stone-50">
-                    3. Mindful Payment Authorization
+                    3. Payment Method
                   </h2>
                   <span className="text-xs text-stone-500 font-sans">Step 3 of 3</span>
                 </div>
 
                 {/* Gateway Switcher Tabs */}
                 <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleInputChange('paymentGateway', 'stripe')}
-                    className={`p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between ${
-                      formData.paymentGateway === 'stripe'
-                        ? 'border-sage ring-2 ring-sage/30 bg-sage/5 dark:bg-sage/10'
-                        : 'border-stone-200/80 dark:border-stone-800 bg-sand-100/50 dark:bg-stone-900/50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <CreditCard className="w-4 h-4 text-sage" />
-                      <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-stone-900 dark:text-stone-100">
-                          Stripe International
-                        </span>
-                        <span className="text-[10px] text-stone-500">Cards, Apple Pay, Klarna</span>
-                      </div>
-                    </div>
-                    <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-[9px] uppercase">
-                      Stripe
-                    </span>
-                  </button>
-
                   <button
                     type="button"
                     onClick={() => handleInputChange('paymentGateway', 'razorpay')}
@@ -504,28 +533,73 @@ export default function CheckoutPage() {
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <QrCode className="w-4 h-4 text-teal-600" />
+                      <QrCode className="w-4 h-4 text-emerald-600" />
                       <div>
                         <span className="block text-xs font-semibold uppercase tracking-wider text-stone-900 dark:text-stone-100">
-                          Razorpay India
+                          UPI / NetBanking
                         </span>
-                        <span className="text-[10px] text-stone-500">UPI, NetBanking, RuPay</span>
+                        <span className="text-[10px] text-stone-500">GPay, PhonePe, Paytm, RuPay</span>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold text-[9px] uppercase">
-                      Razorpay
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-[9px] uppercase">
+                      Recommended
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleInputChange('paymentGateway', 'stripe')}
+                    className={`p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between ${
+                      formData.paymentGateway === 'stripe'
+                        ? 'border-sage ring-2 ring-sage/30 bg-sage/5 dark:bg-sage/10'
+                        : 'border-stone-200/80 dark:border-stone-800 bg-sand-100/50 dark:bg-stone-900/50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <CreditCard className="w-4 h-4 text-indigo-600" />
+                      <div>
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+                          Credit / Debit Card
+                        </span>
+                        <span className="text-[10px] text-stone-500">Visa, Mastercard, RuPay</span>
+                      </div>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-bold text-[9px] uppercase">
+                      Cards
                     </span>
                   </button>
                 </div>
 
                 {/* Gateway Specific Form Fields */}
-                {formData.paymentGateway === 'stripe' ? (
-                  /* Stripe Elements (CHK-03) */
+                {formData.paymentGateway === 'razorpay' ? (
                   <div className="p-4 rounded-2xl bg-sand-100/70 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800 space-y-3">
                     <div className="flex items-center justify-between text-xs text-stone-500 pb-1">
-                      <span>Card details encrypted via Stripe TLS 1.3</span>
+                      <span>Instant zero-fee payment via UPI</span>
+                      <span className="text-[10px] font-bold text-emerald-600">Google Pay · PhonePe · Paytm · BHIM</span>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
+                        Enter UPI ID / VPA
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.upiId}
+                        onChange={(e) => handleInputChange('upiId', e.target.value)}
+                        placeholder="yourname@okhdfcbank"
+                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-sm focus:outline-none focus:border-sage font-mono"
+                      />
+                      <p className="text-[11px] text-stone-500 mt-1.5">
+                        A payment request will be sent to your UPI app upon placing the order.
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-4 rounded-2xl bg-sand-100/70 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800 space-y-3">
+                    <div className="flex items-center justify-between text-xs text-stone-500 pb-1">
+                      <span>Card details encrypted via 256-Bit SSL</span>
                       <div className="flex items-center gap-1 text-[10px] uppercase font-bold text-stone-400">
-                        <span>Visa</span> · <span>Mastercard</span> · <span>Amex</span> · <span>Apple Pay</span>
+                        <span>RuPay</span> · <span>Visa</span> · <span>Mastercard</span>
                       </div>
                     </div>
 
@@ -555,7 +629,7 @@ export default function CheckoutPage() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                          Security CVC
+                          CVV
                         </label>
                         <input
                           type="text"
@@ -564,27 +638,6 @@ export default function CheckoutPage() {
                           className="w-full px-4 py-3 rounded-xl bg-white dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-sm focus:outline-none focus:border-sage font-mono"
                         />
                       </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* Razorpay UPI / Domestic (CHK-04) */
-                  <div className="p-4 rounded-2xl bg-sand-100/70 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800 space-y-3">
-                    <div className="flex items-center justify-between text-xs text-stone-500 pb-1">
-                      <span>Instant zero-fee Indian domestic settlement via UPI</span>
-                      <span className="text-[10px] font-bold text-teal-600">GPay · PhonePe · Paytm · BHIM</span>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1">
-                        Virtual Payment Address (VPA / UPI ID)
-                      </label>
-                      <input
-                        type="text"
-                        value={formData.upiId}
-                        onChange={(e) => handleInputChange('upiId', e.target.value)}
-                        placeholder="yourname@okhdfcbank"
-                        className="w-full px-4 py-3 rounded-xl bg-white dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-sm focus:outline-none focus:border-teal-600 font-mono"
-                      />
                     </div>
                   </div>
                 )}
@@ -599,14 +652,12 @@ export default function CheckoutPage() {
                 {isSubmitting ? (
                   <>
                     <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                    <span>Securing Harvest Batch & Authorizing...</span>
+                    <span>Processing Your Order...</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>
-                      Authorise & Place Sanctuary Order · ${(totalCents / 100).toFixed(2)}
-                    </span>
+                    <span>Place Order · {formatINR(totalCents)}</span>
                   </>
                 )}
               </button>
@@ -618,14 +669,14 @@ export default function CheckoutPage() {
             <div className="p-6 rounded-3xl bg-sand-100/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800 space-y-6 shadow-sm">
               <div className="flex items-center justify-between pb-3 border-b border-stone-200/80 dark:border-stone-800">
                 <h3 className="font-serif text-xl font-normal text-stone-900 dark:text-stone-100">
-                  Sanctuary Bag Summary
+                  Order Summary
                 </h3>
                 <Link
-                  href="/collections"
+                  href="/collections/all"
                   className="text-xs text-sage dark:text-sage-light hover:underline inline-flex items-center gap-1"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Return to Bag</span>
+                  <span>Continue Shopping</span>
                 </Link>
               </div>
 
@@ -633,7 +684,7 @@ export default function CheckoutPage() {
               <div className="divide-y divide-stone-200/60 dark:divide-stone-800/80 max-h-80 overflow-y-auto scrollbar-none">
                 {items.length === 0 ? (
                   <p className="py-6 text-center text-xs text-stone-500">
-                    Your bag is currently empty.
+                    Your shopping cart is empty.
                   </p>
                 ) : (
                   items.map((item) => (
@@ -656,8 +707,8 @@ export default function CheckoutPage() {
                             {item.colorName} · {item.size} · Qty {item.quantity}
                           </p>
                         </div>
-                        <span className="text-xs font-semibold text-stone-900 dark:text-stone-100">
-                          ${((item.priceCents * item.quantity) / 100).toFixed(2)}
+                        <span className="text-xs font-semibold text-stone-900 dark:text-stone-100 font-mono">
+                          {formatINR(item.priceCents * item.quantity)}
                         </span>
                       </div>
                     </div>
@@ -665,13 +716,13 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              {/* Harvest Promo Code Form */}
+              {/* Promo Code Form */}
               <form onSubmit={handleApplyPromo} className="flex gap-2 pt-2 border-t border-stone-200/80 dark:border-stone-800">
                 <input
                   type="text"
                   value={promoCode}
                   onChange={(e) => setPromoCode(e.target.value)}
-                  placeholder="Harvest or Patron Code"
+                  placeholder="Coupon Code (e.g. WELCOME10)"
                   className="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-xs uppercase tracking-wider focus:outline-none focus:border-sage"
                 />
                 <button
@@ -684,7 +735,7 @@ export default function CheckoutPage() {
               {promoApplied && (
                 <p className="text-xs text-sage flex items-center gap-1 font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Harvest Privilege: 10% Conscious Patron Discount applied.</span>
+                  <span>Coupon Applied: 10% Discount subtracted!</span>
                 </p>
               )}
               {errors.promo && <p className="text-xs text-clay">{errors.promo}</p>}
@@ -692,36 +743,34 @@ export default function CheckoutPage() {
               {/* Financial Breakdown */}
               <div className="space-y-2.5 pt-3 border-t border-stone-200/80 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-400">
                 <div className="flex justify-between">
-                  <span>Bag Subtotal</span>
-                  <span className="font-medium text-stone-900 dark:text-stone-100">
-                    ${(subtotalCents / 100).toFixed(2)}
+                  <span>Subtotal</span>
+                  <span className="font-medium text-stone-900 dark:text-stone-100 font-mono">
+                    {formatINR(subtotalCents)}
                   </span>
                 </div>
 
                 {discountCents > 0 && (
                   <div className="flex justify-between text-sage dark:text-sage-light">
-                    <span>10% Patron Privilege</span>
-                    <span>-${(discountCents / 100).toFixed(2)}</span>
+                    <span>10% Promo Discount</span>
+                    <span className="font-mono">-{formatINR(discountCents)}</span>
                   </div>
                 )}
 
                 <div className="flex justify-between">
-                  <span>Carbon-Neutral Freight</span>
-                  <span className="font-medium text-stone-900 dark:text-stone-100">
-                    {shippingCents === 0 ? 'COMPLIMENTARY' : `$${(shippingCents / 100).toFixed(2)}`}
+                  <span>Delivery Charges</span>
+                  <span className="font-medium text-stone-900 dark:text-stone-100 font-mono">
+                    {shippingCents === 0 ? 'FREE' : formatINR(shippingCents)}
                   </span>
                 </div>
 
-                <div className="flex justify-between">
-                  <span>Estimated Taxes & Duties (8%)</span>
-                  <span className="font-medium text-stone-900 dark:text-stone-100">
-                    ${(taxCents / 100).toFixed(2)}
-                  </span>
+                <div className="flex justify-between text-stone-500">
+                  <span>Applicable GST</span>
+                  <span className="font-medium">Included in price</span>
                 </div>
 
                 <div className="flex justify-between text-base font-bold text-stone-900 dark:text-stone-100 pt-3 border-t border-stone-200/80 dark:border-stone-800">
-                  <span>Grand Total</span>
-                  <span>${(totalCents / 100).toFixed(2)}</span>
+                  <span>Total Amount</span>
+                  <span className="font-mono text-lg">{formatINR(totalCents)}</span>
                 </div>
               </div>
 
@@ -729,11 +778,11 @@ export default function CheckoutPage() {
               <div className="space-y-2 pt-2 text-[11px] text-stone-500 border-t border-stone-200/80 dark:border-stone-800">
                 <div className="flex items-center gap-2">
                   <Truck className="w-3.5 h-3.5 text-sage" />
-                  <span>Certified Carbon-Neutral Maritime & Ground Delivery</span>
+                  <span>Free Doorstep Delivery on orders above ₹999</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-sage" />
-                  <span>30-Day Mindful Returns · GOTS Organic Audit Trail</span>
+                  <span>Easy 7-Day Doorstep Returns &amp; Exchange</span>
                 </div>
               </div>
             </div>

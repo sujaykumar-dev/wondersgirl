@@ -3,10 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Heart, ShoppingBag, Check } from 'lucide-react';
+import { Heart, Check } from 'lucide-react';
 import { SeedProduct } from '@/db/seed';
 import { useWishlistStore } from '@/lib/wishlistStore';
 import { useCartStore } from '@/lib/cartStore';
+import { formatINR } from '@/lib/formatters';
 
 interface ProductCardProps {
   product: SeedProduct;
@@ -86,9 +87,9 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
     toggleItem(product);
   };
 
-  const formattedPrice = `$${(activeVariant.priceCents / 100).toFixed(2)}`;
+  const formattedPrice = formatINR(activeVariant.priceCents);
   const formattedComparePrice = activeVariant.compareAtPriceCents
-    ? `$${(activeVariant.compareAtPriceCents / 100).toFixed(2)}`
+    ? formatINR(activeVariant.compareAtPriceCents)
     : null;
 
   return (
@@ -109,11 +110,11 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
 
-          {/* Secondary Lifestyle Hover Flip Image */}
+          {/* Secondary Hover Image */}
           {activeVariant.secondaryImageUrl && (
             <Image
               src={activeVariant.secondaryImageUrl}
-              alt={`${product.title} - Lifestyle View`}
+              alt={`${product.title} - View 2`}
               fill
               className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-out scale-105"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -121,7 +122,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
           )}
         </Link>
 
-        {/* Badge (e.g. Limited Harvest, Bestseller) */}
+        {/* Badge (e.g. Bestseller, Pure Silk) */}
         {product.badge && (
           <span className="absolute top-3 left-3 text-[10px] tracking-wider uppercase font-semibold px-2.5 py-1 rounded-full bg-[var(--wg-bg-surface)]/90 backdrop-blur-sm text-[var(--wg-text-primary)] border border-[var(--wg-border-subtle)] pointer-events-none shadow-xs">
             {product.badge}
@@ -145,7 +146,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
         {/* Hover Quick-Add Size Pill Row */}
         <div className="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-1.5 p-2 rounded-2xl bg-[var(--wg-bg-surface)]/95 backdrop-blur-md shadow-lg border border-[var(--wg-border-subtle)]">
           <span className="text-[10px] uppercase font-bold text-[var(--wg-text-muted)] mr-1">
-            Quick Add:
+            Add Size:
           </span>
           {uniqueSizes.map((size) => (
             <button
@@ -174,7 +175,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
       {/* Product Details Section */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          {/* Terroir Origin Stamp */}
+          {/* Origin / Category Stamp */}
           <span className="text-[10px] tracking-wider uppercase font-medium text-[var(--wg-accent-clay)] block">
             {product.terroirOrigin}
           </span>
@@ -188,7 +189,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
 
         <div className="mt-4 pt-3 border-t border-[var(--wg-border-subtle)] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-sm font-medium text-[var(--wg-text-primary)]">
+            <span className="font-mono text-base font-semibold text-[var(--wg-text-primary)]">
               {formattedPrice}
             </span>
             {formattedComparePrice && (
@@ -198,7 +199,7 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
             )}
           </div>
 
-          {/* Interactive Color Swatch Preview Switcher */}
+          {/* Color Swatches */}
           <div className="flex items-center gap-1.5">
             {uniqueColors.map((color) => {
               const isSelected = activeVariant.colorHex === color.colorHex;

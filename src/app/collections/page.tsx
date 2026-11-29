@@ -3,10 +3,12 @@ import { Metadata } from 'next';
 import { getProducts } from '@/lib/catalog';
 import { CollectionCatalog } from '@/components/catalog/CollectionCatalog';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
-  title: 'All Collections — Wonders Girl Botanical Sanctuary',
+  title: 'All Collections — Wonders Girl',
   description:
-    'Explore the complete catalogue of GOTS certified organic peace silks, conscious Andean alpaca knitwear, and wild-crafted botanical apothecary.',
+    'Explore our complete collection of pure silk dresses, soft knitwear, natural skincare, and home essentials.',
 };
 
 export default async function CollectionsPage() {
@@ -15,8 +17,8 @@ export default async function CollectionsPage() {
   return (
     <CollectionCatalog
       initialProducts={products}
-      categoryTitle="All Sanctuary Creations"
-      categoryDescription="Handcrafted with intention. Explore conscious peace silks, cloud-soft regenerative alpaca knitwear, and cold-pressed botanical apothecary."
+      categoryTitle="All Collections"
+      categoryDescription="Handcrafted with care. Explore pure silk dresses, cozy everyday knitwear, natural skincare, and home essentials."
       activeCategorySlug="all"
     />
   );

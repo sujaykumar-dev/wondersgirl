@@ -17,10 +17,10 @@ const TIERS = [
     color: 'from-stone-400 to-sage-600',
     badgeBg: 'bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border-stone-300 dark:border-stone-700',
     perks: [
-      { text: '1 point per $1 spent on organic silks and knits', icon: Zap },
-      { text: 'Complimentary carbon-neutral ground shipping over $500', icon: Truck },
-      { text: 'Seasonal Provence harvest drop alerts', icon: Sparkles },
-      { text: 'Terroir Certificate of Authenticity with every parcel', icon: Shield },
+      { text: '1 reward point per ₹100 spent on all orders', icon: Zap },
+      { text: 'Free standard delivery on orders above ₹999', icon: Truck },
+      { text: 'Early access notifications for festive launches', icon: Sparkles },
+      { text: 'Quality & Authenticity Certificate with every order', icon: Shield },
     ],
   },
   {
@@ -31,11 +31,11 @@ const TIERS = [
     color: 'from-amber-600 to-yellow-500',
     badgeBg: 'bg-amber-100/80 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800',
     perks: [
-      { text: '1.5x points multiplier on all conscious purchases', icon: Zap },
-      { text: '48-hour private early access to limited capsule releases', icon: Sparkles },
-      { text: 'Complimentary Botanical Silk pH Wash gift on all orders', icon: Gift },
-      { text: 'Private Atelier stylist & terroir care concierge', icon: Crown },
-      { text: 'Exclusive access to Archive Vault releases', icon: Shield },
+      { text: '1.5x points multiplier on all purchases', icon: Zap },
+      { text: '24-hour priority early access to new collections', icon: Sparkles },
+      { text: 'Complimentary Gentle Silk Fabric Wash on orders above ₹2,999', icon: Gift },
+      { text: 'Dedicated priority customer care', icon: Crown },
+      { text: 'Exclusive member-only discounts', icon: Shield },
     ],
   },
   {
@@ -47,10 +47,10 @@ const TIERS = [
     badgeBg: 'bg-stone-900 dark:bg-stone-100 text-stone-100 dark:text-stone-900 border-stone-800 dark:border-stone-200',
     perks: [
       { text: '2.0x points multiplier on all orders', icon: Zap },
-      { text: 'Complimentary Worldwide Expedited Express Air on all orders (no minimum)', icon: Truck },
-      { text: 'Annual bespoke hand-loomed Ahimsa peace silk scarf gift ($280 value)', icon: Gift },
-      { text: 'Direct private WhatsApp concierge to master artisans in Provence', icon: Crown },
-      { text: 'Invitation to annual intimate Provence harvest salon & retreat', icon: Sparkles },
+      { text: 'Free Express delivery on all orders with no minimum spend', icon: Truck },
+      { text: 'Annual pure silk scarf gift (₹1,499 value)', icon: Gift },
+      { text: 'Dedicated WhatsApp VIP support concierge', icon: Crown },
+      { text: 'Special invitations to exclusive seasonal previews', icon: Sparkles },
     ],
   },
 ];
@@ -197,7 +197,7 @@ export function WondersCircleWidget({
         <div className="mt-4 p-4 bg-stone-100/60 dark:bg-stone-900/40 rounded-xl flex items-center justify-between text-xs text-stone-600 dark:text-stone-400">
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 text-stone-500 shrink-0" />
-            <span>Earn 1 pt per $1 spent · 50 pts for terroir garment care reviews · 100 pts on birthday</span>
+            <span>Earn 1 pt per ₹100 spent · 50 pts on product reviews · 100 pts on birthday</span>
           </div>
           <button className="text-sage-800 dark:text-sage-400 font-medium hover:underline inline-flex items-center gap-0.5 shrink-0 ml-2">
             Terms <ArrowUpRight className="w-3 h-3" />

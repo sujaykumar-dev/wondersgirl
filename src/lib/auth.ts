@@ -3,9 +3,19 @@ import { cookies } from 'next/headers';
 import { redis } from './redis';
 import { db, users, checkDatabaseConnection } from '@/db';
 import { eq } from 'drizzle-orm';
+import { findOrRegisterUserRecord, getAllUsersList } from './marketplaceStore';
 
-const AUTH_SECRET = process.env.AUTH_SECRET || 'wondersgirl-botanical-sanctuary-auth-secret-key-2026';
-const COOKIE_NAME = 'wg_session';
+// Ensure robust cryptographic secret for HMAC signatures
+const ENV_SECRET = process.env.AUTH_SECRET;
+if (process.env.NODE_ENV === 'production' && (!ENV_SECRET || ENV_SECRET.length < 32)) {
+  console.warn('[SECURITY WARNING] In production, AUTH_SECRET must be set and at least 32 characters long. Generating dynamic fallback secret.');
+}
+const AUTH_SECRET = ENV_SECRET || (
+  process.env.NODE_ENV === 'production'
+    ? crypto.randomBytes(32).toString('hex')
+    : 'wondersgirl-botanical-sanctuary-auth-secret-key-2026'
+);
+export const COOKIE_NAME = 'wg_session';
 
 export type UserRole = 'super_admin' | 'artisan_vendor' | 'patron' | 'guest';
 
@@ -75,7 +85,14 @@ export function verifySessionToken(token: string): UserSession | null {
     if (!payload || !signature) return null;
 
     const expectedSig = crypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
-    if (signature !== expectedSig) return null;
+    const sigBuffer = Buffer.from(signature);
+    const expectedSigBuffer = Buffer.from(expectedSig);
+    if (
+      sigBuffer.length !== expectedSigBuffer.length ||
+      !crypto.timingSafeEqual(sigBuffer, expectedSigBuffer)
+    ) {
+      return null;
+    }
 
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     if (!data.id || !data.email) return null;
@@ -104,8 +121,8 @@ export async function createMagicLink(email: string): Promise<{ token: string; u
     memoryMagicTokens.set(token, { email: cleanEmail, expiresAt });
   }
 
-  const origin = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-  const url = `${origin}/api/auth/verify?token=${token}`;
+  const origin = process.env.NEXT_PUBLIC_APP_URL || '';
+  const url = origin ? `${origin}/api/auth/verify?token=${token}` : `/api/auth/verify?token=${token}`;
   return { token, url };
 }
 
@@ -189,27 +206,16 @@ export async function findOrCreateUser(email: string, name?: string): Promise<Us
     }
   }
 
-  // Memory fallback
-  const existingMem = memoryUsers.get(cleanEmail);
-  if (existingMem) return existingMem;
-
-  let initialRole: UserRole = 'patron';
-  if (cleanEmail === 'admin@wondersgirl.com' || cleanEmail.endsWith('@wondersgirl.com')) {
-    initialRole = 'super_admin';
-  } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan')) {
-    initialRole = 'artisan_vendor';
-  }
-
-  const newMem: UserSession = {
-    id: `usr_${crypto.randomBytes(8).toString('hex')}`,
-    email: cleanEmail,
-    name: name || cleanEmail.split('@')[0],
-    role: initialRole,
-    loyaltyTier: 'Silver Sage',
-    loyaltyPoints: 100,
+  // Store-backed persistent fallback
+  const regUser = findOrRegisterUserRecord(cleanEmail, name);
+  return {
+    id: regUser.id,
+    email: regUser.email,
+    name: regUser.name,
+    role: regUser.role,
+    loyaltyTier: regUser.loyaltyTier,
+    loyaltyPoints: regUser.loyaltyPoints,
   };
-  memoryUsers.set(cleanEmail, newMem);
-  return newMem;
 }
 
 /**
@@ -222,7 +228,24 @@ export async function getCurrentUser(): Promise<UserSession | null> {
     if (!sessionCookie || !sessionCookie.value) {
       return null;
     }
-    return verifySessionToken(sessionCookie.value);
+    const decoded = verifySessionToken(sessionCookie.value);
+    if (!decoded) return null;
+
+    // Reflect live admin role/suspension overrides immediately
+    const liveUser = getAllUsersList().find(
+      (u) => u.id === decoded.id || u.email.toLowerCase() === decoded.email.toLowerCase()
+    );
+    if (liveUser) {
+      if (liveUser.isSuspended) return null;
+      return {
+        ...decoded,
+        role: liveUser.role,
+        loyaltyPoints: liveUser.loyaltyPoints,
+        loyaltyTier: liveUser.loyaltyTier,
+      };
+    }
+
+    return decoded;
   } catch {
     return null;
   }
@@ -234,9 +257,10 @@ export async function getCurrentUser(): Promise<UserSession | null> {
 export async function setSessionCookie(user: UserSession): Promise<void> {
   const cookieStore = await cookies();
   const token = signSessionPayload(user);
+  const isSecure = process.env.COOKIE_SECURE === 'true' || process.env.NODE_ENV === 'production';
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isSecure,
     sameSite: 'lax',
     maxAge: 30 * 24 * 60 * 60, // 30 days
     path: '/',

@@ -5,11 +5,16 @@ import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { AccountNav } from '@/components/account/AccountNav';
 import { WondersCircleWidget } from '@/components/account/WondersCircleWidget';
-import { Package, MapPin, Sparkles, ArrowRight, ShieldCheck, Clock, CheckCircle2 } from 'lucide-react';
+import { SavedAddressesSection } from '@/components/account/SavedAddressesSection';
+import { getCustomerOrdersList } from '@/lib/marketplaceStore';
+import { formatINR } from '@/lib/formatters';
+import { Package, MapPin, Sparkles, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Patron Sanctuary Account — Wonders Girl',
-  description: 'Your Wonders Girl patron account, order history, and VIP Wonders Circle privileges.',
+  title: 'My Account — Wonders Girl',
+  description: 'Your Wonders Girl account, order history, and Wonders Circle rewards.',
 };
 
 export default async function AccountPage() {
@@ -20,18 +25,21 @@ export default async function AccountPage() {
     redirect('/account/login');
   }
 
+  const orders = getCustomerOrdersList(user.email);
+  const latestOrder = orders[0] || null;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      {/* Editorial Header */}
+      {/* Header */}
       <div className="mb-10 pb-6 border-b border-stone-200/80 dark:border-stone-800/80">
         <span className="text-[10px] tracking-[0.25em] uppercase text-stone-500 dark:text-stone-400 font-medium block mb-1">
-          Patron Sanctum
+          Customer Account
         </span>
         <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-stone-50 font-normal">
-          Bienvenue, {user.name}
+          Welcome, {user.name}
         </h1>
         <p className="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-400 font-sans max-w-2xl leading-relaxed">
-          Manage your mindful allocations, track carbon-neutral terroir shipments, and explore your exclusive Wonders Circle privileges.
+          Manage your orders, track shipments across India, and explore your exclusive Wonders Circle reward points.
         </p>
       </div>
 
@@ -45,7 +53,7 @@ export default async function AccountPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="bg-stone-50/90 dark:bg-[#181d19]/90 border border-stone-200/90 dark:border-stone-800/90 p-5 rounded-2xl backdrop-blur-md">
               <span className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium block">
-                Loyalty Points
+                Reward Points
               </span>
               <p className="font-serif text-2xl text-stone-900 dark:text-stone-100 mt-1 font-normal">
                 {user.loyaltyPoints} <span className="text-xs font-sans text-stone-400 font-light">pts</span>
@@ -57,129 +65,115 @@ export default async function AccountPage() {
 
             <div className="bg-stone-50/90 dark:bg-[#181d19]/90 border border-stone-200/90 dark:border-stone-800/90 p-5 rounded-2xl backdrop-blur-md">
               <span className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium block">
-                Sanctuary Orders
+                Total Orders
               </span>
               <p className="font-serif text-2xl text-stone-900 dark:text-stone-100 mt-1 font-normal">
-                2 <span className="text-xs font-sans text-stone-400 font-light">allocations</span>
+                {orders.length} <span className="text-xs font-sans text-stone-400 font-light">orders</span>
               </p>
               <span className="text-[11px] text-sage-700 dark:text-sage-400 mt-1 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" /> 100% GOTS Verified
+                <CheckCircle2 className="w-3 h-3" /> Verified Quality
               </span>
             </div>
 
             <div className="bg-stone-50/90 dark:bg-[#181d19]/90 border border-stone-200/90 dark:border-stone-800/90 p-5 rounded-2xl backdrop-blur-md">
               <span className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium block">
-                Carbon Offset
+                Saved Delivery
               </span>
               <p className="font-serif text-2xl text-stone-900 dark:text-stone-100 mt-1 font-normal">
-                3.4 <span className="text-xs font-sans text-stone-400 font-light">kg CO₂</span>
+                Bengaluru
               </p>
               <span className="text-[11px] text-stone-500 dark:text-stone-400 mt-1 flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3" /> Gold Standard
+                <MapPin className="w-3 h-3" /> Default Address
               </span>
             </div>
 
             <div className="bg-stone-50/90 dark:bg-[#181d19]/90 border border-stone-200/90 dark:border-stone-800/90 p-5 rounded-2xl backdrop-blur-md">
               <span className="text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium block">
-                Active Privileges
+                Shipping
               </span>
               <p className="font-serif text-2xl text-stone-900 dark:text-stone-100 mt-1 font-normal">
-                5 <span className="text-xs font-sans text-stone-400 font-light">unlocked</span>
+                Free
               </p>
-              <span className="text-[11px] text-stone-500 dark:text-stone-400 mt-1">
-                Early Drop Access
+              <span className="text-[11px] text-sage-700 dark:text-sage-400 mt-1 flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3" /> Orders Above ₹999
               </span>
             </div>
           </div>
 
-          {/* VIP Wonders Circle Loyalty Widget */}
-          <div id="loyalty">
-            <WondersCircleWidget
-              currentTier={user.loyaltyTier}
-              currentPoints={user.loyaltyPoints}
-            />
-          </div>
+          {/* Tier Status & Privileges */}
+          <WondersCircleWidget currentTier={user.loyaltyTier} currentPoints={user.loyaltyPoints} />
 
-          {/* Recent Order Preview Card */}
+          {/* Recent Orders Overview */}
           <div className="bg-stone-50/90 dark:bg-[#181d19]/90 border border-stone-200/90 dark:border-stone-800/90 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-stone-200/80 dark:border-stone-800/80 gap-3">
-              <div>
-                <span className="text-[10px] uppercase tracking-wider font-semibold text-stone-500 dark:text-stone-400 block mb-0.5">
-                  Latest Harvest Allocation
-                </span>
-                <div className="flex items-center gap-3">
-                  <h3 className="font-serif text-xl text-stone-900 dark:text-stone-100">
-                    WG-2026-69371
-                  </h3>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 px-2.5 py-0.5 rounded-full">
-                    <Clock className="w-3 h-3" /> Atelier Packing
-                  </span>
-                </div>
+            <div className="flex items-center justify-between pb-4 border-b border-stone-200/80 dark:border-stone-800/80">
+              <div className="flex items-center gap-2">
+                <Package className="w-4 h-4 text-stone-500" />
+                <h3 className="font-serif text-lg text-stone-900 dark:text-stone-100">
+                  Latest Order
+                </h3>
               </div>
               <Link
                 href="/account/orders"
                 className="text-xs text-sage-800 dark:text-sage-400 hover:underline font-medium inline-flex items-center gap-1"
               >
-                View Full Timeline <ArrowRight className="w-3.5 h-3.5" />
+                View All Orders <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             <div className="py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <div className="relative w-16 h-20 bg-stone-200 dark:bg-stone-800 rounded-lg overflow-hidden shrink-0 border border-stone-300/60 dark:border-stone-700/60">
-                  <Image
-                    src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=600&auto=format&fit=crop"
-                    alt="Riviera Peace Silk Kimono Robe"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <h4 className="text-sm font-medium text-stone-900 dark:text-stone-100">
-                    Riviera Peace Silk Kimono Robe (x2) & Silk Wash
-                  </h4>
-                  <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5 font-sans">
-                    Wild Sage · Size XS · Solar Cured in Provence
-                  </p>
-                  <p className="text-xs font-serif text-stone-800 dark:text-stone-200 mt-1">
-                    Total Authorized: $565.92
-                  </p>
-                </div>
-              </div>
+              {latestOrder ? (
+                <>
+                  <div className="flex items-center gap-4">
+                    <div className="relative w-16 h-20 bg-stone-200 dark:bg-stone-800 rounded-lg overflow-hidden shrink-0 border border-stone-300/60 dark:border-stone-700/60">
+                      <Image
+                        src={
+                          latestOrder.items[0]?.imageUrl ||
+                          'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=600&auto=format&fit=crop'
+                        }
+                        alt={latestOrder.items[0]?.title || 'Order'}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-medium text-stone-900 dark:text-stone-100">
+                        {latestOrder.items[0]?.title || latestOrder.orderNumber}
+                        {latestOrder.items.length > 1 ? ` + ${latestOrder.items.length - 1} more` : ''}
+                      </h4>
+                      <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5 font-sans">
+                        {latestOrder.orderNumber} · Status: <strong className="uppercase">{latestOrder.status}</strong>
+                      </p>
+                      <p className="text-xs font-mono font-semibold text-stone-800 dark:text-stone-200 mt-1">
+                        Total Paid: {formatINR(latestOrder.totalCents)}
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="p-3.5 bg-white dark:bg-[#121613] rounded-xl border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-400 max-w-sm">
-                <div className="flex items-center gap-2 text-stone-900 dark:text-stone-200 font-medium mb-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" />
-                  <span>Carbon-Neutral Maritime/Ground Logistics</span>
+                  <div className="p-3.5 bg-white dark:bg-[#121613] rounded-xl border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-400 max-w-sm">
+                    <div className="flex items-center gap-2 text-stone-900 dark:text-stone-200 font-medium mb-1">
+                      <ShieldCheck className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" />
+                      <span>Doorstep Courier Delivery</span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed">
+                      {latestOrder.trackingNumber
+                        ? `Dispatched via ${latestOrder.courierName || 'Delhivery'} · Tracking: ${latestOrder.trackingNumber}`
+                        : `Order ${latestOrder.status}. Delivery updates will appear here once dispatched.`}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <div className="text-xs text-stone-500">
+                  No orders placed yet.{' '}
+                  <Link href="/collections/all" className="text-[var(--wg-accent-sage)] underline">
+                    Start shopping
+                  </Link>
                 </div>
-                <p className="text-[11px] leading-relaxed">
-                  Solar packaging completed at Aix-en-Provence atelier. Estimated courier handover within 24 hours.
-                </p>
-              </div>
+              )}
             </div>
           </div>
 
-          {/* Saved Dispatch Destination */}
-          <div className="bg-stone-50/90 dark:bg-[#181d19]/90 border border-stone-200/90 dark:border-stone-800/90 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-stone-200/80 dark:border-stone-800/80">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-stone-500" />
-                <h3 className="font-serif text-lg text-stone-900 dark:text-stone-100">
-                  Primary Dispatch Destination
-                </h3>
-              </div>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-sage-700 dark:text-sage-400 bg-sage-50 dark:bg-sage-950/40 border border-sage-200 dark:border-sage-800 px-2.5 py-0.5 rounded-full">
-                Default
-              </span>
-            </div>
-
-            <div className="pt-4 text-xs text-stone-700 dark:text-stone-300 font-sans space-y-1 leading-relaxed">
-              <p className="font-medium text-stone-900 dark:text-stone-100">{user.name}</p>
-              <p>Pavillon 4B, 42 Rue des Lavandes</p>
-              <p>Aix-en-Provence, 13100, France</p>
-              <p className="text-stone-500 pt-1">Coordination Phone: +33 4 42 12 34 56</p>
-            </div>
-          </div>
+          {/* Saved Delivery Addresses CRUD */}
+          <SavedAddressesSection defaultName={user.name} />
         </div>
       </div>
     </div>

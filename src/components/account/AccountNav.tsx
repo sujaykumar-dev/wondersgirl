@@ -3,12 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Package, MapPin, Sparkles, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, Sparkles, LogOut, Store, ShieldCheck } from 'lucide-react';
 
 interface AccountNavProps {
   user: {
     name: string;
     email: string;
+    role?: string;
     loyaltyTier: string;
     loyaltyPoints: number;
   };
@@ -20,8 +21,14 @@ export function AccountNav({ user }: AccountNavProps) {
   const [loggingOut, setLoggingOut] = useState(false);
 
   const navItems = [
-    { label: 'Sanctuary Overview', href: '/account', icon: LayoutDashboard },
+    { label: 'Account Overview', href: '/account', icon: LayoutDashboard },
     { label: 'Order History', href: '/account/orders', icon: Package },
+    ...(user.role === 'artisan_vendor' || user.role === 'super_admin'
+      ? [{ label: 'Seller Hub', href: '/artisan', icon: Store }]
+      : []),
+    ...(user.role === 'super_admin'
+      ? [{ label: 'Admin Command Center', href: '/admin', icon: ShieldCheck }]
+      : []),
   ];
 
   const handleSignOut = async () => {
@@ -94,7 +101,7 @@ export function AccountNav({ user }: AccountNavProps) {
           className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50/80 dark:hover:bg-red-950/30 transition-all text-left"
         >
           <LogOut className="w-4 h-4 shrink-0" />
-          <span>{loggingOut ? 'Signing out...' : 'Sign Out of Sanctuary'}</span>
+          <span>{loggingOut ? 'Signing out...' : 'Sign Out'}</span>
         </button>
       </nav>
     </aside>

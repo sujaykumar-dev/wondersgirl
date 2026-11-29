@@ -13,28 +13,28 @@ export function StorytellingSection() {
             <div className="relative aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--wg-border-subtle)] shadow-sm">
               <Image
                 src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85"
-                alt="Botanical Sun Dyeing in Copper Vats"
+                alt="Natural Fabric Dyeing"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 50vw, 25vw"
               />
               <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px]">
-                <span className="font-semibold block">Solar Indigo & Madder Vats</span>
-                <span className="text-white/80">Apt, Provence · 28°C Cure</span>
+                <span className="font-semibold block">Natural Plant Dyes</span>
+                <span className="text-white/80">Skin-Friendly & Non-Toxic</span>
               </div>
             </div>
 
             <div className="relative aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--wg-border-subtle)] shadow-sm translate-y-6 sm:translate-y-10">
               <Image
                 src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=85"
-                alt="22-Momme Organic Peace Silk Weave"
+                alt="100% Pure Mulberry Silk"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 50vw, 25vw"
               />
               <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-black/60 backdrop-blur-md text-white text-[10px]">
-                <span className="font-semibold block">Ahimsa Silk Loom</span>
-                <span className="text-white/80">Zero Silk-Moth Harm</span>
+                <span className="font-semibold block">Pure Mulberry Silk</span>
+                <span className="text-white/80">Breathable & Durable</span>
               </div>
             </div>
           </div>
@@ -43,46 +43,46 @@ export function StorytellingSection() {
           <div className="lg:col-span-6 space-y-6 lg:pl-6">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[var(--wg-accent-clay)] font-semibold">
               <Compass className="w-3.5 h-3.5" />
-              <span>The Living Atelier Manifesto</span>
+              <span>Crafted with Honesty & Care</span>
             </div>
 
             <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--wg-text-primary)] leading-[1.15]">
-              Dyed by the sun with wild flora, never synthetic petroleum.
+              Pure fabrics and safe colors, made to last.
             </h2>
 
             <p className="text-sm sm:text-base text-[var(--wg-text-secondary)] leading-relaxed">
-              Every Wonders Girl garment begins in certified organic soil. In an industry defined by toxic petroleum coatings and concealed supply chains, we practice radical sensory transparency.
+              Every Wonders Girl product is crafted with 100% natural fibers and ethical manufacturing. We prioritize comfort, longevity, and purity in every single stitch, bringing you timeless clothes that feel incredible against your skin.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-[var(--wg-bg-subtle)] border border-[var(--wg-border-subtle)]">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--wg-accent-sage)] mb-1">
                   <Sun className="w-4 h-4" />
-                  <span>Solar Energy Infusion</span>
+                  <span>Plant-Based Dyes</span>
                 </div>
-                <p className="text-xs text-[var(--wg-text-secondary)]">
-                  Cured under Mediterranean sunlight to naturally bond organic plant tannins to silk proteins.
+                <p className="text-xs text-[var(--wg-text-secondary)] leading-relaxed">
+                  Dyed with natural plant and mineral pigments. Completely free from harmful chemicals, azo dyes, and skin irritants.
                 </p>
               </div>
 
               <div className="p-4 rounded-2xl bg-[var(--wg-bg-subtle)] border border-[var(--wg-border-subtle)]">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--wg-accent-clay)] mb-1">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--wg-accent-sage)] mb-1">
                   <Droplet className="w-4 h-4" />
-                  <span>Closed-Loop River Water</span>
+                  <span>100% Pure Natural Fibers</span>
                 </div>
-                <p className="text-xs text-[var(--wg-text-secondary)]">
-                  100% of rinse water is purified through gravel and reed beds before returning to the watershed.
+                <p className="text-xs text-[var(--wg-text-secondary)] leading-relaxed">
+                  Pure mulberry silk, natural linen, and soft organic cotton woven for lightweight breathability in all seasons.
                 </p>
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-2">
               <Link
                 href="/story"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[var(--wg-accent-sage)] text-white text-sm font-medium hover:bg-[var(--wg-accent-sage-hover)] transition-all shadow-sm"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--wg-accent-clay)] hover:underline group"
               >
-                <span>Read the Complete Terroir Story</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Read Our Full Story</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>

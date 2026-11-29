@@ -17,8 +17,8 @@ interface CollectionCatalogProps {
 
 export function CollectionCatalog({
   initialProducts,
-  categoryTitle = 'All Sanctuary Creations',
-  categoryDescription = 'Discover the complete botanical harvest. Organic peace silks, conscious Andean knitwear, and wild-crafted apothecary.',
+  categoryTitle = 'All Collections',
+  categoryDescription = 'Discover pure silk dresses, soft everyday knitwear, natural skincare, and home essentials.',
   activeCategorySlug = 'all',
 }: CollectionCatalogProps) {
   const [density, setDensity] = useState<GridDensity>(3);
@@ -95,7 +95,7 @@ export function CollectionCatalog({
       <div className="mb-12 border-b border-[var(--wg-border-subtle)] pb-8">
         <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-[var(--wg-accent-clay)] font-semibold mb-2">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Curated Harvest 2026</span>
+          <span>Featured Collection 2026</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-6xl font-normal text-[var(--wg-text-primary)]">
           {categoryTitle}
@@ -144,10 +144,10 @@ export function CollectionCatalog({
       ) : (
         <div className="py-24 text-center rounded-3xl bg-[var(--wg-bg-surface)] border border-[var(--wg-border-subtle)] p-8">
           <h3 className="font-serif text-2xl text-[var(--wg-text-primary)] mb-2 font-normal">
-            No creations match your selected filters
+            No products match your selected filters
           </h3>
           <p className="text-sm text-[var(--wg-text-secondary)] max-w-md mx-auto mb-6">
-            Try resetting your color, size, or availability filters to view the broader seasonal harvest.
+            Try resetting your color, size, or availability filters to view all products in this collection.
           </p>
           <button
             type="button"

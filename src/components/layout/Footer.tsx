@@ -1,22 +1,22 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Leaf, Globe, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Leaf, Truck, CreditCard } from 'lucide-react';
 
 export function Footer() {
   return (
     <footer className="w-full bg-[var(--wg-bg-surface)] border-t border-[var(--wg-border-subtle)] text-[var(--wg-text-secondary)] transition-colors">
-      {/* Upper Newsletter & Philosophy Banner */}
+      {/* Upper Newsletter Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-[var(--wg-border-subtle)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="text-xs uppercase tracking-[0.2em] text-[var(--wg-accent-clay)] font-semibold">
-              The Botanical Dispatch
+              Join Our Community
             </span>
             <h3 className="font-serif text-3xl sm:text-4xl text-[var(--wg-text-primary)] mt-2 font-normal">
-              Invitations to mindful living & seasonal harvests.
+              Special offers, new arrivals & styling tips.
             </h3>
             <p className="mt-3 text-sm text-[var(--wg-text-secondary)] max-w-lg leading-relaxed">
-              Join our conscious inner sanctuary. Receive intimate field notes from our Provence silk ateliers, private previews of limited seasonal capsules, and holistic self-care essays.
+              Subscribe to get exclusive member discounts, early access to new collections, and simple wardrobe care guides delivered straight to your inbox.
             </p>
           </div>
 
@@ -33,7 +33,7 @@ export function Footer() {
               type="button"
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--wg-accent-sage)] text-white text-sm font-medium tracking-wide hover:bg-[var(--wg-accent-sage-hover)] transition-all shadow-sm"
             >
-              <span>Join Sanctuary</span>
+              <span>Subscribe</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -46,37 +46,37 @@ export function Footer() {
           {/* Column 1 */}
           <div>
             <h4 className="font-serif text-lg text-[var(--wg-text-primary)] mb-4 font-normal">
-              Sanctuary Collections
+              Shop Categories
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/collections/harvest" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Autumn Harvest Capsule
+                <Link href="/collections/capsules" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  New Arrivals
                 </Link>
               </li>
               <li>
                 <Link href="/collections/silk" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Organic Peace Silk
+                  Dresses & Pure Silk
                 </Link>
               </li>
               <li>
                 <Link href="/collections/knitwear" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Highland Alpaca Knits
+                  Sweaters & Cardigans
                 </Link>
               </li>
               <li>
                 <Link href="/collections/apothecary" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Botanical Apothecary
+                  Beauty & Skincare
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections/home" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Home & Living
                 </Link>
               </li>
               <li>
                 <Link href="/collections/growth" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Ambition & Growth
-                </Link>
-              </li>
-              <li>
-                <Link href="/lookbook" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Interactive Lookbook
+                  Stationery & Planners
                 </Link>
               </li>
             </ul>
@@ -85,32 +85,27 @@ export function Footer() {
           {/* Column 2 */}
           <div>
             <h4 className="font-serif text-lg text-[var(--wg-text-primary)] mb-4 font-normal">
-              Radical Transparency
+              About Wonders Girl
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/story" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Provence Silk Terroir
+                  Our Story & Craft
                 </Link>
               </li>
               <li>
-                <Link href="/ethics" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Ahimsa Peace Silk Philosophy
+                <Link href="/lookbook" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Interactive Lookbook
                 </Link>
               </li>
               <li>
-                <Link href="/dyes" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Zero-Synthetics Botanical Dyes
+                <Link href="/story" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Pure Silk Sourcing
                 </Link>
               </li>
               <li>
-                <Link href="/certifications" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  GOTS Organic Audit Trail
-                </Link>
-              </li>
-              <li>
-                <Link href="/carbon" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Carbon-Neutral Verification
+                <Link href="/story" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Natural Plant Dyes
                 </Link>
               </li>
             </ul>
@@ -119,32 +114,32 @@ export function Footer() {
           {/* Column 3 */}
           <div>
             <h4 className="font-serif text-lg text-[var(--wg-text-primary)] mb-4 font-normal">
-              Concierge & Care
+              Customer Support
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/care" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Silk & Wool Care Guide
+                <Link href="/account/orders" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Track Your Order
                 </Link>
               </li>
               <li>
-                <Link href="/shipping" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Carbon-Neutral Shipping
+                <Link href="/account" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  My Account
                 </Link>
               </li>
               <li>
-                <Link href="/returns" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  30-Day Mindful Returns
+                <Link href="/story" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Shipping & Delivery Info
                 </Link>
               </li>
               <li>
-                <Link href="/concierge" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Personal Stylist Concierge
+                <Link href="/story" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Easy 7-Day Returns
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Frequently Asked Questions
+                <Link href="/story" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                  Contact Us & FAQs
                 </Link>
               </li>
             </ul>
@@ -153,49 +148,41 @@ export function Footer() {
           {/* Column 4 */}
           <div>
             <h4 className="font-serif text-lg text-[var(--wg-text-primary)] mb-4 font-normal">
-              Wonders Circle
+              Wonders Circle & Payments
             </h4>
             <p className="text-sm leading-relaxed mb-4 text-[var(--wg-text-secondary)]">
-              Our holistic rewards program. Earn harvest tokens on conscious purchases and unearth bespoke gifts.
+              Earn 1 reward point for every ₹100 spent. Redeem points for instant discounts on future orders.
             </p>
-            <div className="space-y-2">
-              <Link
-                href="/circle"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--wg-accent-clay)] hover:underline"
-              >
-                <span>Explore Tier Benefits</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <div className="pt-2 text-xs text-[var(--wg-text-muted)]">
-                Silver Sage · Golden Ochre · Obsidian Sanctum
-              </div>
+            <div className="space-y-2 text-xs text-[var(--wg-text-muted)]">
+              <p className="font-medium text-[var(--wg-text-primary)]">Accepted Payment Modes:</p>
+              <p>UPI (GPay, PhonePe, Paytm), RuPay, Credit/Debit Cards, NetBanking, Cash on Delivery (COD).</p>
             </div>
           </div>
         </div>
 
-        {/* Sustainability Credential Badges */}
+        {/* Trust Badges */}
         <div className="mt-16 pt-8 border-t border-[var(--wg-border-subtle)] grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-[var(--wg-text-secondary)]">
           <div className="flex items-center gap-2.5">
             <Leaf className="w-4 h-4 text-[var(--wg-accent-sage)] shrink-0" />
-            <span>100% GOTS Certified Organic</span>
+            <span>100% Pure Natural Fabrics</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Globe className="w-4 h-4 text-[var(--wg-accent-sage)] shrink-0" />
-            <span>Carbon-Neutral Global Shipping</span>
+            <Truck className="w-4 h-4 text-[var(--wg-accent-sage)] shrink-0" />
+            <span>Free Delivery Above ₹999</span>
           </div>
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-4 h-4 text-[var(--wg-accent-sage)] shrink-0" />
-            <span>Cruelty-Free Non-Violent Peace Silk</span>
+            <span>Easy 7-Day Returns</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Sparkles className="w-4 h-4 text-[var(--wg-accent-ochre)] shrink-0" />
-            <span>Hand-Batched Botanical Dyes</span>
+            <CreditCard className="w-4 h-4 text-[var(--wg-accent-ochre)] shrink-0" />
+            <span>Secure UPI & COD Available</span>
           </div>
         </div>
 
         {/* Bottom Legal & Copyright */}
         <div className="mt-12 pt-8 border-t border-[var(--wg-border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--wg-text-muted)]">
-          <p>© {new Date().getFullYear()} Wonders Girl LLC. All rights reserved. Handcrafted with intention.</p>
+          <p>© {new Date().getFullYear()} Wonders Girl. All rights reserved. Handcrafted with care.</p>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy" className="hover:text-[var(--wg-text-primary)] transition-colors">
               Privacy Policy
@@ -204,10 +191,10 @@ export function Footer() {
               Terms of Service
             </Link>
             <Link href="/artisan" className="text-[var(--wg-accent-sage)] hover:underline transition-colors font-medium">
-              🌿 Artisan Portal
+              🏪 Seller Hub
             </Link>
             <Link href="/admin" className="text-[var(--wg-accent-clay)] hover:underline transition-colors font-medium">
-              🛡️ Admin Command
+              🛡️ Admin Dashboard
             </Link>
           </div>
         </div>

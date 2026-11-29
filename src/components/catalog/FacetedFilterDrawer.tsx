@@ -26,11 +26,13 @@ export function FacetedFilterDrawer({
   totalCount,
 }: FacetedFilterDrawerProps) {
   const categories = [
-    { label: 'All Sanctuary Creations', value: 'all' },
-    { label: 'Organic Peace Silk', value: 'silk' },
-    { label: 'Conscious Knitwear', value: 'knitwear' },
-    { label: 'Botanical Apothecary', value: 'apothecary' },
-    { label: 'Sanctuary Living', value: 'home' },
+    { label: 'All Collections', value: 'all' },
+    { label: 'Dresses & Pure Silk', value: 'silk' },
+    { label: 'Sweaters & Cardigans', value: 'knitwear' },
+    { label: 'Beauty & Skincare', value: 'apothecary' },
+    { label: 'Home & Living', value: 'home' },
+    { label: 'Stationery & Planners', value: 'growth' },
+    { label: 'Trending Collections', value: 'capsules' },
   ];
 
   const colorSwatches = [
@@ -198,7 +200,7 @@ export function FacetedFilterDrawer({
               <div className="pt-2">
                 <label className="flex items-center justify-between p-4 rounded-2xl bg-[var(--wg-bg-surface)] border border-[var(--wg-border-subtle)] cursor-pointer">
                   <span className="text-sm font-medium text-[var(--wg-text-primary)]">
-                    In-Stock Harvest Only
+                    In-Stock Only
                   </span>
                   <input
                     type="checkbox"

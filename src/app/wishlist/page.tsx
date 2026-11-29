@@ -32,15 +32,15 @@ export default function WishlistPage() {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-[var(--wg-accent-clay)] font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Personal Sanctuary</span>
+            <span>My Saved Items</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-normal text-[var(--wg-text-primary)]">
-            Saved Creations
+            My Wishlist
           </h1>
           <p className="mt-2 text-sm text-[var(--wg-text-secondary)]">
             {items.length === 0
-              ? 'Your saved capsule is currently empty.'
-              : `You have thoughtfully saved ${items.length} ${items.length === 1 ? 'creation' : 'creations'}.`}
+              ? 'Your wishlist is currently empty.'
+              : `You have saved ${items.length} ${items.length === 1 ? 'item' : 'items'}.`}
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export default function WishlistPage() {
             Your Wishlist is Empty
           </h3>
           <p className="text-sm text-[var(--wg-text-secondary)] leading-relaxed">
-            As you explore our organic peace silks and conscious knitwear, click the heart icon on any piece to curate your personal seasonal sanctuary.
+            As you explore our collections, click the heart icon on any product to save it to your wishlist.
           </p>
           <div className="pt-2">
             <Link

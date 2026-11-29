@@ -23,15 +23,15 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Wonders Girl — Botanical Sanctuary & Mindful Living',
+  title: 'Wonders Girl — Pure & Natural Fashion',
   description:
-    'Artisanal organic peace silks, conscious alpaca knitwear, and botanical self-care rituals crafted with intention and radical supply chain transparency.',
+    'Handcrafted pure silk dresses, soft knitwear, and organic skincare made with 100% natural fabrics. Delivered across India with easy returns.',
   keywords: [
-    'organic peace silk',
-    'conscious luxury',
-    'botanical sanctuary',
-    'GOTS certified fashion',
-    'ethical women fashion',
+    'pure silk dresses',
+    'natural fabrics',
+    'women knitwear',
+    'organic skincare india',
+    'sustainable fashion',
   ],
 };
 

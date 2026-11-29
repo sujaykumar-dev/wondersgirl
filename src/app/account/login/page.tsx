@@ -1,31 +1,34 @@
 'use client';
 
-import React, { useState, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { Sparkles, Mail, ArrowRight, ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { Mail, ArrowRight, Sparkles, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 
 function LoginContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const errorParam = searchParams.get('error');
 
-  const [email, setEmail] = useState('patron.clara@sanctuary.com');
+  const [email, setEmail] = useState('priya.sharma@gmail.com');
   const [loading, setLoading] = useState(false);
   const [magicLinkSent, setMagicLinkSent] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(
     errorParam === 'invalid_token'
-      ? 'The sanctuary link has expired or has already been used. Please request a fresh key.'
-      : errorParam === 'expired_token'
-      ? 'Your session invitation timed out. Please enter your email again.'
+      ? 'The sign-in link has expired or has already been used. Please request a new link.'
       : null
   );
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hostname === '0.0.0.0') {
+      window.location.hostname = 'localhost';
+    }
+  }, []);
+
   const handleMagicLinkSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMessage(null);
     setLoading(true);
+    setErrorMessage(null);
 
     try {
       const res = await fetch('/api/auth/magic-link', {
@@ -35,14 +38,16 @@ function LoginContent() {
       });
 
       const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to dispatch magic link');
+      if (res.ok && data.success) {
+        setMagicLinkSent(true);
+        if (data.previewUrl) {
+          setPreviewUrl(data.previewUrl);
+        }
+      } else {
+        setErrorMessage(data.error || 'Unable to send sign-in link. Please try again.');
       }
-
-      setMagicLinkSent(true);
-      setPreviewUrl(data.previewUrl);
-    } catch (err) {
-      setErrorMessage((err as Error).message);
+    } catch {
+      setErrorMessage('Network connection error. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -51,7 +56,7 @@ function LoginContent() {
   const handleInstantDemoLogin = async () => {
     setLoading(true);
     try {
-      window.location.href = '/api/auth/google?email=patron.clara@sanctuary.com&name=Clara%20de%20Vaugirard';
+      window.location.href = '/api/auth/google?email=priya.sharma@gmail.com&name=Priya%20Sharma';
     } catch {
       setLoading(false);
     }
@@ -60,19 +65,19 @@ function LoginContent() {
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 bg-stone-50/80 dark:bg-[#181d19]/80 backdrop-blur-md p-8 sm:p-10 border border-stone-200/80 dark:border-stone-800/80 rounded-2xl shadow-xl shadow-stone-900/5">
-        {/* Sanctuary Branding */}
+        {/* Branding */}
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sage-100 dark:bg-sage-950/60 text-sage-800 dark:text-sage-300 mb-4 border border-sage-200 dark:border-sage-800">
             <Sparkles className="w-5 h-5" />
           </div>
           <span className="text-[10px] tracking-[0.25em] uppercase text-stone-500 dark:text-stone-400 font-medium block">
-            Patron Identification
+            Customer Account
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-stone-50 mt-1 font-normal tracking-tight">
-            Sanctuary Access
+            Sign In to Your Account
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed font-sans">
-            Enter your email to receive an intimate, passwordless access key to your orders and Wonders Circle benefits.
+            Enter your email to receive a secure, password-free login link to view your orders and rewards.
           </p>
         </div>
 
@@ -90,24 +95,25 @@ function LoginContent() {
             </div>
             <div>
               <h3 className="font-serif text-xl text-stone-900 dark:text-stone-100">
-                Key Dispatched to Your Inbox
+                Sign-In Link Sent!
               </h3>
               <p className="text-xs text-stone-600 dark:text-stone-400 mt-2 font-sans">
-                An invitation token has been transmitted to <strong className="text-stone-900 dark:text-stone-200">{email}</strong>. It remains valid for 15 minutes.
+                A one-click login link has been sent to <strong className="text-stone-900 dark:text-stone-200">{email}</strong>. It remains valid for 15 minutes.
               </p>
             </div>
 
             {previewUrl && (
-              <div className="p-4 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/40 rounded-xl text-left text-xs">
-                <span className="font-semibold text-amber-900 dark:text-amber-200 block mb-1">
-                  Atelier Dispatch Preview (Instant Access):
+              <div className="p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-center space-y-3">
+                <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 block uppercase tracking-wider">
+                  ⚡ 1-Click Sign-In Link Ready
                 </span>
-                <Link
+                <a
                   href={previewUrl}
-                  className="text-sage-700 dark:text-sage-400 hover:underline break-all inline-flex items-center gap-1 mt-1 font-medium"
+                  className="w-full py-3.5 px-6 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-semibold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                 >
-                  Confirm & Enter Sanctuary <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                  <span>Click Here to Sign In Now</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             )}
 
@@ -122,7 +128,7 @@ function LoginContent() {
           <form onSubmit={handleMagicLinkSubmit} className="space-y-5">
             <div>
               <label htmlFor="email" className="block text-[11px] font-medium uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1.5">
-                Patron Email Address
+                Email Address
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400 dark:text-stone-500">
@@ -136,7 +142,7 @@ function LoginContent() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="patron@sanctuary.com"
+                  placeholder="yourname@gmail.com"
                   className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#121613] border border-stone-300 dark:border-stone-700 rounded-xl text-sm text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-sage-600 focus:border-sage-600 transition-all font-sans"
                 />
               </div>
@@ -148,10 +154,10 @@ function LoginContent() {
               className="w-full py-3.5 px-4 bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-stone-200 dark:text-stone-900 text-stone-50 font-medium rounded-xl text-xs uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
             >
               {loading ? (
-                'Transmitting Key...'
+                'Sending Link...'
               ) : (
                 <>
-                  Dispatch Sanctuary Key <ArrowRight className="w-3.5 h-3.5" />
+                  Send Sign-In Link <ArrowRight className="w-3.5 h-3.5" />
                 </>
               )}
             </button>
@@ -162,7 +168,7 @@ function LoginContent() {
               </div>
               <div className="relative flex justify-center text-xs uppercase">
                 <span className="bg-stone-50 dark:bg-[#181d19] px-3 text-stone-400 dark:text-stone-500 text-[10px] tracking-wider font-medium">
-                  Or instant patron identity
+                  Or instant sign in
                 </span>
               </div>
             </div>
@@ -194,6 +200,33 @@ function LoginContent() {
               </svg>
               <span>Continue with Google</span>
             </button>
+
+            {/* Quick 1-Click Role Testing */}
+            <div className="pt-2">
+              <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider block mb-2 text-center">
+                Instant 1-Click Test Sign-In
+              </span>
+              <div className="grid grid-cols-3 gap-2">
+                <a
+                  href="/api/auth/google?email=admin@wondersgirl.com&name=Super%20Admin"
+                  className="py-2 px-2 text-center text-[10px] font-semibold rounded-lg bg-stone-200/80 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-colors"
+                >
+                  Super Admin
+                </a>
+                <a
+                  href="/api/auth/google?email=artisan.elise@provencesilk.com&name=Élise%20Laurent"
+                  className="py-2 px-2 text-center text-[10px] font-semibold rounded-lg bg-stone-200/80 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-colors"
+                >
+                  Artisan Vendor
+                </a>
+                <a
+                  href="/api/auth/google?email=priya.sharma@gmail.com&name=Priya%20Sharma"
+                  className="py-2 px-2 text-center text-[10px] font-semibold rounded-lg bg-stone-200/80 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-colors"
+                >
+                  Customer
+                </a>
+              </div>
+            </div>
           </form>
         )}
 
@@ -202,7 +235,7 @@ function LoginContent() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-4 h-4 text-sage-600 dark:text-sage-400 mt-0.5 shrink-0" />
             <p className="text-[11px] leading-relaxed text-stone-500 dark:text-stone-400">
-              Patrons automatically accrue Wonders Circle points with every organic order, unlocking early harvest drops and bespoke atelier benefits.
+              Customers automatically earn Wonders Circle points on every order, unlocking exclusive discounts and rewards.
             </p>
           </div>
         </div>
@@ -213,7 +246,7 @@ function LoginContent() {
 
 export default function PatronLoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-[85vh] flex items-center justify-center text-sm font-serif">Cultivating Sanctuary...</div>}>
+    <Suspense fallback={<div className="min-h-[85vh] flex items-center justify-center text-sm font-serif">Loading Sign In...</div>}>
       <LoginContent />
     </Suspense>
   );

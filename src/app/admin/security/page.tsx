@@ -17,8 +17,10 @@ import {
   Activity,
 } from 'lucide-react';
 import { SecurityAuditEntry } from '@/lib/rbac';
+import { AdminNavBar } from '@/components/admin/AdminNavBar';
+import { AdminAuthGate } from '@/components/admin/AdminAuthGate';
 
-export default function AdminSecurityPage() {
+function AdminSecurityInner() {
   const [logs, setLogs] = useState<SecurityAuditEntry[]>([]);
   const [metrics, setMetrics] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -76,28 +78,13 @@ export default function AdminSecurityPage() {
   ];
 
   return (
-    <div className="w-full min-h-screen bg-[var(--wg-bg-page)] transition-colors py-10 lg:py-16">
+    <div className="w-full min-h-screen bg-[var(--wg-bg-page)] transition-colors py-10 lg:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Navigation & Header */}
-        <div className="space-y-4">
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--wg-text-secondary)] hover:text-[var(--wg-text-primary)] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Command Center</span>
-          </Link>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--wg-border-subtle)] pb-6">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-rose-600 dark:text-rose-400 font-semibold">
-                <ShieldAlert className="w-4 h-4" />
-                <span>Forensic Security & Audit Command</span>
-              </div>
-              <h1 className="font-serif text-3xl sm:text-4xl text-[var(--wg-text-primary)] font-normal mt-0.5">
-                Threat Defense & Audit Log Trail
-              </h1>
-            </div>
+        <AdminNavBar
+          title="Threat Defense & Audit Log Trail"
+          subtitle="Real-time server-enforced RBAC blocks, seller ownership audit trail, and platform security status."
+        />
+        <div className="flex justify-end">
 
             <button
               onClick={fetchLogs}
@@ -106,7 +93,6 @@ export default function AdminSecurityPage() {
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh Audit Log</span>
             </button>
-          </div>
         </div>
 
         {/* Real-time Defense Indicators */}
@@ -270,7 +256,7 @@ export default function AdminSecurityPage() {
                       Legacy WordPress Compromise Root Cause
                     </th>
                     <th className="py-4 px-6 font-semibold w-2/5 text-emerald-700 dark:text-emerald-400">
-                      Next.js Botanical Sanctuary Defense
+                      Wonders Girl Platform Defense
                     </th>
                   </tr>
                 </thead>
@@ -303,5 +289,13 @@ export default function AdminSecurityPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AdminSecurityPage() {
+  return (
+    <AdminAuthGate>
+      {() => <AdminSecurityInner />}
+    </AdminAuthGate>
   );
 }

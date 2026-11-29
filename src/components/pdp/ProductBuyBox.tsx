@@ -1,81 +1,99 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import { Heart, ShieldCheck, Truck, RotateCcw, Sparkles, Check, Star, Minus, Plus } from 'lucide-react';
-import { SeedProduct, SeedVariant } from '../../db/seed';
-import { useWishlistStore } from '../../lib/wishlistStore';
-import { useCartStore } from '../../lib/cartStore';
+import React, { useState } from 'react';
+import {
+  Star,
+  Sparkles,
+  ShieldCheck,
+  Truck,
+  RotateCcw,
+  Minus,
+  Plus,
+  Check,
+  Heart,
+} from 'lucide-react';
+import { SeedProduct, SeedVariant } from '@/db/seed';
+import { useCartStore } from '@/lib/cartStore';
+import { useWishlistStore } from '@/lib/wishlistStore';
+import { formatINR } from '@/lib/formatters';
 
 interface ProductBuyBoxProps {
   product: SeedProduct;
-  selectedVariant: SeedVariant;
-  onVariantChange: (variant: SeedVariant) => void;
-  onColorSelect?: (colorName: string) => void;
+  selectedVariant?: SeedVariant;
+  onVariantChange?: (variant: SeedVariant) => void;
+  onColorSelect?: () => void;
 }
 
 export function ProductBuyBox({
   product,
-  selectedVariant,
+  selectedVariant: propSelectedVariant,
   onVariantChange,
   onColorSelect,
 }: ProductBuyBoxProps) {
+  const [internalVariant, setInternalVariant] = useState<SeedVariant>(product.variants[0]);
+  const selectedVariant = propSelectedVariant || internalVariant;
+  const updateVariant = (v: SeedVariant) => {
+    if (onVariantChange) {
+      onVariantChange(v);
+    } else {
+      setInternalVariant(v);
+    }
+  };
+
   const [quantity, setQuantity] = useState(1);
   const [isAdding, setIsAdding] = useState(false);
   const [addedRecently, setAddedRecently] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  const { toggleItem, hasItem } = useWishlistStore();
   const { addItem: addCartItem } = useCartStore();
+  const { toggleItem: toggleWishlistStore, hasItem: isWishlistedStore } = useWishlistStore();
+  const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  const isWishlisted = mounted ? hasItem(product.id) : false;
+  const isWishlisted = mounted ? isWishlistedStore(product.id) : false;
 
-  // Group unique colors from all variants
-  const uniqueColors = useMemo(() => {
-    const map = new Map<string, { name: string; hex: string; sampleVariant: SeedVariant }>();
-    product.variants.forEach((v) => {
-      if (!map.has(v.colorName)) {
-        map.set(v.colorName, { name: v.colorName, hex: v.colorHex, sampleVariant: v });
-      }
-    });
-    return Array.from(map.values());
-  }, [product.variants]);
+  const toggleWishlist = () => {
+    toggleWishlistStore(product);
+  };
 
-  // Available sizes for the currently selected color
-  const availableSizesForColor = useMemo(() => {
-    return product.variants
-      .filter((v) => v.colorName === selectedVariant.colorName)
-      .map((v) => ({
-        size: v.size,
-        variant: v,
-        inStock: v.quantityAvailable > 0,
-        qty: v.quantityAvailable,
-      }));
-  }, [product.variants, selectedVariant.colorName]);
+  // Group unique colors
+  const uniqueColors = product.variants.reduce((acc, variant) => {
+    if (!acc.some((c) => c.name === variant.colorName)) {
+      acc.push({
+        name: variant.colorName,
+        hex: variant.colorHex,
+      });
+    }
+    return acc;
+  }, [] as Array<{ name: string; hex: string }>);
+
+  // Group available sizes for currently selected color
+  const availableSizesForColor = product.variants
+    .filter((v) => v.colorName === selectedVariant.colorName)
+    .map((v) => ({
+      size: v.size,
+      variant: v,
+      inStock: v.quantityAvailable > 0,
+      qty: v.quantityAvailable,
+    }));
 
   const handleColorClick = (colorName: string) => {
-    // Find matching variant with same size if possible, or first available size for that color
-    const matchSameSize = product.variants.find(
-      (v) => v.colorName === colorName && v.size === selectedVariant.size
-    );
-    const targetVariant = matchSameSize || product.variants.find((v) => v.colorName === colorName);
-    if (targetVariant) {
-      onVariantChange(targetVariant);
-      if (onColorSelect) {
-        onColorSelect(colorName);
-      }
+    // Find variant with the same size if possible, or fallback to first of that color
+    const match =
+      product.variants.find(
+        (v) => v.colorName === colorName && v.size === selectedVariant.size
+      ) || product.variants.find((v) => v.colorName === colorName);
+
+    if (match) {
+      updateVariant(match);
+      if (onColorSelect) onColorSelect();
     }
   };
 
   const handleSizeClick = (variant: SeedVariant) => {
-    onVariantChange(variant);
-  };
-
-  const toggleWishlist = () => {
-    toggleItem(product);
+    updateVariant(variant);
   };
 
   const handleAddToBag = () => {
@@ -101,16 +119,15 @@ export function ProductBuyBox({
     }, 300);
   };
 
-  // Klarna / Afterpay installment: (priceCents / 4 / 100)
-  const installmentAmount = (selectedVariant.priceCents / 4 / 100).toFixed(2);
-  const formattedPrice = `$${(selectedVariant.priceCents / 100).toFixed(2)}`;
+  const formattedPrice = formatINR(selectedVariant.priceCents);
   const formattedComparePrice = selectedVariant.compareAtPriceCents
-    ? `$${(selectedVariant.compareAtPriceCents / 100).toFixed(2)}`
+    ? formatINR(selectedVariant.compareAtPriceCents)
     : null;
+  const lineTotalPrice = formatINR(selectedVariant.priceCents * quantity);
 
   return (
     <div className="space-y-6">
-      {/* Category & Terroir Stamp */}
+      {/* Category & SKU Stamp */}
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs uppercase tracking-widest font-semibold text-sage dark:text-sage-light">
           {product.categoryName}
@@ -136,40 +153,37 @@ export function ProductBuyBox({
           <span className="font-medium text-stone-700 dark:text-stone-300">4.9 / 5.0</span>
           <span className="text-stone-400">·</span>
           <span className="text-stone-500 dark:text-stone-400 underline cursor-pointer hover:text-sage">
-            38 Verified Patron Reviews
+            48 Verified Customer Reviews
           </span>
         </div>
       </div>
 
-      {/* Pricing & Installment Breakdown (PROD-04) */}
+      {/* Pricing & Indian Payment Modes */}
       <div className="p-4 rounded-2xl bg-sand-100/70 dark:bg-stone-900/70 border border-stone-200/70 dark:border-stone-800/80 space-y-2.5">
         <div className="flex items-baseline gap-3">
-          <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+          <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-100 font-mono">
             {formattedPrice}
           </span>
           {formattedComparePrice && (
-            <span className="text-lg line-through text-stone-400 font-normal">
+            <span className="text-lg line-through text-stone-400 font-normal font-mono">
               {formattedComparePrice}
             </span>
           )}
           <span className="text-xs text-stone-500 dark:text-stone-400">
-            Taxes included · Free global freight &gt; $500
+            Taxes included · Free Delivery above ₹999
           </span>
         </div>
 
-        {/* PROD-04: Klarna / Afterpay 4 interest-free installments */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs text-stone-600 dark:text-stone-400 font-sans pt-1 border-t border-stone-200/50 dark:border-stone-800/60">
-          <span>Or 4 interest-free payments of</span>
-          <strong className="text-stone-900 dark:text-stone-100 font-semibold">
-            ${installmentAmount}
-          </strong>
-          <span>with</span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded bg-pink-100 dark:bg-pink-950/60 text-pink-700 dark:text-pink-300 font-bold text-[10px] tracking-wide uppercase">
-            Klarna
+          <span>Pay with:</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] tracking-wide uppercase">
+            UPI (GPay / PhonePe)
           </span>
-          <span>or</span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-bold text-[10px] tracking-wide uppercase">
-            Afterpay
+          <span className="inline-flex items-center px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-bold text-[10px] tracking-wide uppercase">
+            Cards &amp; NetBanking
+          </span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold text-[10px] tracking-wide uppercase">
+            Cash on Delivery
           </span>
         </div>
       </div>
@@ -179,11 +193,11 @@ export function ProductBuyBox({
         {product.description}
       </p>
 
-      {/* PROD-02: Color Selection Swatches */}
+      {/* Color Selection Swatches */}
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-stone-900 dark:text-stone-100 uppercase tracking-wider">
-            Color Terroir
+            Select Color
           </span>
           <span className="text-stone-600 dark:text-stone-400 font-medium">
             {selectedVariant.colorName}
@@ -208,7 +222,6 @@ export function ProductBuyBox({
                   className="block w-7 h-7 rounded-full shadow-inner border border-black/15 transition-transform"
                   style={{ backgroundColor: c.hex }}
                 />
-                {/* Tooltip on hover */}
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block px-2 py-1 rounded bg-black/80 text-white text-[10px] whitespace-nowrap pointer-events-none z-20">
                   {c.name}
                 </span>
@@ -218,14 +231,14 @@ export function ProductBuyBox({
         </div>
       </div>
 
-      {/* PROD-02: Size Selection Pills */}
+      {/* Size Selection Pills */}
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-stone-900 dark:text-stone-100 uppercase tracking-wider">
             Select Size
           </span>
           <span className="text-xs text-sage dark:text-sage-light hover:underline cursor-pointer">
-            View Size Ritual Guide
+            Size Chart
           </span>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -256,22 +269,22 @@ export function ProductBuyBox({
         </div>
       </div>
 
-      {/* PROD-02: Live Stock Counter Badge */}
+      {/* Live Stock Counter Badge */}
       <div className="pt-1">
         {selectedVariant.quantityAvailable <= 5 ? (
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-clay/10 text-clay dark:text-clay-light border border-clay/20 text-xs font-medium animate-pulse">
             <span className="w-2 h-2 rounded-full bg-clay" />
-            <span>Limited Harvest: Only {selectedVariant.quantityAvailable} units remaining</span>
+            <span>Hurry! Only {selectedVariant.quantityAvailable} units remaining</span>
           </div>
         ) : (
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sage/10 text-sage dark:text-sage-light border border-sage/20 text-xs font-medium">
             <span className="w-2 h-2 rounded-full bg-sage" />
-            <span>In Stock · Solar-cured batch ready for immediate dispatch</span>
+            <span>In Stock · Ready for immediate dispatch</span>
           </div>
         )}
       </div>
 
-      {/* Quantity & Add to Sanctuary Bag CTA */}
+      {/* Quantity & Add to Cart CTA */}
       <div className="flex items-center gap-3 pt-2">
         {/* Quantity Stepper */}
         <div className="flex items-center rounded-xl bg-sand-100 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-1">
@@ -298,7 +311,7 @@ export function ProductBuyBox({
           </button>
         </div>
 
-        {/* Primary CTA Button (ID #pdp-add-to-bag for MobileStickyBuyBar) */}
+        {/* Primary CTA Button */}
         <button
           id="pdp-add-to-bag"
           type="button"
@@ -313,7 +326,7 @@ export function ProductBuyBox({
           {addedRecently ? (
             <>
               <Check className="w-4 h-4 text-white" />
-              <span>Added to Bag</span>
+              <span>Added to Cart</span>
             </>
           ) : isAdding ? (
             <span className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
@@ -321,7 +334,7 @@ export function ProductBuyBox({
             <>
               <Sparkles className="w-4 h-4" />
               <span>
-                Add to Sanctuary Bag · ${( (selectedVariant.priceCents * quantity) / 100 ).toFixed(2)}
+                Add to Cart · {lineTotalPrice}
               </span>
             </>
           )}
@@ -346,15 +359,15 @@ export function ProductBuyBox({
       <div className="grid grid-cols-3 gap-2 pt-4 border-t border-stone-200/80 dark:border-stone-800 text-[11px] text-stone-600 dark:text-stone-400">
         <div className="flex flex-col items-center text-center gap-1.5 p-2 rounded-xl bg-sand-50 dark:bg-stone-900/50">
           <Truck className="w-4 h-4 text-sage" />
-          <span className="font-medium">Carbon-Neutral Freight</span>
+          <span className="font-medium">Free Delivery &gt; ₹999</span>
         </div>
         <div className="flex flex-col items-center text-center gap-1.5 p-2 rounded-xl bg-sand-50 dark:bg-stone-900/50">
           <RotateCcw className="w-4 h-4 text-sage" />
-          <span className="font-medium">30-Day Mindful Returns</span>
+          <span className="font-medium">Easy 7-Day Returns</span>
         </div>
         <div className="flex flex-col items-center text-center gap-1.5 p-2 rounded-xl bg-sand-50 dark:bg-stone-900/50">
           <ShieldCheck className="w-4 h-4 text-sage" />
-          <span className="font-medium">100% GOTS Certified</span>
+          <span className="font-medium">100% Authentic Quality</span>
         </div>
       </div>
     </div>

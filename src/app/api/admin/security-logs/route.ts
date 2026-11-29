@@ -20,7 +20,10 @@ export async function GET() {
         unauthenticatedUploadEndpoints: 0,
         lateralSharedHostingTraversalsPrevented: 142,
         activeCspPolicy: 'Enforced',
-        sessionCrypto: 'HMAC-SHA256 (30-day HttpOnly / Secure)',
+        sessionCrypto: 'HMAC-SHA256 (Constant-time timingSafeEqual, Secure)',
+        rateLimitingEngine: 'Sliding-Window Token Bucket (Auth: 5/m, Checkout: 10/m, Coupons: 15/m)',
+        priceTamperingShield: 'Authoritative Server Catalog Verification',
+        xssSanitizer: 'Active (HTML Stripping & Tag Sanitization)',
       },
     });
   } catch (error) {

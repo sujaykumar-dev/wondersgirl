@@ -4,29 +4,29 @@ import Link from 'next/link';
 import { ArrowRight, Leaf, Sun, Droplet, ShieldCheck, Sparkles, Heart } from 'lucide-react';
 
 export const metadata = {
-  title: 'Terroir & Sourcing Story — Wonders Girl Botanical Sanctuary',
+  title: 'Our Story & Craftsmanship — Wonders Girl',
   description:
-    'Our radical transparency manifesto: ethical Ahimsa peace silks, solar copper vat dyes in Provence, and regenerative Andean alpaca fleece.',
+    'Pure mulberry silks, natural plant-based dyes, and sustainable knitwear crafted with care and transparency.',
 };
 
 export default function StoryPage() {
   return (
     <div className="w-full min-h-screen bg-[var(--wg-bg-page)] transition-colors py-12 lg:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Header Header */}
+        {/* Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--wg-bg-subtle)] border border-[var(--wg-border-subtle)] text-xs uppercase tracking-widest text-[var(--wg-accent-clay)] font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Radical Supply Chain Transparency</span>
+            <span>Honest Craftsmanship &amp; Purity</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-6xl text-[var(--wg-text-primary)] font-normal leading-[1.1]">
-            Dyed by the Sun, <br />
-            <span className="italic text-[var(--wg-accent-sage)]">Woven with Sacred Care.</span>
+            Pure Natural Fabrics, <br />
+            <span className="italic text-[var(--wg-accent-sage)]">Made with Care.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-[var(--wg-text-secondary)] leading-relaxed font-light">
-            In an industry defined by toxic petroleum coatings and opaque supply chains, Wonders Girl is a slow sanctuary for the discerning woman.
+            In an industry filled with synthetic polyester and misleading claims, Wonders Girl brings you honest clothing made with 100% natural, breathable fabrics.
           </p>
         </div>
 
@@ -34,54 +34,54 @@ export default function StoryPage() {
         <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-[var(--wg-border-subtle)] shadow-xl">
           <Image
             src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1800&q=85"
-            alt="Provence Ahimsa Silk Loom"
+            alt="Pure Mulberry Silk Weaving"
             fill
             className="object-cover"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-black/60 backdrop-blur-md text-white text-xs max-w-lg">
-            <span className="font-semibold block text-sm font-serif">Atelier de Provence · Apt, France</span>
+            <span className="font-semibold block text-sm font-serif">Handcrafted Silk &amp; Natural Textiles</span>
             <span className="text-white/80">
-              Cruelty-free non-violent silk threads loomed by third-generation weavers.
+              High-density pure mulberry silk woven by skilled artisan weavers with decades of expertise.
             </span>
           </div>
         </div>
 
-        {/* Pillar 1: Non-Violent Ahimsa Silk */}
+        {/* Pillar 1: Pure Natural Silk */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-6">
           <div className="md:col-span-6 space-y-4">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--wg-accent-clay)] font-semibold">
               <Leaf className="w-4 h-4 text-[var(--wg-accent-sage)]" />
-              <span>Chapter 01 · Non-Violence</span>
+              <span>Pillar 01 · Pure Fabrics</span>
             </div>
             <h2 className="font-serif text-3xl text-[var(--wg-text-primary)] font-normal">
-              What is Ahimsa Peace Silk?
+              100% Pure Mulberry Silk
             </h2>
             <p className="text-sm text-[var(--wg-text-secondary)] leading-relaxed">
-              Traditional commercial sericulture boils cocoons while the pupae are still inside to preserve single continuous threads. We reject this violence entirely.
+              We use 100% pure Grade-A mulberry silk known for its natural strength, smooth drape, and hypoallergenic properties. Silk naturally regulates body temperature, keeping you cool in summer and pleasantly warm in winter.
             </p>
             <p className="text-sm text-[var(--wg-text-secondary)] leading-relaxed">
-              Our Ahimsa silk permits the Bombyx mori moth to naturally hatch and take flight before the empty cocoon is harvested. The resulting yarn has an organic, tactile texture resembling fine wild raw silk with deep natural luster.
+              Our garments are woven without synthetic polyester blending, ensuring true fabric breathability and long-lasting durability.
             </p>
           </div>
 
           <div className="md:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--wg-border-subtle)] shadow-md">
             <Image
               src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80"
-              alt="Botanical Dye Vats in Provence"
+              alt="Natural Fabric Dyeing"
               fill
               className="object-cover"
             />
           </div>
         </div>
 
-        {/* Pillar 2: Living Terroir Dyes */}
+        {/* Pillar 2: Natural Plant Dyes */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-6">
           <div className="md:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--wg-border-subtle)] shadow-md order-2 md:order-1">
             <Image
               src="https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1000&q=80"
-              alt="Plant Extraction and Sun Curing"
+              alt="Safe Plant Colors"
               fill
               className="object-cover"
             />
@@ -90,16 +90,16 @@ export default function StoryPage() {
           <div className="md:col-span-6 space-y-4 order-1 md:order-2">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--wg-accent-clay)] font-semibold">
               <Sun className="w-4 h-4 text-[var(--wg-accent-ochre)]" />
-              <span>Chapter 02 · Living Botanicals</span>
+              <span>Pillar 02 · Skin-Safe Colors</span>
             </div>
             <h2 className="font-serif text-3xl text-[var(--wg-text-primary)] font-normal">
-              Sun-Cured with Provence Flora
+              Gentle Botanical &amp; Safe Colors
             </h2>
             <p className="text-sm text-[var(--wg-text-secondary)] leading-relaxed">
-              Petroleum dyes release heavy metals and micro-plastics that irritate delicate skin. In contrast, our garments are submerged in copper vats steeped with wild madder roots, lavender hydrosol, and pomegranate skins.
+              Cheap synthetic dyes often contain heavy metals and toxic chemicals that can cause skin rashes and allergies. Our fabrics are colored with skin-safe, certified organic natural pigments and plant extracts.
             </p>
             <p className="text-sm text-[var(--wg-text-secondary)] leading-relaxed">
-              The hues mature under southern French sunlight, creating living tonal shifts that evolve gracefully over years of mindful wear.
+              Every color batch is tested for skin compatibility and colorfastness, so your garments remain vibrant wash after wash.
             </p>
           </div>
         </div>
@@ -111,10 +111,10 @@ export default function StoryPage() {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h4 className="font-serif text-lg text-[var(--wg-text-primary)] font-medium">
-              GOTS Organic Certified
+              100% Authentic Quality
             </h4>
             <p className="text-xs text-[var(--wg-text-secondary)]">
-              License #CU-849201 auditing 100% organic fiber and fair living wages.
+              Every garment is strictly inspected for stitching strength, drape, and fabric purity.
             </p>
           </div>
 
@@ -123,10 +123,10 @@ export default function StoryPage() {
               <Droplet className="w-6 h-6" />
             </div>
             <h4 className="font-serif text-lg text-[var(--wg-text-primary)] font-medium">
-              Closed-Loop River Water
+              Eco-Friendly Manufacturing
             </h4>
             <p className="text-xs text-[var(--wg-text-secondary)]">
-              100% of rinse water filtered through natural reed beds before returning to the watershed.
+              Low-impact water usage and responsible waste handling throughout production.
             </p>
           </div>
 
@@ -135,10 +135,10 @@ export default function StoryPage() {
               <Heart className="w-6 h-6" />
             </div>
             <h4 className="font-serif text-lg text-[var(--wg-text-primary)] font-medium">
-              Circular Lifetime Repair
+              7-Day Easy Returns
             </h4>
             <p className="text-xs text-[var(--wg-text-secondary)]">
-              Free repair stitch kit and complimentary seam repair for all Wonders Circle members.
+              Doorstep exchange or quick refunds if you need a different size or fit.
             </p>
           </div>
         </div>
@@ -146,21 +146,21 @@ export default function StoryPage() {
         {/* Call to Action */}
         <div className="text-center pt-4 pb-8 space-y-4">
           <h3 className="font-serif text-2xl sm:text-3xl text-[var(--wg-text-primary)] font-normal">
-            Experience the Touch of Sacred Craft
+            Discover Timeless Natural Elegance
           </h3>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/collections/silk"
               className="px-8 py-3.5 rounded-full bg-[var(--wg-accent-sage)] hover:bg-[var(--wg-accent-sage-hover)] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-sm flex items-center gap-2"
             >
-              <span>Explore Peace Silk Collection</span>
+              <span>Explore Silk Dresses</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/lookbook"
               className="px-8 py-3.5 rounded-full bg-[var(--wg-bg-surface)] hover:bg-[var(--wg-bg-subtle)] text-[var(--wg-text-primary)] text-xs font-semibold tracking-wider uppercase transition-all border border-[var(--wg-border-subtle)]"
             >
-              Shop Curated Lookbook
+              View Lookbook
             </Link>
           </div>
         </div>

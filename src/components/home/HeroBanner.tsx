@@ -11,31 +11,31 @@ export function HeroBanner() {
         <div className="lg:col-span-7 space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--wg-bg-subtle)] text-[var(--wg-accent-sage)] text-xs font-medium tracking-wide border border-[var(--wg-border-subtle)]">
             <Leaf className="w-3.5 h-3.5" />
-            <span>Autumn Sanctuary Capsule 2026 · Limited Handcrafted Batches</span>
+            <span>New Season Collection · Handcrafted Pure Fabrics</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] text-[var(--wg-text-primary)]">
-            Nurtured by Nature, <br />
-            <span className="italic text-[var(--wg-accent-sage)]">Crafted with Intention.</span>
+            Pure Natural Fabrics, <br />
+            <span className="italic text-[var(--wg-accent-sage)]">Everyday Comfort.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-[var(--wg-text-secondary)] max-w-xl leading-relaxed">
-            Quiet luxury woven from certified organic peace silks and conscious botanical dyes. Designed for serene living, tactile grace, and radical supply chain transparency.
+            Handcrafted pure silk dresses, soft knitwear, and gentle organic skincare made with 100% natural materials. Designed for effortless style, daily comfort, and long-lasting quality.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-3">
             <Link
-              href="/collections/harvest"
+              href="/collections/capsules"
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[var(--wg-accent-sage)] text-white font-medium text-sm hover:bg-[var(--wg-accent-sage-hover)] transition-all shadow-md"
             >
-              <span>Explore Harvest Capsule</span>
+              <span>Shop New Arrivals</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/story"
+              href="/collections/all"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[var(--wg-bg-surface)] text-[var(--wg-text-primary)] font-medium text-sm border border-[var(--wg-border-subtle)] hover:bg-[var(--wg-bg-subtle)] transition-all"
             >
-              <span>Read Sourcing Story</span>
+              <span>View All Products</span>
             </Link>
           </div>
 
@@ -43,25 +43,25 @@ export function HeroBanner() {
           <div className="pt-6 border-t border-[var(--wg-border-subtle)] flex flex-wrap items-center gap-6 text-xs text-[var(--wg-text-muted)]">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[var(--wg-accent-sage)]" />
-              <span>100% GOTS Certified Organic</span>
+              <span>100% Pure & Authentic</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[var(--wg-accent-sage)]" />
-              <span>Zero Synthetic Chemicals</span>
+              <span>Free Delivery Above ₹999</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[var(--wg-accent-sage)]" />
-              <span>Carbon-Neutral Global Shipping</span>
+              <span>Cash on Delivery & UPI</span>
             </div>
           </div>
         </div>
 
-        {/* Right Luxury Photo Composition */}
+        {/* Right Product Showcase Photo */}
         <div className="lg:col-span-5 relative">
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[var(--wg-border-subtle)] bg-[var(--wg-bg-surface)] aspect-[4/5]">
             <Image
               src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85"
-              alt="Wonders Girl Autumn Peace Silk Kimono"
+              alt="Wonders Girl Pure Silk Dress"
               fill
               priority
               className="object-cover"
@@ -72,18 +72,18 @@ export function HeroBanner() {
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-[10px] uppercase tracking-widest text-[var(--wg-accent-clay)] font-bold">
-                    Terroir Accord #04
+                    Featured Collection
                   </span>
                   <h4 className="font-serif text-lg font-medium text-[var(--wg-text-primary)]">
-                    Riviera Peace Silk
+                    Riviera Pure Silk Robe
                   </h4>
                   <p className="text-xs text-[var(--wg-text-secondary)]">
-                    Sun-cured with French lavender and wild indigo leaves
+                    100% pure organic mulberry silk
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-sm font-semibold font-mono text-[var(--wg-text-primary)]">
-                    $248.00
+                  <span className="text-base font-semibold font-mono text-[var(--wg-text-primary)]">
+                    ₹3,499
                   </span>
                   <div className="text-[10px] text-[var(--wg-accent-sage)] font-medium">In Stock</div>
                 </div>

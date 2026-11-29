@@ -17,7 +17,6 @@ export function ProductAccordions({
   modelMeasurements,
   careGuide,
 }: ProductAccordionsProps) {
-  // Keep first accordion open by default for immediate sensory connection
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     fabric: true,
     terroir: false,
@@ -35,19 +34,19 @@ export function ProductAccordions({
   const sections = [
     {
       id: 'fabric',
-      title: 'Fabric Composition & Botanical Dyes',
+      title: 'Fabric & Material Details',
       icon: Leaf,
-      badge: 'GOTS Certified',
+      badge: '100% Pure',
       content: (
         <div className="space-y-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-sans">
           <p>{fabricDetails}</p>
           <div className="p-3.5 rounded-xl bg-sage/5 dark:bg-sage/10 border border-sage/20 space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage dark:text-sage-light">
               <CheckCircle2 className="w-4 h-4" />
-              <span>Pure Botanical Chemistry</span>
+              <span>Skin-Safe & Natural Colors</span>
             </div>
             <p className="text-xs text-stone-600 dark:text-stone-400">
-              Dyed solely with living plant botanicals (wild indigo, madder root, French lavender, raw marigold). 100% free of azo dyes, formaldehyde, petrochemical softeners, and heavy metal mordants.
+              Dyed with non-toxic, skin-friendly natural colors. 100% free from harsh chemicals, azo dyes, formaldehyde, and heavy metals.
             </p>
           </div>
         </div>
@@ -55,26 +54,26 @@ export function ProductAccordions({
     },
     {
       id: 'terroir',
-      title: 'Terroir & Provenance',
+      title: 'Craftsmanship & Quality',
       icon: Compass,
-      badge: terroirOrigin.split('·')[0]?.trim() || 'Ethical Guild',
+      badge: terroirOrigin.split('·')[0]?.trim() || 'Handcrafted',
       content: (
         <div className="space-y-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-sans">
           <p>
-            Harvested and crafted in <strong className="text-stone-800 dark:text-stone-100 font-medium">{terroirOrigin}</strong>.
+            Authentic craftsmanship: <strong className="text-stone-800 dark:text-stone-100 font-medium">{terroirOrigin}</strong>.
           </p>
           <p className="text-xs text-stone-500 dark:text-stone-400">
-            Woven in heritage micro-guilds powered by 100% renewable solar energy. Sun-cured on open drying meadows to fix botanical pigments naturally without energy-intensive heat chambers.
+            Carefully crafted by skilled artisans using traditional hand-finishing techniques. Every piece undergoes thorough quality checks before packaging.
           </p>
           <div className="flex items-center gap-3 pt-1 text-xs text-stone-500 dark:text-stone-400">
             <span className="inline-flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-sage" /> Zero Waste Guild
+              <span className="w-1.5 h-1.5 rounded-full bg-sage" /> Ethical Production
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-sage" /> Living Wage Certified
+              <span className="w-1.5 h-1.5 rounded-full bg-sage" /> Fair Wages
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-sage" /> Carbon Neutral Freight
+              <span className="w-1.5 h-1.5 rounded-full bg-sage" /> Safe Packaging
             </span>
           </div>
         </div>
@@ -82,18 +81,18 @@ export function ProductAccordions({
     },
     {
       id: 'sizing',
-      title: 'Fit, Silhouette & Sizing',
+      title: 'Size & Fit Guide',
       icon: Ruler,
       content: (
         <div className="space-y-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-sans">
           {modelMeasurements && (
             <div className="p-3 rounded-xl bg-sand-100 dark:bg-stone-900 border border-stone-200/60 dark:border-stone-800 text-xs">
-              <strong className="block text-stone-800 dark:text-stone-200 mb-0.5">Model Dimensions:</strong>
+              <strong className="block text-stone-800 dark:text-stone-200 mb-0.5">Model Size:</strong>
               <p className="text-stone-600 dark:text-stone-400">{modelMeasurements}</p>
             </div>
           )}
           <p className="text-xs text-stone-600 dark:text-stone-400">
-            Engineered with a mindful, fluid silhouette intended to drape softly against the body. If you desire a more structured fit, consider ordering one size down from your usual size.
+            Fits true to standard Indian and international sizing. For a more relaxed or loose fit, select one size up.
           </p>
           {/* Quick measurement table */}
           <div className="overflow-x-auto pt-2">
@@ -139,15 +138,15 @@ export function ProductAccordions({
     },
     {
       id: 'care',
-      title: 'Mindful Care & Heirloom Longevity',
+      title: 'Care & Wash Instructions',
       icon: Sparkles,
       content: (
         <div className="space-y-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-sans">
           <p>{careGuide}</p>
           <ul className="text-xs space-y-1.5 text-stone-500 dark:text-stone-400 list-disc list-inside">
-            <li>Never tumble dry or expose directly to blazing midday sun.</li>
-            <li>Store away from cedar mothballs; use pure organic lavender sachets.</li>
-            <li>Steam gently or press on low setting while slightly damp.</li>
+            <li>Hand wash in cold water or gentle machine wash inside a laundry bag.</li>
+            <li>Use mild detergent or silk/wool shampoo. Do not use bleach.</li>
+            <li>Dry flat in shade. Iron on low setting on reverse while slightly damp.</li>
           </ul>
         </div>
       ),

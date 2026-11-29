@@ -24,10 +24,10 @@ export function SortDropdown({ sortBy, onChange, className = '' }: SortDropdownP
         className="px-3.5 py-1.5 rounded-2xl bg-[var(--wg-bg-subtle)] border border-[var(--wg-border-subtle)] text-[var(--wg-text-primary)] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[var(--wg-accent-sage)] cursor-pointer"
         aria-label="Sort collection products"
       >
-        <option value="featured">Featured Harvest</option>
+        <option value="featured">Featured</option>
         <option value="price-asc">Price: Low to High</option>
         <option value="price-desc">Price: High to Low</option>
-        <option value="newest">Newest Harvest</option>
+        <option value="newest">Newest Arrivals</option>
       </select>
     </div>
   );

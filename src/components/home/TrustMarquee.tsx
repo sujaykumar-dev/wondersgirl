@@ -1,35 +1,35 @@
 import React from 'react';
-import { ShieldCheck, Leaf, Globe, Sparkles } from 'lucide-react';
+import { ShieldCheck, Leaf, Truck, CreditCard } from 'lucide-react';
 
 export function TrustMarquee() {
   const pillars = [
     {
       number: '01',
-      title: 'Ethical Ahimsa Silk',
-      tagline: 'Non-Violent Harvesting',
-      description: 'Cruelty-free silk harvested after the moth flies free, respecting natural life cycles.',
+      title: '100% Pure & Authentic',
+      tagline: 'Certified Natural Fabrics',
+      description: 'Made from pure silk, fine wool, and botanical extracts without harsh synthetic chemicals.',
       icon: Leaf,
     },
     {
       number: '02',
-      title: 'Living Terroir Dyes',
-      tagline: '100% Plant & Mineral Pigments',
-      description: 'Colored using wild madder root, French lavender, and pomegranate rinds. Zero petroleum synthetics.',
-      icon: Sparkles,
+      title: 'Free & Fast Delivery',
+      tagline: 'Free on Orders Above ₹999',
+      description: 'Prompt doorstep delivery across India with reliable couriers and SMS tracking updates.',
+      icon: Truck,
     },
     {
       number: '03',
-      title: 'Carbon-Neutral Delivery',
-      tagline: 'Complimentary Over $500',
-      description: 'Offsetting 100% of transport emissions with regenerative reforestation partnerships.',
-      icon: Globe,
+      title: 'Easy 7-Day Returns',
+      tagline: 'Hassle-Free Exchange',
+      description: 'Need a different size? Enjoy doorstep pickup and seamless refunds with no hidden conditions.',
+      icon: ShieldCheck,
     },
     {
       number: '04',
-      title: 'Mindful Concierge',
-      tagline: '30-Day Effortless Returns',
-      description: 'Bespoke silk care consultations, personal sizing advice, and circular garment recycling.',
-      icon: ShieldCheck,
+      title: 'Secure UPI & COD',
+      tagline: 'Pay Online or on Delivery',
+      description: 'Pay safely with PhonePe, Google Pay, Paytm, cards, or choose Cash on Delivery at checkout.',
+      icon: CreditCard,
     },
   ];
 
@@ -59,7 +59,7 @@ export function TrustMarquee() {
                   <div className="text-[11px] uppercase tracking-wider text-[var(--wg-text-muted)] font-semibold mt-0.5">
                     {pillar.tagline}
                   </div>
-                  <p className="mt-2.5 text-xs text-[var(--wg-text-secondary)] leading-relaxed">
+                  <p className="mt-2 text-xs text-[var(--wg-text-secondary)] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>

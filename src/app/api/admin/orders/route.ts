@@ -1,68 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireRole, logSecurityAudit } from '@/lib/rbac';
-import { db, orders, checkDatabaseConnection } from '@/db';
-import { desc, eq } from 'drizzle-orm';
-
-// Resilient memory mock orders for demo & offline modes
-const memoryOrders = [
-  {
-    id: 'wg_ord_10492',
-    orderNumber: 'WG-2026-10492',
-    customerName: 'Clara de Vaugirard',
-    customerEmail: 'patron.clara@sanctuary.com',
-    shippingAddressJson: JSON.stringify({
-      city: 'Aix-en-Provence',
-      country: 'France',
-      address: '42 Rue des Lavandes',
-    }),
-    subtotalCents: 43300,
-    shippingCents: 0,
-    taxCents: 3464,
-    totalCents: 46764,
-    status: 'paid',
-    paymentGateway: 'stripe',
-    paymentIntentId: 'pi_3MtwBwLkdIwHu7ix28a3tqZc',
-    createdAt: new Date(Date.now() - 3600000 * 5),
-  },
-  {
-    id: 'wg_ord_10493',
-    orderNumber: 'WG-2026-10493',
-    customerName: 'Priya Sharma',
-    customerEmail: 'priya.sharma@mumbaicraft.in',
-    shippingAddressJson: JSON.stringify({
-      city: 'Mumbai',
-      country: 'India',
-      address: 'Bandra West, 14th Road',
-    }),
-    subtotalCents: 24800,
-    shippingCents: 0,
-    taxCents: 1984,
-    totalCents: 26784,
-    status: 'paid',
-    paymentGateway: 'razorpay',
-    paymentIntentId: 'pay_NlF8w7kL1pQ4vX',
-    createdAt: new Date(Date.now() - 3600000 * 12),
-  },
-  {
-    id: 'wg_ord_10494',
-    orderNumber: 'WG-2026-10494',
-    customerName: 'Sophia Lindqvist',
-    customerEmail: 'sophia@nordicatelier.se',
-    shippingAddressJson: JSON.stringify({
-      city: 'Stockholm',
-      country: 'Sweden',
-      address: 'Birger Jarlsgatan 18',
-    }),
-    subtotalCents: 31000,
-    shippingCents: 2500,
-    taxCents: 2480,
-    totalCents: 35980,
-    status: 'fulfilled',
-    paymentGateway: 'stripe',
-    paymentIntentId: 'pi_3MtwnoLkdIwHu7ix11b4kqZz',
-    createdAt: new Date(Date.now() - 86400000 * 2),
-  },
-];
+import {
+  getAllOrdersList,
+  getReturnRequestsList,
+  updateOrderAdminStatus,
+  processReturnRequestRecord,
+  getAllProductsList,
+  getVendorProfilesList,
+  getAllUsersList,
+} from '@/lib/marketplaceStore';
 
 export async function GET() {
   try {
@@ -74,19 +20,40 @@ export async function GET() {
       );
     }
 
-    const isConnected = await checkDatabaseConnection();
-    if (isConnected && db) {
-      try {
-        const rows = await db.select().from(orders).orderBy(desc(orders.createdAt)).limit(50);
-        if (rows.length > 0) {
-          return NextResponse.json({ success: true, orders: rows });
-        }
-      } catch (err) {
-        console.warn('DB query error on orders, returning memory fallback:', (err as Error).message);
-      }
-    }
+    const orders = getAllOrdersList();
+    const returns = getReturnRequestsList();
+    const products = getAllProductsList();
+    const vendors = getVendorProfilesList();
+    const users = getAllUsersList();
 
-    return NextResponse.json({ success: true, orders: memoryOrders });
+    const grossRevenuePaise = orders
+      .filter((o) => o.status !== 'cancelled' && o.status !== 'refunded')
+      .reduce((sum, o) => sum + o.totalCents, 0);
+
+    const pendingApprovalsCount = products.filter(
+      (p) => p.approvalStatus === 'pending_approval'
+    ).length;
+
+    const lowStockCount = products.reduce(
+      (acc, p) => acc + p.variants.filter((v) => v.quantityAvailable <= 5).length,
+      0
+    );
+
+    return NextResponse.json({
+      success: true,
+      orders,
+      returnRequests: returns,
+      metrics: {
+        grossRevenuePaise,
+        totalOrders: orders.length,
+        activeVendors: vendors.filter((v) => v.kycStatus === 'verified').length,
+        totalVendors: vendors.length,
+        totalUsers: users.length,
+        pendingApprovalsCount,
+        lowStockCount,
+        openReturnsCount: returns.filter((r) => r.status === 'requested').length,
+      },
+    });
   } catch (error) {
     console.error('[Admin Orders GET Error]', error);
     return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
@@ -104,44 +71,52 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { orderId, newStatus = 'fulfilled' } = body;
 
+    if (body.action === 'process_return') {
+      const updatedReq = processReturnRequestRecord(
+        body.requestId,
+        body.decision,
+        body.adminNote
+      );
+
+      await logSecurityAudit({
+        actorEmail: rbac.user.email,
+        actorRole: rbac.user.role,
+        action: 'ADMIN_RETURN_PROCESSED',
+        details: `Return request ${updatedReq.id} for order ${updatedReq.orderNumber} marked as '${updatedReq.status}'.`,
+        status: 'success',
+      });
+
+      return NextResponse.json({ success: true, returnRequest: updatedReq });
+    }
+
+    const { orderId, newStatus = 'fulfilled', courierName, trackingNumber } = body;
     if (!orderId) {
       return NextResponse.json({ success: false, error: 'Order ID is required' }, { status: 400 });
     }
 
-    // Update in MySQL if available
-    const isConnected = await checkDatabaseConnection();
-    if (isConnected && db) {
-      try {
-        await db.update(orders).set({ status: newStatus }).where(eq(orders.id, orderId));
-      } catch (err) {
-        console.warn('DB update failed, updating memory:', (err as Error).message);
-      }
-    }
-
-    // Update memory
-    const mem = memoryOrders.find((o) => o.id === orderId);
-    if (mem) {
-      mem.status = newStatus;
-    }
+    const updated = updateOrderAdminStatus(orderId, newStatus, {
+      courierName,
+      trackingNumber,
+    });
 
     await logSecurityAudit({
       actorEmail: rbac.user.email,
       actorRole: rbac.user.role,
       action: 'ORDER_FULFILLMENT_STATUS_UPDATE',
-      details: `Order '${orderId}' status updated to '${newStatus}' by super_admin`,
+      details: `Order '${updated.orderNumber}' updated to '${newStatus}' by super_admin.`,
       status: 'success',
     });
 
     return NextResponse.json({
       success: true,
-      orderId,
+      order: updated,
+      orderId: updated.id,
       newStatus,
-      message: `Order ${orderId} marked as ${newStatus}`,
+      message: `Order ${updated.orderNumber} updated to ${newStatus}`,
     });
   } catch (error) {
     console.error('[Admin Orders POST Error]', error);
-    return NextResponse.json({ success: false, error: 'Failed to update order status' }, { status: 500 });
+    return NextResponse.json({ success: false, error: (error as Error).message || 'Failed to update order status' }, { status: 500 });
   }
 }
