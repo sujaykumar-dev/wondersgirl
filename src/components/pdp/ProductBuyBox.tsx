@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Star,
   Sparkles,
@@ -11,6 +12,9 @@ import {
   Plus,
   Check,
   Heart,
+  Zap,
+  X,
+  Ruler,
 } from 'lucide-react';
 import { SeedProduct, SeedVariant } from '@/db/seed';
 import { useCartStore } from '@/lib/cartStore';
@@ -30,6 +34,7 @@ export function ProductBuyBox({
   onVariantChange,
   onColorSelect,
 }: ProductBuyBoxProps) {
+  const router = useRouter();
   const [internalVariant, setInternalVariant] = useState<SeedVariant>(product.variants[0]);
   const selectedVariant = propSelectedVariant || internalVariant;
   const updateVariant = (v: SeedVariant) => {
@@ -43,6 +48,8 @@ export function ProductBuyBox({
   const [quantity, setQuantity] = useState(1);
   const [isAdding, setIsAdding] = useState(false);
   const [addedRecently, setAddedRecently] = useState(false);
+  const [sizeChartOpen, setSizeChartOpen] = useState(false);
+  const [reviewsOpen, setReviewsOpen] = useState(false);
 
   const { addItem: addCartItem } = useCartStore();
   const { toggleItem: toggleWishlistStore, hasItem: isWishlistedStore } = useWishlistStore();
@@ -56,6 +63,24 @@ export function ProductBuyBox({
 
   const toggleWishlist = () => {
     toggleWishlistStore(product);
+  };
+
+  const handleBuyNow = () => {
+    addCartItem({
+      productId: product.id,
+      slug: product.slug,
+      title: product.title,
+      variantId: selectedVariant.id,
+      variantSku: selectedVariant.sku,
+      colorName: selectedVariant.colorName,
+      colorHex: selectedVariant.colorHex,
+      size: selectedVariant.size,
+      priceCents: selectedVariant.priceCents,
+      imageUrl: selectedVariant.imageUrl,
+      quantity,
+      terroirOrigin: product.terroirOrigin,
+    });
+    router.push('/checkout');
   };
 
   // Group unique colors
@@ -152,9 +177,13 @@ export function ProductBuyBox({
           </div>
           <span className="font-medium text-stone-700 dark:text-stone-300">4.9 / 5.0</span>
           <span className="text-stone-400">·</span>
-          <span className="text-stone-500 dark:text-stone-400 underline cursor-pointer hover:text-sage">
+          <button
+            type="button"
+            onClick={() => setReviewsOpen(true)}
+            className="text-stone-500 dark:text-stone-400 underline hover:text-sage transition-colors text-left"
+          >
             48 Verified Customer Reviews
-          </span>
+          </button>
         </div>
       </div>
 
@@ -237,9 +266,13 @@ export function ProductBuyBox({
           <span className="font-semibold text-stone-900 dark:text-stone-100 uppercase tracking-wider">
             Select Size
           </span>
-          <span className="text-xs text-sage dark:text-sage-light hover:underline cursor-pointer">
+          <button
+            type="button"
+            onClick={() => setSizeChartOpen(true)}
+            className="text-xs text-sage dark:text-sage-light hover:underline font-medium"
+          >
             Size Chart
-          </span>
+          </button>
         </div>
         <div className="flex flex-wrap gap-2.5">
           {availableSizesForColor.map(({ size, variant, inStock, qty }) => {
@@ -284,74 +317,87 @@ export function ProductBuyBox({
         )}
       </div>
 
-      {/* Quantity & Add to Cart CTA */}
-      <div className="flex items-center gap-3 pt-2">
-        {/* Quantity Stepper */}
-        <div className="flex items-center rounded-xl bg-sand-100 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-1">
+      {/* Quantity & CTA Buttons */}
+      <div className="space-y-3 pt-2">
+        <div className="flex items-center gap-3">
+          {/* Quantity Stepper */}
+          <div className="flex items-center rounded-xl bg-sand-100 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-1">
+            <button
+              type="button"
+              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              className="p-2 text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+              aria-label="Decrease quantity"
+            >
+              <Minus className="w-3.5 h-3.5" />
+            </button>
+            <span className="w-8 text-center text-xs font-semibold text-stone-900 dark:text-stone-100">
+              {quantity}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setQuantity((q) => Math.min(selectedVariant.quantityAvailable, q + 1))
+              }
+              className="p-2 text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+              aria-label="Increase quantity"
+            >
+              <Plus className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Primary Add to Cart Button */}
           <button
+            id="pdp-add-to-bag"
             type="button"
-            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            className="p-2 text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
-            aria-label="Decrease quantity"
+            onClick={handleAddToBag}
+            disabled={isAdding || selectedVariant.quantityAvailable <= 0}
+            className={`flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-semibold text-sm tracking-wider uppercase transition-all duration-200 shadow-md focus:outline-none ${
+              addedRecently
+                ? 'bg-sage text-white scale-[0.99]'
+                : 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:bg-sage dark:hover:bg-sage-light dark:hover:text-stone-900'
+            }`}
           >
-            <Minus className="w-3.5 h-3.5" />
+            {addedRecently ? (
+              <>
+                <Check className="w-4 h-4 text-white" />
+                <span>Added to Cart</span>
+              </>
+            ) : isAdding ? (
+              <span className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+            ) : (
+              <>
+                <Sparkles className="w-4 h-4" />
+                <span>
+                  Add to Cart · {lineTotalPrice}
+                </span>
+              </>
+            )}
           </button>
-          <span className="w-8 text-center text-xs font-semibold text-stone-900 dark:text-stone-100">
-            {quantity}
-          </span>
+
+          {/* Wishlist Heart Button */}
           <button
             type="button"
-            onClick={() =>
-              setQuantity((q) => Math.min(selectedVariant.quantityAvailable, q + 1))
-            }
-            className="p-2 text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
-            aria-label="Increase quantity"
+            onClick={toggleWishlist}
+            className={`p-3.5 rounded-xl border transition-all focus:outline-none ${
+              isWishlisted
+                ? 'bg-clay/10 border-clay/30 text-clay'
+                : 'bg-sand-100 dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-clay'
+            }`}
+            aria-label={isWishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-current' : ''}`} />
           </button>
         </div>
 
-        {/* Primary CTA Button */}
-        <button
-          id="pdp-add-to-bag"
-          type="button"
-          onClick={handleAddToBag}
-          disabled={isAdding || selectedVariant.quantityAvailable <= 0}
-          className={`flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-semibold text-sm tracking-wider uppercase transition-all duration-200 shadow-md focus:outline-none ${
-            addedRecently
-              ? 'bg-sage text-white scale-[0.99]'
-              : 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:bg-sage dark:hover:bg-sage-light dark:hover:text-stone-900'
-          }`}
-        >
-          {addedRecently ? (
-            <>
-              <Check className="w-4 h-4 text-white" />
-              <span>Added to Cart</span>
-            </>
-          ) : isAdding ? (
-            <span className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-          ) : (
-            <>
-              <Sparkles className="w-4 h-4" />
-              <span>
-                Add to Cart · {lineTotalPrice}
-              </span>
-            </>
-          )}
-        </button>
-
-        {/* Wishlist Heart Button */}
+        {/* Buy Now Button */}
         <button
           type="button"
-          onClick={toggleWishlist}
-          className={`p-3.5 rounded-xl border transition-all focus:outline-none ${
-            isWishlisted
-              ? 'bg-clay/10 border-clay/30 text-clay'
-              : 'bg-sand-100 dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-clay'
-          }`}
-          aria-label={isWishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}
+          onClick={handleBuyNow}
+          disabled={selectedVariant.quantityAvailable <= 0}
+          className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold text-xs uppercase tracking-wider bg-emerald-700 hover:bg-emerald-800 text-white transition-all shadow-sm focus:outline-none"
         >
-          <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-current' : ''}`} />
+          <Zap className="w-4 h-4 fill-current text-amber-300" />
+          <span>Buy Now · Direct Checkout</span>
         </button>
       </div>
 
@@ -370,6 +416,158 @@ export function ProductBuyBox({
           <span className="font-medium">100% Authentic Quality</span>
         </div>
       </div>
+
+      {/* Size Chart Modal */}
+      {sizeChartOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-[var(--wg-bg-surface)] border border-[var(--wg-border-subtle)] rounded-3xl max-w-lg w-full p-6 shadow-2xl relative space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--wg-border-subtle)]">
+              <div className="flex items-center gap-2">
+                <Ruler className="w-5 h-5 text-[var(--wg-accent-sage)]" />
+                <h3 className="font-serif text-xl font-normal text-[var(--wg-text-primary)]">
+                  Standard Sizing Guide (India)
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSizeChartOpen(false)}
+                className="p-1 rounded-full text-stone-400 hover:text-stone-900 dark:hover:text-stone-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-xs text-[var(--wg-text-secondary)]">
+              All dimensions in inches (and cm). For relaxed loungewear, we recommend your usual size or one size up for oversized drape.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[var(--wg-border-subtle)] text-[var(--wg-text-secondary)] font-semibold">
+                    <th className="py-2 px-2">Size</th>
+                    <th className="py-2 px-2">Bust / Chest</th>
+                    <th className="py-2 px-2">Waist</th>
+                    <th className="py-2 px-2">Hip</th>
+                    <th className="py-2 px-2">Length</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--wg-border-subtle)] text-[var(--wg-text-primary)]">
+                  <tr>
+                    <td className="py-2 px-2 font-bold">XS (32)</td>
+                    <td className="py-2 px-2">32&quot; (81cm)</td>
+                    <td className="py-2 px-2">26&quot; (66cm)</td>
+                    <td className="py-2 px-2">35&quot; (89cm)</td>
+                    <td className="py-2 px-2">46&quot; (117cm)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-2 font-bold">S (34)</td>
+                    <td className="py-2 px-2">34&quot; (86cm)</td>
+                    <td className="py-2 px-2">28&quot; (71cm)</td>
+                    <td className="py-2 px-2">37&quot; (94cm)</td>
+                    <td className="py-2 px-2">47&quot; (119cm)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-2 font-bold">M (36)</td>
+                    <td className="py-2 px-2">36&quot; (91cm)</td>
+                    <td className="py-2 px-2">30&quot; (76cm)</td>
+                    <td className="py-2 px-2">39&quot; (99cm)</td>
+                    <td className="py-2 px-2">48&quot; (122cm)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-2 font-bold">L (38)</td>
+                    <td className="py-2 px-2">38&quot; (96cm)</td>
+                    <td className="py-2 px-2">32&quot; (81cm)</td>
+                    <td className="py-2 px-2">41&quot; (104cm)</td>
+                    <td className="py-2 px-2">49&quot; (124cm)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 px-2 font-bold">XL (40)</td>
+                    <td className="py-2 px-2">40&quot; (101cm)</td>
+                    <td className="py-2 px-2">34&quot; (86cm)</td>
+                    <td className="py-2 px-2">43&quot; (109cm)</td>
+                    <td className="py-2 px-2">50&quot; (127cm)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSizeChartOpen(false)}
+              className="w-full py-2.5 rounded-xl bg-[var(--wg-accent-sage)] text-white text-xs font-semibold uppercase tracking-wider"
+            >
+              Close Size Guide
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Customer Reviews Modal */}
+      {reviewsOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-[var(--wg-bg-surface)] border border-[var(--wg-border-subtle)] rounded-3xl max-w-lg w-full p-6 shadow-2xl relative space-y-4 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--wg-border-subtle)]">
+              <div>
+                <h3 className="font-serif text-xl font-normal text-[var(--wg-text-primary)]">
+                  Customer Reviews
+                </h3>
+                <div className="flex items-center gap-1.5 text-xs text-amber-500 mt-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                  ))}
+                  <span className="font-bold text-stone-700 dark:text-stone-300 ml-1">4.9 / 5.0</span>
+                  <span className="text-stone-400">· (48 ratings)</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReviewsOpen(false)}
+                className="p-1 rounded-full text-stone-400 hover:text-stone-900 dark:hover:text-stone-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3 divide-y divide-[var(--wg-border-subtle)]">
+              <div className="pt-2 space-y-1 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[var(--wg-text-primary)]">Meera K. (Bengaluru)</span>
+                  <span className="text-[10px] text-emerald-600 font-medium">✓ Verified Purchase</span>
+                </div>
+                <p className="text-[var(--wg-text-secondary)]">
+                  &quot;The silk quality is genuine pure mulberry silk. The drape is so flattering and it feels feather-light. Arrived in 3 days!&quot;
+                </p>
+              </div>
+
+              <div className="pt-2 space-y-1 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[var(--wg-text-primary)]">Pooja S. (Mumbai)</span>
+                  <span className="text-[10px] text-emerald-600 font-medium">✓ Verified Purchase</span>
+                </div>
+                <p className="text-[var(--wg-text-secondary)]">
+                  &quot;Loved the color and the packaging. Fits true to Indian sizing. Very happy with the seamless UPI payment process.&quot;
+                </p>
+              </div>
+
+              <div className="pt-2 space-y-1 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[var(--wg-text-primary)]">Ananya D. (New Delhi)</span>
+                  <span className="text-[10px] text-emerald-600 font-medium">✓ Verified Purchase</span>
+                </div>
+                <p className="text-[var(--wg-text-secondary)]">
+                  &quot;Exceeded expectations! Beautiful breathable fabric, natural dye with zero synthetic smell. Worth every rupee.&quot;
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setReviewsOpen(false)}
+              className="w-full py-2.5 rounded-xl bg-[var(--wg-accent-sage)] text-white text-xs font-semibold uppercase tracking-wider"
+            >
+              Close Reviews
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

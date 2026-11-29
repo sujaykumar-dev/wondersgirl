@@ -70,6 +70,17 @@ export async function POST(request: NextRequest) {
         currency: 'INR',
         amountPaise: finalTotalCents,
       });
+    } else if (cleanGateway === 'cod') {
+      // Cash on Delivery authorization intent
+      const codIntentId = `cod_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+      return NextResponse.json({
+        success: true,
+        gateway: 'cod',
+        codIntentId,
+        currency: 'INR',
+        amountPaise: finalTotalCents,
+        message: 'Cash on Delivery selected. Pay cash or UPI upon doorstep arrival.',
+      });
     } else if (cleanGateway === 'stripe') {
       // Stripe PaymentIntent initialization
       const clientSecret = `pi_test_${Date.now()}_secret_${Math.random().toString(36).substring(2, 10)}`;

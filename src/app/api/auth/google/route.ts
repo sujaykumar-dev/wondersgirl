@@ -24,10 +24,12 @@ export async function GET(req: NextRequest) {
 
   // Smart role mapping for seamless testing across dashboards
   let targetRole = user.role;
-  if (cleanEmail === 'admin@wondersgirl.com' || cleanEmail.endsWith('@wondersgirl.com')) {
+  if (cleanEmail === 'admin@wondersgirl.com' || cleanEmail.startsWith('admin.')) {
     targetRole = 'super_admin';
-  } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan')) {
+  } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan') || cleanEmail.includes('vendor')) {
     targetRole = 'artisan_vendor';
+  } else {
+    targetRole = user.role || 'patron';
   }
 
   const sessionUser = {

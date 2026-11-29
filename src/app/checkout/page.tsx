@@ -522,7 +522,7 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Gateway Switcher Tabs */}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <button
                     type="button"
                     onClick={() => handleInputChange('paymentGateway', 'razorpay')}
@@ -538,12 +538,9 @@ export default function CheckoutPage() {
                         <span className="block text-xs font-semibold uppercase tracking-wider text-stone-900 dark:text-stone-100">
                           UPI / NetBanking
                         </span>
-                        <span className="text-[10px] text-stone-500">GPay, PhonePe, Paytm, RuPay</span>
+                        <span className="text-[10px] text-stone-500">GPay, PhonePe, Paytm</span>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-[9px] uppercase">
-                      Recommended
-                    </span>
                   </button>
 
                   <button
@@ -559,13 +556,33 @@ export default function CheckoutPage() {
                       <CreditCard className="w-4 h-4 text-indigo-600" />
                       <div>
                         <span className="block text-xs font-semibold uppercase tracking-wider text-stone-900 dark:text-stone-100">
-                          Credit / Debit Card
+                          Cards
                         </span>
-                        <span className="text-[10px] text-stone-500">Visa, Mastercard, RuPay</span>
+                        <span className="text-[10px] text-stone-500">Visa, RuPay, MC</span>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-bold text-[9px] uppercase">
-                      Cards
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleInputChange('paymentGateway', 'cod')}
+                    className={`p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between ${
+                      formData.paymentGateway === 'cod'
+                        ? 'border-sage ring-2 ring-sage/30 bg-sage/5 dark:bg-sage/10'
+                        : 'border-stone-200/80 dark:border-stone-800 bg-sand-100/50 dark:bg-stone-900/50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Banknote className="w-4 h-4 text-amber-600" />
+                      <div>
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+                          Cash on Delivery
+                        </span>
+                        <span className="text-[10px] text-stone-500">Pay at Doorstep</span>
+                      </div>
+                    </div>
+                    <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold text-[9px] uppercase">
+                      COD
                     </span>
                   </button>
                 </div>
@@ -592,6 +609,23 @@ export default function CheckoutPage() {
                       <p className="text-[11px] text-stone-500 mt-1.5">
                         A payment request will be sent to your UPI app upon placing the order.
                       </p>
+                    </div>
+                  </div>
+                ) : formData.paymentGateway === 'cod' ? (
+                  <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-amber-900 dark:text-amber-300">
+                      <Banknote className="w-4 h-4 text-amber-600" />
+                      <span>Cash on Delivery (Pay at Doorstep)</span>
+                    </div>
+                    <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                      You can pay with physical Cash or scan the delivery executive&apos;s UPI QR code using Google Pay, PhonePe, or Paytm when your package arrives.
+                    </p>
+                    <div className="flex items-center gap-3 pt-1 text-[11px] text-stone-500 dark:text-stone-400">
+                      <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> No advance payment required
+                      </span>
+                      <span>·</span>
+                      <span>Open delivery inspection available</span>
                     </div>
                   </div>
                 ) : (

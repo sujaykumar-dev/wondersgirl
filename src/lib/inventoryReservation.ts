@@ -109,7 +109,7 @@ export async function reserveInventory(items: ReservationItem[]): Promise<Reserv
         const availableStock = result[2] || 0;
         return {
           success: false,
-          error: `Insufficient harvest stock for variant ${variantId}. Available: ${availableStock}`,
+          error: `Insufficient stock for variant ${variantId}. Available: ${availableStock}`,
           unavailableVariantId: variantId,
           availableStock,
         };
@@ -125,7 +125,7 @@ export async function reserveInventory(items: ReservationItem[]): Promise<Reserv
     if (currentStock < item.quantity) {
       return {
         success: false,
-        error: `Insufficient harvest stock for variant ${item.variantSku}. Available: ${currentStock}`,
+        error: `Insufficient stock for variant ${item.variantSku}. Available: ${currentStock}`,
         unavailableVariantId: item.variantId,
         availableStock: currentStock,
       };

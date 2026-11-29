@@ -175,9 +175,9 @@ export async function findOrCreateUser(email: string, name?: string): Promise<Us
 
       // Determine initial role
       let initialRole: UserRole = 'patron';
-      if (cleanEmail === 'admin@wondersgirl.com' || cleanEmail.endsWith('@wondersgirl.com')) {
+      if (cleanEmail === 'admin@wondersgirl.com' || cleanEmail.startsWith('admin.')) {
         initialRole = 'super_admin';
-      } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan')) {
+      } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan') || cleanEmail.includes('seller')) {
         initialRole = 'artisan_vendor';
       }
 

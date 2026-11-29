@@ -806,6 +806,15 @@ export function getCustomerOrdersList(email: string): MarketplaceOrder[] {
   return getAllOrdersList().filter((o) => o.customerEmail.toLowerCase() === clean);
 }
 
+export function getOrderRecordByIdOrNumber(idOrNumber: string): MarketplaceOrder | null {
+  const clean = idOrNumber.trim().toUpperCase();
+  const state = loadState();
+  const match = state.orders.find(
+    (o) => o.id.toUpperCase() === clean || o.orderNumber.toUpperCase() === clean
+  );
+  return match || null;
+}
+
 export interface VendorScopedOrder {
   orderId: string;
   orderNumber: string;
@@ -1322,7 +1331,7 @@ export function findOrRegisterUserRecord(email: string, name?: string): Marketpl
   if (existing) return existing;
 
   let role: MarketplaceRole = 'patron';
-  if (clean === 'admin@wondersgirl.com' || clean.endsWith('@wondersgirl.com')) {
+  if (clean === 'admin@wondersgirl.com' || clean.startsWith('admin.')) {
     role = 'super_admin';
   } else if (clean.startsWith('artisan.') || clean.includes('artisan') || clean.includes('seller')) {
     role = 'artisan_vendor';

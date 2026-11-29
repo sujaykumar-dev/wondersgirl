@@ -118,7 +118,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/account/orders" className="hover:text-[var(--wg-accent-sage)] transition-colors">
+                <Link href="/track" className="hover:text-[var(--wg-accent-sage)] transition-colors">
                   Track Your Order
                 </Link>
               </li>

@@ -116,7 +116,7 @@ export async function requireRole(allowedRoles: UserRole[]): Promise<{
     return {
       authorized: false,
       user: null,
-      error: 'Authentication required. Please sign in to access this sanctuary portal.',
+      error: 'Authentication required. Please sign in to access this portal.',
       statusCode: 401,
     };
   }

@@ -83,7 +83,7 @@ export function WondersCircleWidget({
             VIP Wonders Circle
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl text-stone-900 dark:text-stone-50 font-normal">
-            Patron Sanctuary Status
+            Customer Rewards &amp; VIP Status
           </h2>
         </div>
 

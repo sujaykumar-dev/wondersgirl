@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { Search, ShoppingBag, Heart, Menu, User } from 'lucide-react';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { MobileNav } from './MobileNav';
+import { SearchModal } from './SearchModal';
 import { useWishlistStore } from '@/lib/wishlistStore';
 import { useCartStore } from '@/lib/cartStore';
 
 export function Header() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const wishlistItems = useWishlistStore((state) => state.items);
   const { getItemCount, openCart } = useCartStore();
@@ -35,13 +37,14 @@ export function Header() {
             >
               <Menu className="w-6 h-6" />
             </button>
-            <Link
-              href="/collections/all"
+            <button
+              type="button"
+              onClick={() => setSearchModalOpen(true)}
               className="p-2 rounded-full text-[var(--wg-text-secondary)] hover:text-[var(--wg-text-primary)] hover:bg-[var(--wg-bg-subtle)]"
               aria-label="Search collection"
             >
               <Search className="w-5 h-5" />
-            </Link>
+            </button>
           </div>
 
           {/* Desktop Nav Links - Left */}
@@ -108,13 +111,14 @@ export function Header() {
             </nav>
 
             {/* Desktop Search Button */}
-            <Link
-              href="/collections/all"
+            <button
+              type="button"
+              onClick={() => setSearchModalOpen(true)}
               className="hidden sm:inline-flex p-2 rounded-full text-[var(--wg-text-secondary)] hover:text-[var(--wg-text-primary)] hover:bg-[var(--wg-bg-subtle)] transition-colors"
               aria-label="Search collection"
             >
               <Search className="w-5 h-5" />
-            </Link>
+            </button>
 
             {/* Wishlist Link with Badge */}
             <Link
@@ -166,6 +170,12 @@ export function Header() {
         onClose={() => setMobileNavOpen(false)}
         cartCount={cartCount}
         wishlistCount={wishlistCount}
+      />
+
+      {/* Global Interactive Search Modal */}
+      <SearchModal
+        isOpen={searchModalOpen}
+        onClose={() => setSearchModalOpen(false)}
       />
     </>
   );

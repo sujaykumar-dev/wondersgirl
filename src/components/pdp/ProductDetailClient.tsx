@@ -125,7 +125,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
           </div>
         </div>
 
-        {/* Complete the Sanctuary Ritual: Curated Recommendations */}
+        {/* Similar Styles: Curated Recommendations */}
         {relatedProducts.length > 0 && (
           <section className="mt-24 pt-16 border-t border-stone-200/80 dark:border-stone-800">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

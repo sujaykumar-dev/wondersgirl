@@ -37,11 +37,23 @@ export async function POST(request: NextRequest) {
           { status: 400 }
         );
       }
-      const qty = Math.max(1, Math.min(10, Math.floor(Number(item.quantity) || 1)));
+      const requestedQty = Math.floor(Number(item.quantity) || 1);
+      if (requestedQty <= 0) {
+        return NextResponse.json(
+          { success: false, error: 'Item quantity must be at least 1' },
+          { status: 400 }
+        );
+      }
+      if (requestedQty > 10) {
+        return NextResponse.json(
+          { success: false, error: 'Requested quantity exceeds maximum order limit of 10 units per item.' },
+          { status: 409 }
+        );
+      }
       cleanItems.push({
         variantId: sanitizeText(item.variantId, 64),
         variantSku: sanitizeText(item.variantSku || item.variantId, 64),
-        quantity: qty,
+        quantity: requestedQty,
       });
     }
 
