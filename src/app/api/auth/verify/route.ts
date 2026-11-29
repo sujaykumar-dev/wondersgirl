@@ -37,10 +37,25 @@ export async function GET(req: NextRequest) {
   const user = await findOrCreateUser(email);
   const sessionToken = signSessionPayload(user);
 
-  const redirectUrl = new URL('/account', baseOrigin);
+  // Smart redirect based on authenticated role
+  let targetPath = '/account';
+  if (user.role === 'super_admin') {
+    targetPath = '/admin';
+  } else if (user.role === 'artisan_vendor') {
+    targetPath = '/artisan';
+  }
+
+  const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'localhost:3000';
+  const cleanHost = host.includes('0.0.0.0') ? host.replace('0.0.0.0', 'localhost') : host;
+  const protocol = req.headers.get('x-forwarded-proto') || (req.url.startsWith('https') ? 'https' : 'http');
+  const redirectUrl = new URL(targetPath, `${protocol}://${cleanHost}`);
   const res = NextResponse.redirect(redirectUrl);
 
-  const isSecure = process.env.COOKIE_SECURE === 'true' || process.env.NODE_ENV === 'production';
+  const isSecure =
+    process.env.COOKIE_SECURE === 'true' ||
+    process.env.NODE_ENV === 'production' ||
+    req.nextUrl.protocol === 'https:';
+
   res.cookies.set(COOKIE_NAME, sessionToken, {
     httpOnly: true,
     secure: isSecure,

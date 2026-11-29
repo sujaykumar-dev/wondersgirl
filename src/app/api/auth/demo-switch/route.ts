@@ -51,12 +51,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, message: 'Switched to guest session' });
     }
 
-    let targetEmail = 'patron.clara@sanctuary.com';
-    let targetName = 'Clara de Vaugirard';
+    let targetEmail = 'priya.sharma@gmail.com';
+    let targetName = 'Priya Sharma';
 
     if (role === 'super_admin') {
       targetEmail = 'admin@wondersgirl.com';
-      targetName = 'Eleanor Vance (Head of Atelier)';
+      targetName = 'Eleanor Vance (Store Admin)';
     } else if (role === 'artisan_vendor') {
       targetEmail = 'artisan.elise@provencesilk.com';
       targetName = 'Élise Laurent (Provence Silk Loom)';
