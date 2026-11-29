@@ -45,7 +45,10 @@ export async function GET(req: NextRequest) {
     targetPath = '/seller';
   }
 
-  const redirectUrl = new URL(targetPath, req.nextUrl.origin);
+  const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'localhost:3000';
+  const cleanHost = host.includes('0.0.0.0') ? host.replace('0.0.0.0', 'localhost') : host;
+  const protocol = req.headers.get('x-forwarded-proto') || (req.url.startsWith('https') ? 'https' : 'http');
+  const redirectUrl = new URL(targetPath, `${protocol}://${cleanHost}`);
   const res = NextResponse.redirect(redirectUrl);
 
   const isSecure =
