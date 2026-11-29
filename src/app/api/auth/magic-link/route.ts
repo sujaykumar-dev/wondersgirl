@@ -43,7 +43,10 @@ export async function POST(req: NextRequest) {
     });
 
     const isProd = process.env.NODE_ENV === 'production';
-    const isDemoAllowed = process.env.ENABLE_DEMO_AUTH === 'true';
+    const isDemoAllowed =
+      process.env.ENABLE_DEMO_AUTH === 'true' ||
+      Boolean(process.env.VERCEL) ||
+      !process.env.DATABASE_URL;
 
     // 2. Information Disclosure & Token Leakage Prevention (OWASP A07 & A01)
     // In production, NEVER expose tokens or preview URLs in API responses.

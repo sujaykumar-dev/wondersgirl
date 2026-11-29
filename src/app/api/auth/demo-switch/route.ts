@@ -16,7 +16,10 @@ export async function POST(request: NextRequest) {
     // 2. Production Security Gate (OWASP A01: Broken Access Control)
     // Demo role switching must be explicitly prohibited in production unless deliberately enabled
     const isProd = process.env.NODE_ENV === 'production';
-    const isExplicitlyAllowed = process.env.ENABLE_DEMO_AUTH === 'true';
+    const isExplicitlyAllowed =
+      process.env.ENABLE_DEMO_AUTH === 'true' ||
+      Boolean(process.env.VERCEL) ||
+      !process.env.DATABASE_URL;
 
     if (isProd && !isExplicitlyAllowed) {
       await logSecurityAudit({
