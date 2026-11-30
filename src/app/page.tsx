@@ -7,7 +7,6 @@ import { RecommendedSection } from '@/components/home/RecommendedSection';
 import { StorytellingSection } from '@/components/home/StorytellingSection';
 import { CuratedDealsSection } from '@/components/home/CuratedDealsSection';
 import { RecentlyViewedSection } from '@/components/home/RecentlyViewedSection';
-import { TestimonialMarquee } from '@/components/home/TestimonialMarquee';
 import {
   getCategoryStoryPills,
   getHotPicks,
@@ -50,9 +49,6 @@ export default async function Home() {
 
       {/* 8. "Recently Viewed" Session Memory Shelf */}
       <RecentlyViewedSection allProducts={allProducts} />
-
-      {/* 9. Verified Customer Social Proof Testimonials */}
-      <TestimonialMarquee />
     </div>
   );
 }

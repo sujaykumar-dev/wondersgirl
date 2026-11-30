@@ -28,6 +28,8 @@ export async function GET(req: NextRequest) {
     targetRole = 'super_admin';
   } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan') || cleanEmail.includes('vendor')) {
     targetRole = 'artisan_vendor';
+  } else if (cleanEmail.startsWith('care.') || cleanEmail.startsWith('support.') || cleanEmail.includes('support')) {
+    targetRole = 'support_agent';
   } else {
     targetRole = user.role || 'patron';
   }
@@ -39,12 +41,14 @@ export async function GET(req: NextRequest) {
 
   const sessionToken = signSessionPayload(sessionUser);
 
-  // Smart redirect: Super admin -> /admin, Artisan -> /seller, Customer -> /account
+  // Smart redirect: Super admin -> /admin, Artisan -> /seller, Support -> /support-agent, Customer -> /account
   let targetPath = '/account';
   if (sessionUser.role === 'super_admin') {
     targetPath = '/admin';
   } else if (sessionUser.role === 'artisan_vendor') {
     targetPath = '/seller';
+  } else if (sessionUser.role === 'support_agent') {
+    targetPath = '/support-agent';
   }
 
   const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'localhost:3000';

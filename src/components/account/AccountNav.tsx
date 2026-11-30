@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Package, Sparkles, LogOut, Store, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, Package, Sparkles, LogOut, Store, ShieldCheck, LifeBuoy, Headset } from 'lucide-react';
 
 interface AccountNavProps {
   user: {
@@ -23,8 +23,12 @@ export function AccountNav({ user }: AccountNavProps) {
   const navItems = [
     { label: 'Account Overview', href: '/account', icon: LayoutDashboard },
     { label: 'Order History', href: '/account/orders', icon: Package },
+    { label: 'Customer Care & Grievances', href: '/support', icon: LifeBuoy },
     ...(user.role === 'artisan_vendor' || user.role === 'super_admin'
       ? [{ label: 'Seller Hub', href: '/artisan', icon: Store }]
+      : []),
+    ...(user.role === 'support_agent' || user.role === 'super_admin'
+      ? [{ label: 'Support Desk', href: '/support-agent', icon: Headset }]
       : []),
     ...(user.role === 'super_admin'
       ? [{ label: 'Admin Command Center', href: '/admin', icon: ShieldCheck }]

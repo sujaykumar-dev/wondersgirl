@@ -94,6 +94,7 @@ function AdminUsersInner({ currentAdminEmail }: { currentAdminEmail: string }) {
                       >
                         <option value="patron">Customer</option>
                         <option value="artisan_vendor">Seller / Vendor</option>
+                        <option value="support_agent">Support Agent</option>
                         <option value="super_admin">Super Admin</option>
                       </select>
                     </td>

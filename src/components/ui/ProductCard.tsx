@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Heart, Check } from 'lucide-react';
+import { Heart, Check, Star } from 'lucide-react';
 import { SeedProduct } from '@/db/seed';
 import { useWishlistStore } from '@/lib/wishlistStore';
 import { useCartStore } from '@/lib/cartStore';
@@ -175,10 +175,18 @@ export function ProductCard({ product, className = '', onQuickAdd }: ProductCard
       {/* Product Details Section */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          {/* Origin / Category Stamp */}
-          <span className="text-[10px] tracking-wider uppercase font-medium text-[var(--wg-accent-clay)] block">
-            {product.terroirOrigin}
-          </span>
+          <div className="flex items-center justify-between gap-2">
+            {/* Origin / Category Stamp */}
+            <span className="text-[10px] tracking-wider uppercase font-medium text-[var(--wg-accent-clay)] truncate">
+              {product.terroirOrigin}
+            </span>
+
+            {/* Myntra/Nykaa Style Rating Pill */}
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-700/10 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold font-mono shrink-0">
+              <span>{product.isFeatured ? '4.9' : '4.7'}</span>
+              <Star className="w-2.5 h-2.5 fill-current" />
+            </span>
+          </div>
 
           <Link href={`/products/${product.slug}`}>
             <h3 className="font-serif text-lg text-[var(--wg-text-primary)] mt-1 font-normal group-hover:text-[var(--wg-accent-sage)] transition-colors line-clamp-1">

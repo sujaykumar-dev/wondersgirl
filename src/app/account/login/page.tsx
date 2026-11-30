@@ -206,7 +206,7 @@ function LoginContent() {
               <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider block mb-2 text-center">
                 Instant 1-Click Test Sign-In
               </span>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <a
                   href="/api/auth/google?email=admin@wondersgirl.com&name=Super%20Admin"
                   className="py-2 px-2 text-center text-[10px] font-semibold rounded-lg bg-stone-200/80 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-colors"
@@ -218,6 +218,12 @@ function LoginContent() {
                   className="py-2 px-2 text-center text-[10px] font-semibold rounded-lg bg-stone-200/80 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-700 transition-colors"
                 >
                   Artisan Vendor
+                </a>
+                <a
+                  href="/api/auth/google?email=care.raghav@wondersgirl.com&name=Raghav%20Menon"
+                  className="py-2 px-2 text-center text-[10px] font-semibold rounded-lg bg-emerald-500/15 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-500/25 transition-colors border border-emerald-500/30"
+                >
+                  Support Agent
                 </a>
                 <a
                   href="/api/auth/google?email=priya.sharma@gmail.com&name=Priya%20Sharma"

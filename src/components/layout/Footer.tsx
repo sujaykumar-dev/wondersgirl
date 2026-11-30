@@ -138,8 +138,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/story" className="hover:text-[var(--wg-accent-sage)] transition-colors">
-                  Contact Us & FAQs
+                <Link href="/support" className="hover:text-[var(--wg-accent-sage)] transition-colors font-medium text-[var(--wg-accent-sage)]">
+                  Customer Care &amp; Grievances
                 </Link>
               </li>
             </ul>

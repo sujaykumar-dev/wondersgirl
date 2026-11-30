@@ -9,3 +9,5 @@ dist/
 .data/
 tsconfig.tsbuildinfo
 .vercel/
+.vercel
+.env*

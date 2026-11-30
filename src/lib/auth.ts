@@ -17,7 +17,7 @@ const AUTH_SECRET = ENV_SECRET || (
 );
 export const COOKIE_NAME = 'wg_session';
 
-export type UserRole = 'super_admin' | 'artisan_vendor' | 'patron' | 'guest';
+export type UserRole = 'super_admin' | 'artisan_vendor' | 'support_agent' | 'patron' | 'guest';
 
 export interface UserSession {
   id: string;
@@ -63,6 +63,17 @@ const memoryUsers = new Map<string, UserSession>([
       role: 'patron',
       loyaltyTier: 'Golden Ochre',
       loyaltyPoints: 680,
+    },
+  ],
+  [
+    'care.raghav@wondersgirl.com',
+    {
+      id: 'usr_care_raghav_01',
+      email: 'care.raghav@wondersgirl.com',
+      name: 'Raghav Menon (Senior Support Lead)',
+      role: 'support_agent',
+      loyaltyTier: 'Obsidian Sanctum',
+      loyaltyPoints: 3400,
     },
   ],
 ]);
@@ -179,6 +190,8 @@ export async function findOrCreateUser(email: string, name?: string): Promise<Us
         initialRole = 'super_admin';
       } else if (cleanEmail.startsWith('artisan.') || cleanEmail.includes('artisan') || cleanEmail.includes('seller')) {
         initialRole = 'artisan_vendor';
+      } else if (cleanEmail.startsWith('care.') || cleanEmail.startsWith('support.') || cleanEmail.includes('support')) {
+        initialRole = 'support_agent';
       }
 
       // Create new user with 100 welcome loyalty points

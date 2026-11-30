@@ -8,6 +8,7 @@ import { ProductGallery } from './ProductGallery';
 import { ProductBuyBox } from './ProductBuyBox';
 import { ProductAccordions } from './ProductAccordions';
 import { MobileStickyBuyBar } from './MobileStickyBuyBar';
+import { ProductReviewsSection } from './ProductReviewsSection';
 import { ProductCard } from '../ui/ProductCard';
 
 interface ProductDetailClientProps {
@@ -148,6 +149,13 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             </div>
           </div>
         </div>
+
+        {/* Product Ratings, Reviews & Customer Photos */}
+        <ProductReviewsSection
+          productId={product.id}
+          productSlug={product.slug}
+          productTitle={product.title}
+        />
 
         {/* Similar Styles: Curated Recommendations */}
         {relatedProducts.length > 0 && (

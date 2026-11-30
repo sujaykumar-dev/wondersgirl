@@ -14,6 +14,8 @@ interface SearchResultProduct {
   categorySlug: string;
   priceCents: number;
   imageUrl: string;
+  matchReason?: string;
+  similarity?: number;
 }
 
 interface SearchModalProps {
@@ -21,11 +23,12 @@ interface SearchModalProps {
   onClose: () => void;
 }
 
-const POPULAR_SEARCHES = ['Silk Robe', 'Cardigan', 'Pure Silk Slip', 'Facial Mist', 'Linen', 'Pillowcase'];
+const POPULAR_SEARCHES = ['Silk Robe', 'Cardigan', 'Pure Silk Slip', 'Facial Mist', 'Linen', 'Winter Wool'];
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResultProduct[]>([]);
+  const [recommendedSimilar, setRecommendedSimilar] = useState<SearchResultProduct[]>([]);
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,6 +40,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       document.body.style.overflow = 'unset';
       setQuery('');
       setResults([]);
+      setRecommendedSimilar([]);
     }
     return () => {
       document.body.style.overflow = 'unset';
@@ -65,9 +69,11 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         const data = await res.json();
         if (data.success) {
           setResults(data.products || []);
+          setRecommendedSimilar(data.recommendedSimilar || []);
         }
       } catch {
         setResults([]);
+        setRecommendedSimilar([]);
       } finally {
         setLoading(false);
       }
@@ -133,73 +139,137 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         </div>
 
         {/* Results Container */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
           {loading ? (
             <div className="py-12 text-center text-xs text-[var(--wg-text-secondary)]">
-              Searching products...
+              Searching catalog & computing semantic matches...
             </div>
-          ) : results.length > 0 ? (
-            <div className="space-y-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--wg-text-muted)] block mb-2">
-                {query ? `Found ${results.length} matching items` : 'Featured Products'}
-              </span>
-              {results.map((product) => (
-                <Link
-                  key={product.id}
-                  href={`/products/${product.slug}`}
-                  onClick={onClose}
-                  className="flex items-center gap-4 p-2.5 rounded-2xl hover:bg-[var(--wg-bg-subtle)] transition-colors group"
-                >
-                  <div className="relative w-14 h-16 rounded-xl overflow-hidden bg-[var(--wg-bg-subtle)] shrink-0 border border-[var(--wg-border-subtle)]">
-                    {product.imageUrl ? (
-                      <Image
-                        src={product.imageUrl}
-                        alt={product.title}
-                        fill
-                        sizes="60px"
-                        className="object-cover group-hover:scale-105 transition-transform"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-stone-400">
-                        <Sparkles className="w-5 h-5" />
+          ) : (
+            <>
+              {results.length > 0 ? (
+                <div className="space-y-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--wg-text-muted)] block mb-2">
+                    {query ? `Found ${results.length} matching ${results.length === 1 ? 'item' : 'items'}` : 'Featured Products'}
+                  </span>
+                  {results.map((product) => (
+                    <Link
+                      key={product.id}
+                      href={`/products/${product.slug}`}
+                      onClick={onClose}
+                      className="flex items-center gap-4 p-2.5 rounded-2xl hover:bg-[var(--wg-bg-subtle)] transition-colors group"
+                    >
+                      <div className="relative w-14 h-16 rounded-xl overflow-hidden bg-[var(--wg-bg-subtle)] shrink-0 border border-[var(--wg-border-subtle)]">
+                        {product.imageUrl ? (
+                          <Image
+                            src={product.imageUrl}
+                            alt={product.title}
+                            fill
+                            sizes="60px"
+                            className="object-cover group-hover:scale-105 transition-transform"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-stone-400">
+                            <Sparkles className="w-5 h-5" />
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className="text-[10px] uppercase tracking-wider text-[var(--wg-accent-sage)] font-semibold block">
-                      {product.categoryName}
+                      <div className="flex-1 min-w-0">
+                        <span className="text-[10px] uppercase tracking-wider text-[var(--wg-accent-sage)] font-semibold block">
+                          {product.categoryName}
+                        </span>
+                        <h4 className="font-serif text-sm text-[var(--wg-text-primary)] truncate group-hover:text-[var(--wg-accent-sage)] transition-colors">
+                          {product.title}
+                        </h4>
+                        <span className="text-xs font-semibold text-[var(--wg-text-primary)] font-mono">
+                          {formatINR(product.priceCents)}
+                        </span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-[var(--wg-text-primary)] group-hover:translate-x-1 transition-all shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              ) : query ? (
+                <div className="py-6 text-center space-y-2 border-b border-[var(--wg-border-subtle)]">
+                  <p className="text-sm text-[var(--wg-text-primary)] font-medium">
+                    No exact matches found for &quot;{query}&quot;
+                  </p>
+                  <p className="text-xs text-[var(--wg-text-secondary)]">
+                    Showing semantically similar styles based on fabric, palette, and craft.
+                  </p>
+                </div>
+              ) : null}
+
+              {/* Vector-Based Similar Recommendations when direct matches are limited */}
+              {recommendedSimilar.length > 0 && (
+                <div className="space-y-2 pt-2 border-t border-[var(--wg-border-subtle)]">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                      {results.length > 0
+                        ? 'Limited exact matches — Similar Styles You Might Love'
+                        : 'Recommended Similar Styles'}
                     </span>
-                    <h4 className="font-serif text-sm text-[var(--wg-text-primary)] truncate group-hover:text-[var(--wg-accent-sage)] transition-colors">
-                      {product.title}
-                    </h4>
-                    <span className="text-xs font-semibold text-[var(--wg-text-primary)] font-mono">
-                      {formatINR(product.priceCents)}
-                    </span>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-[var(--wg-text-primary)] group-hover:translate-x-1 transition-all shrink-0" />
-                </Link>
-              ))}
-            </div>
-          ) : query ? (
-            <div className="py-12 text-center space-y-2">
-              <p className="text-sm text-[var(--wg-text-primary)] font-medium">
-                No products found matching &quot;{query}&quot;
-              </p>
-              <p className="text-xs text-[var(--wg-text-secondary)]">
-                Try searching for pure silk, sweaters, robe, mist, or explore our collections.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/collections"
-                  onClick={onClose}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--wg-accent-sage)] hover:underline"
-                >
-                  <span>Browse All Collections</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ) : null}
+                  {recommendedSimilar.map((product) => (
+                    <Link
+                      key={`sim-${product.id}`}
+                      href={`/products/${product.slug}`}
+                      onClick={onClose}
+                      className="flex items-center gap-4 p-2.5 rounded-2xl hover:bg-[var(--wg-bg-subtle)] transition-colors group border border-transparent hover:border-[var(--wg-border-subtle)]"
+                    >
+                      <div className="relative w-14 h-16 rounded-xl overflow-hidden bg-[var(--wg-bg-subtle)] shrink-0 border border-[var(--wg-border-subtle)]">
+                        {product.imageUrl ? (
+                          <Image
+                            src={product.imageUrl}
+                            alt={product.title}
+                            fill
+                            sizes="60px"
+                            className="object-cover group-hover:scale-105 transition-transform"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-stone-400">
+                            <Sparkles className="w-5 h-5" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] uppercase tracking-wider text-[var(--wg-accent-sage)] font-semibold">
+                            {product.categoryName}
+                          </span>
+                          {product.matchReason && (
+                            <span className="text-[9px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-medium truncate">
+                              {product.matchReason}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="font-serif text-sm text-[var(--wg-text-primary)] truncate group-hover:text-[var(--wg-accent-sage)] transition-colors mt-0.5">
+                          {product.title}
+                        </h4>
+                        <span className="text-xs font-semibold text-[var(--wg-text-primary)] font-mono">
+                          {formatINR(product.priceCents)}
+                        </span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-[var(--wg-text-primary)] group-hover:translate-x-1 transition-all shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {results.length === 0 && recommendedSimilar.length === 0 && query && (
+                <div className="pt-2 text-center">
+                  <Link
+                    href="/collections"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--wg-accent-sage)] hover:underline"
+                  >
+                    <span>Browse All Collections</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </div>
     </div>

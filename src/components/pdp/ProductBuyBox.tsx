@@ -179,10 +179,17 @@ export function ProductBuyBox({
           <span className="text-stone-400">·</span>
           <button
             type="button"
-            onClick={() => setReviewsOpen(true)}
+            onClick={() => {
+              const el = document.getElementById('customer-reviews');
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                setReviewsOpen(true);
+              }
+            }}
             className="text-stone-500 dark:text-stone-400 underline hover:text-sage transition-colors text-left"
           >
-            48 Verified Customer Reviews
+            Read Customer Reviews &amp; Photos
           </button>
         </div>
       </div>
