@@ -8,13 +8,17 @@ import { findOrRegisterUserRecord, getAllUsersList } from './marketplaceStore';
 // Ensure robust cryptographic secret for HMAC signatures
 const ENV_SECRET = process.env.AUTH_SECRET;
 if (process.env.NODE_ENV === 'production' && (!ENV_SECRET || ENV_SECRET.length < 32)) {
-  console.warn('[SECURITY WARNING] In production, AUTH_SECRET must be set and at least 32 characters long. Generating dynamic fallback secret.');
+  console.warn('[SECURITY WARNING] In production, AUTH_SECRET should be set in env. Using deterministic process-consistent fallback.');
 }
-const AUTH_SECRET = ENV_SECRET || (
-  process.env.NODE_ENV === 'production'
-    ? crypto.randomBytes(32).toString('hex')
-    : 'wondersgirl-botanical-sanctuary-auth-secret-key-2026'
-);
+const AUTH_SECRET =
+  ENV_SECRET && ENV_SECRET.length >= 32
+    ? ENV_SECRET
+    : crypto
+        .createHash('sha256')
+        .update(
+          `wg-auth-fallback:${process.env.VERCEL_PROJECT_ID || 'local'}:wondersgirl-botanical-sanctuary-auth-secret-key-2026`
+        )
+        .digest('hex');
 export const COOKIE_NAME = 'wg_session';
 
 export type UserRole = 'super_admin' | 'artisan_vendor' | 'support_agent' | 'patron' | 'guest';

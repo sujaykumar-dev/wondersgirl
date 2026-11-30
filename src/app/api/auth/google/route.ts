@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
 
   const isSecure =
     process.env.COOKIE_SECURE === 'true' ||
-    process.env.NODE_ENV === 'production' ||
+    protocol === 'https' ||
     req.nextUrl.protocol === 'https:';
 
   res.cookies.set(COOKIE_NAME, sessionToken, {
