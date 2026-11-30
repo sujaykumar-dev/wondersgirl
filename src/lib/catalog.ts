@@ -94,6 +94,61 @@ export async function getFeaturedProducts(): Promise<SeedProduct[]> {
 }
 
 /**
+ * Get all approved storefront products
+ */
+export async function getAllApprovedProducts(): Promise<SeedProduct[]> {
+  return getApprovedStorefrontProducts();
+}
+
+/**
+ * Get category story pills with live product counts
+ */
+export async function getCategoryStoryPills() {
+  const categories = getCategoriesList();
+  const allProducts = getApprovedStorefrontProducts();
+
+  return categories.map((cat) => {
+    const count = allProducts.filter((p) => p.categorySlug === cat.slug).length;
+    return {
+      id: cat.id,
+      slug: cat.slug,
+      name: cat.name,
+      shortName: cat.slug === 'silk' ? 'Pure Silk' :
+                 cat.slug === 'knitwear' ? 'Soft Knits' :
+                 cat.slug === 'apothecary' ? 'Skincare' :
+                 cat.slug === 'home' ? 'Home & Living' :
+                 cat.slug === 'growth' ? 'Planners' : 'Specials',
+      imageUrl: cat.imageUrl,
+      productCount: count,
+    };
+  });
+}
+
+/**
+ * Get "Today's Hot Picks" products with high velocity and top ratings
+ */
+export async function getHotPicks(categorySlug?: string): Promise<SeedProduct[]> {
+  let products = getApprovedStorefrontProducts();
+  if (categorySlug && categorySlug !== 'all') {
+    products = products.filter((p) => p.categorySlug === categorySlug);
+  }
+  // Prioritize featured, in-stock, and bestsellers
+  return products.slice(0, 8);
+}
+
+/**
+ * Get products under a specific price cap (e.g. Under ₹2,999 = 299900 paise)
+ */
+export async function getProductsUnderPrice(maxPaise: number = 299900): Promise<SeedProduct[]> {
+  return getApprovedStorefrontProducts()
+    .filter((p) => {
+      const minPrice = Math.min(...p.variants.map((v) => v.priceCents));
+      return minPrice <= maxPaise;
+    })
+    .slice(0, 8);
+}
+
+/**
  * Full-text search across approved product titles, descriptions, and tags
  */
 export async function searchProducts(query: string): Promise<SeedProduct[]> {

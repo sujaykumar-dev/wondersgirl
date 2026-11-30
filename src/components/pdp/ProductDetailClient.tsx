@@ -62,6 +62,30 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
     setActiveImageIndex(0);
   };
 
+  React.useEffect(() => {
+    try {
+      // Record recently viewed product slug
+      const rawSlugs = localStorage.getItem('wg_recently_viewed_slugs');
+      const slugs: string[] = rawSlugs ? JSON.parse(rawSlugs) : [];
+      const updatedSlugs = [
+        product.slug,
+        ...slugs.filter((s) => s !== product.slug && s !== product.id),
+      ].slice(0, 10);
+      localStorage.setItem('wg_recently_viewed_slugs', JSON.stringify(updatedSlugs));
+
+      // Record viewed category affinity
+      const rawCats = localStorage.getItem('wg_viewed_categories');
+      const cats: string[] = rawCats ? JSON.parse(rawCats) : [];
+      const updatedCats = [
+        product.categorySlug,
+        ...cats.filter((c) => c !== product.categorySlug),
+      ].slice(0, 5);
+      localStorage.setItem('wg_viewed_categories', JSON.stringify(updatedCats));
+    } catch {
+      // Ignore in SSR or private mode
+    }
+  }, [product.slug, product.id, product.categorySlug]);
+
   return (
     <div className="min-h-screen bg-sand dark:bg-obsidian text-stone-900 dark:text-stone-100 pb-24">
       {/* Editorial Breadcrumbs */}
