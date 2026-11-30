@@ -107,29 +107,29 @@ export function CartUpsellCarousel() {
 
   return (
     <div className="pt-2 pb-1">
-      <div className="p-3.5 rounded-2xl bg-sand-100/60 dark:bg-stone-900/60 border border-stone-200/80 dark:border-stone-800 space-y-2.5">
+      <div className="p-4 rounded-2xl bg-white dark:bg-[#1d231e] border border-stone-200 dark:border-stone-800 shadow-xs space-y-3">
         {/* Header with Slider Controls */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
-            <Sparkles className="w-3.5 h-3.5 text-sage" />
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-800 dark:text-stone-200">
+            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             <span>Customers Also Bought</span>
           </div>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={handlePrev}
-              className="p-1 rounded-full text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/50 dark:hover:bg-stone-800 transition-colors"
+              className="p-1 rounded-full text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
               aria-label="Previous recommendation"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[10px] text-stone-400 font-mono">
+            <span className="text-[11px] text-stone-600 dark:text-stone-400 font-mono font-medium">
               {activeIndex + 1}/{UPSELL_PRODUCTS.length}
             </span>
             <button
               type="button"
               onClick={handleNext}
-              className="p-1 rounded-full text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/50 dark:hover:bg-stone-800 transition-colors"
+              className="p-1 rounded-full text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
               aria-label="Next recommendation"
             >
               <ChevronRight className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ export function CartUpsellCarousel() {
 
         {/* Carousel Single Slide */}
         <div className="flex items-center gap-3">
-          <div className="relative w-14 h-16 rounded-xl overflow-hidden bg-sand-100 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700 shrink-0">
+          <div className="relative w-14 h-16 rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0">
             <Image
               src={product.imageUrl}
               alt={product.title}
@@ -149,11 +149,11 @@ export function CartUpsellCarousel() {
             />
           </div>
           <div className="flex-1 min-w-0">
-            <h5 className="font-serif text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+            <h5 className="font-serif text-sm font-semibold text-stone-900 dark:text-stone-50 truncate">
               {product.title}
             </h5>
-            <p className="text-[11px] text-stone-500 truncate">{product.subtitle}</p>
-            <span className="text-xs font-semibold font-mono text-stone-900 dark:text-stone-100 mt-0.5 block">
+            <p className="text-xs text-stone-600 dark:text-stone-400 truncate">{product.subtitle}</p>
+            <span className="text-xs font-bold font-mono text-stone-900 dark:text-stone-100 mt-0.5 block">
               {formattedPrice}
             </span>
           </div>
@@ -162,12 +162,12 @@ export function CartUpsellCarousel() {
             type="button"
             onClick={() => handleAddUpsell(product)}
             disabled={isAlreadyInCart || isJustAdded}
-            className={`p-2 rounded-xl text-xs font-medium transition-all duration-200 shrink-0 ${
+            className={`p-2.5 rounded-xl text-xs font-semibold transition-all duration-200 shrink-0 cursor-pointer ${
               isJustAdded
-                ? 'bg-sage text-white'
+                ? 'bg-emerald-700 text-white'
                 : isAlreadyInCart
-                ? 'bg-stone-200/80 dark:bg-stone-800 text-stone-400 cursor-not-allowed'
-                : 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:bg-sage dark:hover:bg-sage-light'
+                ? 'bg-stone-200 dark:bg-stone-800 text-stone-500 cursor-not-allowed'
+                : 'bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-stone-200 text-stone-50 dark:text-stone-900'
             }`}
             aria-label={`Add ${product.title} to cart`}
           >

@@ -23,7 +23,7 @@ export function CartLineItem({ item }: CartLineItemProps) {
       <Link
         href={`/products/${item.slug}`}
         onClick={closeCart}
-        className="relative w-20 h-24 rounded-xl overflow-hidden bg-sand-100 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shrink-0"
+        className="relative w-20 h-24 rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shrink-0"
       >
         <Image
           src={item.imageUrl}
@@ -41,14 +41,14 @@ export function CartLineItem({ item }: CartLineItemProps) {
             <Link
               href={`/products/${item.slug}`}
               onClick={closeCart}
-              className="font-serif text-sm font-medium text-stone-900 dark:text-stone-100 hover:text-sage dark:hover:text-sage-light transition-colors line-clamp-1"
+              className="font-serif text-sm font-semibold text-stone-900 dark:text-stone-100 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors line-clamp-1"
             >
               {item.title}
             </Link>
             <button
               type="button"
               onClick={() => removeItem(item.id)}
-              className="text-stone-400 hover:text-clay dark:hover:text-clay-light transition-colors p-1 -mr-1"
+              className="text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors p-1 -mr-1 cursor-pointer"
               aria-label={`Remove ${item.title} from cart`}
             >
               <Trash2 className="w-4 h-4" />
@@ -56,7 +56,7 @@ export function CartLineItem({ item }: CartLineItemProps) {
           </div>
 
           {/* Color & Size Sub-info */}
-          <div className="flex items-center gap-2 mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <div className="flex items-center gap-2 mt-1 text-xs text-stone-600 dark:text-stone-400 font-medium">
             {item.colorName && (
               <span className="flex items-center gap-1.5">
                 <span
@@ -73,35 +73,35 @@ export function CartLineItem({ item }: CartLineItemProps) {
 
         {/* Quantity Controls & Line Total Price */}
         <div className="flex items-center justify-between mt-3">
-          <div className="flex items-center rounded-lg bg-sand-100 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-0.5">
+          <div className="flex items-center rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 p-0.5">
             <button
               type="button"
               onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
               disabled={item.quantity <= 1}
-              className="p-1 text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 disabled:opacity-30 transition-colors"
+              className="p-1 text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 disabled:opacity-30 transition-colors cursor-pointer"
               aria-label="Decrease quantity"
             >
-              <Minus className="w-3 h-3" />
+              <Minus className="w-3.5 h-3.5" />
             </button>
-            <span className="w-6 text-center text-xs font-semibold text-stone-900 dark:text-stone-100">
+            <span className="w-7 text-center text-xs font-bold text-stone-900 dark:text-stone-100 font-mono">
               {item.quantity}
             </span>
             <button
               type="button"
               onClick={() => updateQuantity(item.id, item.quantity + 1)}
-              className="p-1 text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+              className="p-1 text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 transition-colors cursor-pointer"
               aria-label="Increase quantity"
             >
-              <Plus className="w-3 h-3" />
+              <Plus className="w-3.5 h-3.5" />
             </button>
           </div>
 
           <div className="text-right">
-            <div className="text-sm font-semibold font-mono text-stone-900 dark:text-stone-100">
+            <div className="text-sm font-bold font-mono text-stone-900 dark:text-stone-100">
               {formattedLineTotal}
             </div>
             {item.quantity > 1 && (
-              <div className="text-[10px] text-stone-400 font-mono">
+              <div className="text-[10px] text-stone-500 font-mono font-medium">
                 {formattedPrice} each
               </div>
             )}

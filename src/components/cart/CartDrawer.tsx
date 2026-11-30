@@ -50,7 +50,7 @@ export function CartDrawer() {
 
       {/* Slide-Over Drawer Container */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-full sm:max-w-md bg-sand dark:bg-obsidian border-l border-stone-200/80 dark:border-stone-800 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+        className={`fixed inset-y-0 right-0 z-50 w-full sm:max-w-md bg-[#FAF7F2] dark:bg-[#161a17] text-stone-900 dark:text-stone-100 border-l border-stone-300 dark:border-stone-800 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
         role="dialog"
@@ -58,13 +58,13 @@ export function CartDrawer() {
         aria-label="Shopping Cart"
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-stone-200/80 dark:border-stone-800 shrink-0">
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-stone-200 dark:border-stone-800 bg-[#FAF7F2] dark:bg-[#161a17] shrink-0">
           <div className="flex items-center gap-2.5">
             <h3 className="font-serif text-xl sm:text-2xl text-stone-900 dark:text-stone-50 font-normal">
               Shopping Cart
             </h3>
             {itemCount > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-sage/15 text-sage dark:text-sage-light border border-sage/20">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
                 {itemCount} {itemCount === 1 ? 'item' : 'items'}
               </span>
             )}
@@ -72,7 +72,7 @@ export function CartDrawer() {
           <button
             type="button"
             onClick={closeCart}
-            className="p-2 rounded-full text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-sand-100 dark:hover:bg-stone-900 transition-colors"
+            className="p-2 rounded-full text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors cursor-pointer"
             aria-label="Close cart"
           >
             <X className="w-5 h-5" />
@@ -89,21 +89,21 @@ export function CartDrawer() {
           {items.length === 0 ? (
             /* Empty State */
             <div className="py-16 text-center space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-full bg-sand-100 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 flex items-center justify-center text-sage">
-                <ShoppingBag className="w-8 h-8 opacity-60" />
+              <div className="w-16 h-16 mx-auto rounded-full bg-stone-200/80 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 flex items-center justify-center text-stone-700 dark:text-stone-300">
+                <ShoppingBag className="w-8 h-8" />
               </div>
-              <div className="space-y-1">
-                <h4 className="font-serif text-lg text-stone-800 dark:text-stone-200">
+              <div className="space-y-1.5">
+                <h4 className="font-serif text-xl text-stone-900 dark:text-stone-100 font-normal">
                   Your cart is empty
                 </h4>
-                <p className="text-xs text-stone-500 max-w-xs mx-auto">
+                <p className="text-xs text-stone-600 dark:text-stone-400 max-w-xs mx-auto leading-relaxed">
                   Explore our pure silk dresses, soft knitwear, and natural skincare essentials.
                 </p>
               </div>
               <Link
                 href="/collections/all"
                 onClick={closeCart}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase bg-sage text-white shadow-sm hover:bg-sage/90 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-stone-200 text-stone-50 dark:text-stone-900 shadow-md transition-all cursor-pointer"
               >
                 <span>Start Shopping</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -111,7 +111,7 @@ export function CartDrawer() {
             </div>
           ) : (
             /* Line Items List */
-            <div className="divide-y divide-stone-200/60 dark:divide-stone-800/80">
+            <div className="divide-y divide-stone-200 dark:divide-stone-800">
               {items.map((item) => (
                 <CartLineItem key={item.id} item={item} />
               ))}

@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --color-sand: #F4EFE6;
+  --color-sand-50: #FAF7F2;
+  --color-sand-100: #EFE9DE;
+  --color-sand-200: #E4DCCF;
+  --color-obsidian: #121613;
+  --color-sage: #4E604A;
+  --color-sage-light: #809B7A;
+  --color-clay: #A6634E;
+  --color-clay-light: #D1846E;
+  --color-ochre: #C6923C;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
